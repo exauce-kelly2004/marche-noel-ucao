@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import StandKiosk from "@/components/StandKiosk";
 import { Star } from "@/components/ui";
@@ -9,7 +8,7 @@ import type { PublicStand } from "@/lib/data";
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-export default function StandsGrid({ stands, initialCat, open }: { stands: PublicStand[]; initialCat: string; open: boolean }) {
+export default function StandsGrid({ stands, initialCat }: { stands: PublicStand[]; initialCat: string }) {
   const [cat, setCat] = useState(CATEGORIES.includes(initialCat as never) ? initialCat : "Tous");
   const [q, setQ] = useState("");
   const list = useMemo(() => {
@@ -33,8 +32,7 @@ export default function StandsGrid({ stands, initialCat, open }: { stands: Publi
         <div className="flex flex-col items-center rounded-[20px] bg-white px-6 py-16 text-center">
           <Star size={44} />
           <p className="mb-2 mt-5 font-serif text-[28px]">Les premiers stands arrivent bientôt</p>
-          <p className="mb-7 mt-0 max-w-[460px] text-[15px] text-ink-2">Chaque stand apparaît ici automatiquement dès que sa réservation est payée.</p>
-          {open && <Link href="/stands/reserver" className="btn btn-red inline-flex h-14 items-center gap-2 rounded-full px-7 font-bold">Réserver mon stand <span className="arr" aria-hidden>→</span></Link>}
+          <p className="mb-0 mt-0 max-w-[460px] text-[15px] text-ink-2">Les stands confirmés par l&apos;organisation seront présentés ici.</p>
         </div>
       ) : list.length === 0 ? (
         <p className="m-0 rounded-[20px] bg-white px-6 py-12 text-center text-[16px] text-ink-2" role="status">Aucun stand ne correspond à votre recherche.</p>

@@ -101,20 +101,73 @@ export async function logout() {
 }
 
 // ── Contrôle d'entrée ────────────────────────────────────────────────────
+type TicketCheckInResult = {
+  status: "checked-in" | "already-used" | "cancelled" | "invalid";
+  number?: string;
+  holderName?: string;
+  checkedInAt?: string;
+};
+
+async function registerTicketEntry(code: string): Promise<TicketCheckInResult> {
+  if (!verifyTicketCode(code)) return { status: "invalid" };
+  const db = await getDb();
+  const t = schema.tickets;
+  const [ticket] = await db.select().from(t).where(eq(t.code, code)).limit(1);
+  if (!ticket) return { status: "invalid" };
+  if (ticket.status === "cancelled") return { status: "cancelled", number: ticket.number, holderName: ticket.holderName };
+  if (ticket.status === "used") {
+    return {
+      status: "already-used",
+      number: ticket.number,
+      holderName: ticket.holderName,
+      checkedInAt: ticket.checkedInAt?.toISOString(),
+    };
+  }
+
+  // Atomique : un seul scan concurrent peut faire passer le ticket de valid à used.
+  const checkedInAt = new Date();
+  const [done] = await db
+    .update(t)
+    .set({ status: "used", checkedInAt })
+    .where(and(eq(t.code, code), eq(t.status, "valid")))
+    .returning({ id: t.id, number: t.number, holderName: t.holderName });
+  if (done) {
+    await audit("checkin", "ticket", done.id);
+    refresh();
+    return {
+      status: "checked-in",
+      number: done.number,
+      holderName: done.holderName,
+      checkedInAt: checkedInAt.toISOString(),
+    };
+  }
+
+  const [latest] = await db.select().from(t).where(eq(t.code, code)).limit(1);
+  if (!latest) return { status: "invalid" };
+  return latest.status === "cancelled"
+    ? { status: "cancelled", number: latest.number, holderName: latest.holderName }
+    : {
+        status: "already-used",
+        number: latest.number,
+        holderName: latest.holderName,
+        checkedInAt: latest.checkedInAt?.toISOString(),
+      };
+}
+
+export async function checkInScannedTicket(rawCode: string): Promise<TicketCheckInResult> {
+  await requireAdmin();
+  return registerTicketEntry(String(rawCode ?? "").trim().slice(0, 200));
+}
+
 export async function checkInTicket(fd: FormData) {
   await requireAdmin();
   const code = str(fd, "code", 200);
-  if (!verifyTicketCode(code)) redirect(`/t/${encodeURIComponent(code)}`);
-  const db = await getDb();
-  const t = schema.tickets;
-  // Atomique : seul un ticket encore `valid` passe à `used` (un second scan échoue).
-  const [done] = await db.update(t).set({ status: "used", checkedInAt: new Date() }).where(and(eq(t.code, code), eq(t.status, "valid"))).returning({ id: t.id });
-  if (done) await audit("checkin", "ticket", done.id);
-  redirect(`/t/${encodeURIComponent(code)}${done ? "?ok=1" : ""}`);
+  const result = await registerTicketEntry(code);
+  redirect(`/t/${encodeURIComponent(code)}${result.status === "checked-in" ? "?ok=1" : ""}`);
 }
 
 // ── Réglages ─────────────────────────────────────────────────────────────
-const TOGGLES = ["standsOpen", "ticketsOpen", "programVisible", "posterDownload", "posterShare"] as const;
+const TOGGLES = ["ticketsOpen", "programVisible", "posterDownload", "posterShare"] as const;
 
 export async function toggleSetting(fd: FormData) {
   await requireAdmin();

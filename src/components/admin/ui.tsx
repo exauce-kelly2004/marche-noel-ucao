@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useActionState, useRef, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { compressImage } from "@/lib/image-client";
 
@@ -70,16 +70,29 @@ function SwitchButton({ label, on }: { label: string; on: boolean }) {
 }
 
 /** Envoi d'un fichier vers /api/upload ; l'URL obtenue est placée dans un champ caché du formulaire. */
-export function UploadField({ name, label, initial = "", accept = "image/png,image/jpeg,image/webp", compress = true }: { name: string; label: string; initial?: string; accept?: string; compress?: boolean }) {
+export function UploadField({ name, label, initial = "", accept = "image/jpeg,image/png,image/webp", compress = true }: { name: string; label: string; initial?: string; accept?: string; compress?: boolean }) {
+  const inputId = useId();
   const [url, setUrl] = useState(initial);
+  const [filePreview, setFilePreview] = useState<{ url: string; isImage: boolean } | null>(null);
   const [state, setState] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const isImageUpload = !accept.includes("application/pdf");
+  const acceptedFormats = accept
+    .split(",")
+    .map((type) => type.trim().replace("image/jpeg", "JPG").replace("image/png", "PNG").replace("image/webp", "WEBP").replace("application/pdf", "PDF"))
+    .filter((type) => !type.startsWith("image/"));
+  useEffect(() => {
+    if (!filePreview) return;
+    return () => URL.revokeObjectURL(filePreview.url);
+  }, [filePreview]);
+
   async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    const isImage = file.type.startsWith("image/");
+    setFilePreview({ url: URL.createObjectURL(file), isImage });
     setState("Envoi…");
     try {
-      const isImage = file.type.startsWith("image/");
       // Les logos PNG gardent leur transparence ; les photos sont compressées en WebP.
       const blob = isImage && compress && file.type !== "image/png" ? await compressImage(file, 2000, 0.9) : file;
       const fd = new FormData();
@@ -98,13 +111,47 @@ export function UploadField({ name, label, initial = "", accept = "image/png,ima
     <div className="flex flex-col gap-[6px] text-[12px] text-ink-2">
       <span>{label}</span>
       <input type="hidden" name={name} value={url} />
-      <div className="flex items-center gap-3">
-        {url && !url.endsWith(".pdf") && <img src={url} alt="" className="h-12 w-12 flex-none rounded-[8px] border border-line bg-white object-contain" />}
-        {url && url.endsWith(".pdf") && <a href={url} target="_blank" rel="noopener noreferrer" className="text-[13px] font-bold">PDF actuel</a>}
-        <input ref={input} type="file" accept={accept} onChange={onFile} className="max-w-full text-[13px] text-ink" />
-        {url && <button type="button" onClick={() => { setUrl(""); setState(""); }} className="border-0 bg-transparent text-[13px] font-bold text-ink-2 underline">Retirer</button>}
-      </div>
-      {state && <span role="status" className="text-[12px] font-bold text-ink">{state}</span>}
+      <input id={inputId} ref={input} type="file" accept={accept} onChange={onFile} className="peer sr-only" />
+      {filePreview?.isImage || (url && !url.endsWith(".pdf")) ? (
+        <div className="flex flex-col gap-4 rounded-[14px] border border-line bg-white p-3 sm:flex-row sm:items-center sm:p-4">
+          <div className="flex h-32 w-full flex-none items-center justify-center overflow-hidden rounded-[10px] bg-frost p-3 sm:h-28 sm:w-36">
+            <img src={filePreview?.isImage ? filePreview.url : url} alt="Aperçu de l'image sélectionnée" className="h-full w-full object-contain" />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
+            <div>
+              <p className="m-0 text-[14px] font-bold text-ink">{filePreview ? "Aperçu de la photo sélectionnée" : "Photo enregistrée"}</p>
+              <p className="mb-0 mt-1 text-[12px] text-ink-2">{state || "L’image sera affichée sur la vitrine après publication."}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <label htmlFor={inputId} className="inline-flex h-10 cursor-pointer items-center rounded-full bg-ink px-4 text-[13px] font-bold text-white transition-colors hover:bg-red peer-focus-visible:ring-2 peer-focus-visible:ring-red-50">
+                Remplacer la photo
+              </label>
+              <button type="button" onClick={() => { setUrl(""); setFilePreview(null); setState(""); if (input.current) input.current.value = ""; }} className="inline-flex h-10 items-center rounded-full border border-solid border-field bg-white px-4 text-[13px] font-bold text-ink-2 transition-colors hover:border-red hover:text-red">
+                Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <label htmlFor={inputId} className="group flex min-h-40 w-full cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed border-field bg-white px-5 py-6 text-center transition-colors duration-200 hover:border-red hover:bg-red-50/40 peer-focus-visible:ring-2 peer-focus-visible:ring-red-50 sm:min-h-44">
+          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red transition-transform duration-200 group-hover:-translate-y-0.5">
+            {isImageUpload ? (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+                <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" strokeWidth="1.7" />
+                <circle cx="9" cy="10" r="1.5" stroke="currentColor" strokeWidth="1.5" />
+                <path d="m5 17 4.5-4 3 2 3.5-4 3 3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+          </span>
+          <span className="text-[14px] font-bold text-ink transition-colors group-hover:text-red">{isImageUpload ? "Cliquez pour ajouter une photo" : "Cliquez pour ajouter un fichier"}</span>
+          <span className="mt-1.5 text-[12px] text-ink-2">{acceptedFormats.join(", ")}</span>
+          {state && <span role="status" className="mt-2 text-[12px] font-bold text-ink">{state}</span>}
+        </label>
+      )}
     </div>
   );
 }

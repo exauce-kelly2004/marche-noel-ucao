@@ -45,7 +45,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Stands payés</p><p className="m-0 font-serif text-[34px]">{count("paid") + count("hidden")}</p><p className="mb-0 mt-[6px] text-[12px] text-success">{count("paid")} publié{count("paid") > 1 ? "s" : ""} sur le site</p></div>
-        <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Demandes en attente</p><p className="m-0 font-serif text-[34px]">{count("pending")}</p><p className="mb-0 mt-[6px] text-[12px] text-ink-2">paiement non reçu</p></div>
+        <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Dossiers historiques en attente</p><p className="m-0 font-serif text-[34px]">{count("pending")}</p><p className="mb-0 mt-[6px] text-[12px] text-ink-2">aucune réservation en ligne active</p></div>
         <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Tickets vendus</p><p className="m-0 font-serif text-[34px]">{tix.n}</p><p className="mb-0 mt-[6px] text-[12px] text-ink-2">soirée du 18</p></div>
         <div className="rounded-[14px] bg-ink px-[22px] py-5 text-white"><p className="mb-2 mt-0 text-[13px] text-white/65">Recettes totales</p><p className="m-0 font-serif text-[28px] lg:text-[34px]">{fcfa(standRevenue + orders.total)} FCFA</p><p className="mb-0 mt-[6px] text-[12px] text-white/65">stands + tickets</p></div>
       </div>
@@ -53,10 +53,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[2fr_1fr]">
         <Card>
           <div className="mb-[14px] flex flex-wrap items-center justify-between gap-3">
-            <h2 className="m-0 font-serif text-[22px] font-medium">Dernières demandes de stand</h2>
+            <h2 className="m-0 font-serif text-[22px] font-medium">Stands enregistrés</h2>
             <Pills base="/admin" param="statut" current={statut} options={[["", "Toutes"], ["paid", "Payées"], ["pending", "En attente"]]} />
           </div>
-          {latest.length === 0 ? <Empty>Aucune demande pour le moment.</Empty> : (
+          {latest.length === 0 ? <Empty>Aucun dossier de stand enregistré.</Empty> : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse">
                 <thead><tr><th className={th}>Photo</th><th className={th}>Stand · produit</th><th className={th}>Exposant</th><th className={th}>Profil</th><th className={th}>Statut</th><th className={th} /></tr></thead>
@@ -78,12 +78,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               </table>
             </div>
           )}
-          <p className="mb-0 mt-4"><Link href="/admin/stands" className="text-[13px] font-bold">Toutes les demandes →</Link></p>
+          <p className="mb-0 mt-4"><Link href="/admin/stands" className="text-[13px] font-bold">Tous les stands enregistrés →</Link></p>
         </Card>
 
         <div className="flex flex-col gap-6">
           <Card title="Réglages rapides" sub="Chaque interrupteur s'applique au site immédiatement.">
-            <Switch name="standsOpen" on={settings.standsOpen} action={toggleSetting} label="Réservations de stands ouvertes" />
             <Switch name="ticketsOpen" on={settings.ticketsOpen} action={toggleSetting} label="Billetterie de la soirée ouverte" />
             <Switch name="programVisible" on={settings.programVisible} action={toggleSetting} label="Programme visible sur le site" />
             <Switch name="posterDownload" on={settings.posterDownload} action={toggleSetting} label="Téléchargement de l’affiche" />

@@ -10,7 +10,17 @@ import { changeCredentials, savePrices, saveSettings, toggleSetting } from "../.
 export default async function AdminSettings() {
   const db = await getDb();
   const [s, logs] = await Promise.all([getSettings(), db.select().from(schema.auditLogs).orderBy(desc(schema.auditLogs.createdAt)).limit(15)]);
-  const provider = process.env.PAYMENT_PROVIDER ?? "mock";
+  const configuredProvider = process.env.PAYMENT_PROVIDER;
+  const isProductionDeployment = process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
+  const isLiveDeployment = process.env.VERCEL_ENV === "production" || (process.env.NODE_ENV === "production" && process.env.VERCEL !== "1");
+  const selectedProvider = configuredProvider ?? (isProductionDeployment ? "" : "mock");
+  const knownProvider = ["mock", "fedapay", "kkiapay"].includes(selectedProvider);
+  const provider = configuredProvider ?? (isProductionDeployment ? "non configuré" : "mock (local par défaut)");
+  const paymentConfigurationWarning =
+    (!configuredProvider && isProductionDeployment) ||
+    !knownProvider ||
+    (configuredProvider === "mock" && isProductionDeployment) ||
+    (isLiveDeployment && process.env.PAYMENT_ENV !== "live");
   const creds = await getAdminCredentials();
   return (
     <>
@@ -26,7 +36,6 @@ export default async function AdminSettings() {
         </Card>
 
         <Card title="Interrupteurs">
-          <Switch name="standsOpen" on={s.standsOpen} action={toggleSetting} label="Réservations de stands ouvertes" />
           <Switch name="ticketsOpen" on={s.ticketsOpen} action={toggleSetting} label="Billetterie de la soirée ouverte" />
           <Switch name="programVisible" on={s.programVisible} action={toggleSetting} label="Programme visible sur le site" />
           <Switch name="posterDownload" on={s.posterDownload} action={toggleSetting} label="Téléchargement de l’affiche" />
@@ -45,10 +54,11 @@ export default async function AdminSettings() {
           </form>
         </Card>
 
-        <Card title="Paiement" sub="Configuré par variables d'environnement (voir README).">
+        <Card title="Paiement" sub="Le mode mock est réservé au développement local ; la production exige un prestataire réel et PAYMENT_ENV=live.">
+          {paymentConfigurationWarning && <p role="alert" className="mb-4 mt-0 rounded-[10px] bg-red-50 px-4 py-3 text-[14px] font-bold text-red">Configuration de paiement à corriger avant tout encaissement.</p>}
           <dl className="m-0 grid grid-cols-[160px_1fr] gap-y-2 text-[14px]">
-            <dt className="text-ink-2">Prestataire</dt><dd className="m-0 font-bold">{provider}{provider === "mock" ? " (démonstration)" : ""}</dd>
-            <dt className="text-ink-2">Environnement</dt><dd className="m-0 font-bold">{process.env.PAYMENT_ENV ?? "sandbox"}</dd>
+            <dt className="text-ink-2">Prestataire</dt><dd className="m-0 font-bold">{knownProvider ? provider : `${provider} (inconnu)`}{configuredProvider === "mock" ? " (démonstration)" : ""}</dd>
+            <dt className="text-ink-2">Environnement</dt><dd className="m-0 font-bold">{process.env.PAYMENT_ENV ?? (isLiveDeployment ? "non configuré" : "sandbox")}</dd>
             <dt className="text-ink-2">Clé API</dt><dd className="m-0">{process.env.PAYMENT_API_KEY ? "définie" : "non définie"}</dd>
             <dt className="text-ink-2">E-mails (Resend)</dt><dd className="m-0">{process.env.RESEND_API_KEY ? "actifs" : "non configurés (journalisés)"}</dd>
           </dl>

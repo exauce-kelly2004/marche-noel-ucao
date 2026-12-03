@@ -24,10 +24,11 @@ Pour repartir d'une base locale vide : arrêter le serveur, supprimer le dossier
 | `ADMIN_EMAIL` | E-mail de l'administrateur unique |
 | `ADMIN_PASSWORD_HASH` | Généré par `npm run admin:hash -- "mot-de-passe"` (copier la ligne affichée) |
 | `SESSION_SECRET` | 32 caractères minimum — `openssl rand -base64 32` |
+| `ADMIN_HOST` | Sous-domaine réservé au dashboard (ex. `admin.mon-site.bj`), requis sur Vercel |
 | `QR_SECRET` | Clé de signature des QR codes et des liens de confirmation. **Ne jamais la changer après la première vente** (les tickets déjà émis deviendraient invalides) |
-| `PAYMENT_PROVIDER` | `mock` (démonstration) · `fedapay` · `kkiapay` |
+| `PAYMENT_PROVIDER` | `mock` (développement local uniquement) · `fedapay` · `kkiapay` ; obligatoire hors développement local |
 | `PAYMENT_API_KEY`, `PAYMENT_WEBHOOK_SECRET` | Clés du prestataire |
-| `PAYMENT_ENV` | `sandbox` ou `live` (`live` désactive le paiement de démonstration) |
+| `PAYMENT_ENV` | `sandbox` ou `live` ; Vercel production exige `live`, et le mock est désactivé sur tout déploiement |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob (obligatoire en production) |
 | `RESEND_API_KEY` | E-mails. Absent : les e-mails sont seulement journalisés. `MAIL_FROM` (facultatif) pour l'expéditeur |
 | `NEXT_PUBLIC_SITE_URL` | URL publique du site, **encodée dans les QR codes** |
@@ -37,8 +38,10 @@ Pour repartir d'une base locale vide : arrêter le serveur, supprimer le dossier
 1. Créer la base Neon, copier `DATABASE_URL` dans `.env` (local) pour les deux commandes suivantes.
 2. `npm run db:migrate` — crée les tables (fichiers SQL dans `drizzle/`).
 3. `npm run db:seed` — réglages par défaut + FAQ. Aucun faux stand, sponsor ou programme.
-4. Vercel : importer le projet, créer un store **Blob**, renseigner toutes les variables du §2 (avec `NEXT_PUBLIC_SITE_URL` = l'URL Vercel), puis déployer (`vercel deploy --prod`).
+4. Vercel : importer le projet, créer un store **Blob**, renseigner toutes les variables du §2 (avec `NEXT_PUBLIC_SITE_URL` = le domaine public et `ADMIN_HOST` = le sous-domaine admin), puis déployer (`vercel deploy --prod`). Les deux domaines servent la même application et utilisent le même `DATABASE_URL` Neon ; aucun lien dashboard n'est affiché sur le site public. Le dashboard est fermé en production si `ADMIN_HOST` n'est pas configuré.
 5. Se connecter sur `/admin` et saisir programme, sponsors, affiche.
+
+Les migrations mettent à jour les anciennes FAQ de stand non personnalisées et retirent la question de réservation en ligne ; les autres contenus du dashboard sont conservés.
 
 Après une modification de `src/db/schema.ts` : `npm run db:generate` puis `npm run db:migrate`.
 
@@ -51,11 +54,13 @@ Tout passe par l'interface `PaymentProvider` (`src/lib/payments/types.ts`) : `cr
 
 Étapes : compléter/valider l'adaptateur → `PAYMENT_PROVIDER`, `PAYMENT_API_KEY`, `PAYMENT_WEBHOOK_SECRET` → déclarer chez le prestataire le webhook `https://<site>/api/webhooks/payment` → tester en `sandbox` → passer `PAYMENT_ENV=live`.
 
+Le fournisseur `mock` et sa page de simulation fonctionnent uniquement en développement local. Tout déploiement exige un fournisseur explicite ; Vercel production et les exécutions de production hors Vercel exigent aussi `PAYMENT_ENV=live`. Les fournisseurs non reconnus font échouer la sélection au lieu de retomber sur le mock.
+
 Le statut « payé » ne vient **que** de `processPaymentEvent` (`src/lib/fulfill.ts`), appelé par le webhook vérifié ou par `getStatus` côté serveur. Le traitement est idempotent.
 
 ## 5. Règles métier garanties par le code
 
-- Une demande de stand non payée n'apparaît jamais : les requêtes publiques ne lisent que `status = 'paid'` (`src/lib/data.ts`).
+- La réservation de stand en ligne est désactivée. La vitrine conserve uniquement les stands déjà confirmés (`status = 'paid'`) (`src/lib/data.ts`).
 - Montants toujours calculés côté serveur depuis les réglages.
 - Photos de produits toujours en `object-fit: contain` (jamais recadrées) — composant `StandKiosk`.
 - QR = `https://<site>/t/<code>`, code signé HMAC-SHA256. Un ticket ne se valide qu'une fois (mise à jour atomique).
@@ -80,8 +85,9 @@ Le statut « payé » ne vient **que** de `processPaymentEvent` (`src/lib/fulfil
 
 Public
 - [ ] Accueil : la photo du marché s'affiche en premier, rotation toutes les 8 s, pastilles cliquables, compte à rebours.
-- [ ] `/stands/reserver` : 3 étapes, erreurs sous les champs, stand en direct, photo jamais coupée.
-- [ ] Paiement de démonstration → « Paiement confirmé » → le stand apparaît sur `/stands` et l'accueil.
+- [ ] `/stands/reserver` renvoie une 404 ; aucun bouton public ou Server Action ne permet de créer une nouvelle réservation.
+- [ ] Les stands déjà confirmés restent visibles sur `/stands` et l'accueil, avec photos non recadrées.
+- [ ] Paiement de démonstration local d'un ticket → « Paiement confirmé » → émission des tickets.
 - [ ] Une demande non payée n'apparaît nulle part sur le site.
 - [ ] `/billetterie` : 1 à 10 tickets, un nom par ticket, total correct → tickets avec QR → PDF.
 - [ ] Lien de confirmation sans `?k=…` → « Lien incomplet ».
@@ -90,8 +96,8 @@ Public
 
 Admin (`/admin`)
 - [ ] `/admin` sans session → redirection vers la connexion ; mauvais mot de passe refusé.
-- [ ] Interrupteurs : fermer les réservations / la billetterie désactive les formulaires.
-- [ ] Modifier les tarifs → prix mis à jour sur l'accueil et dans les formulaires.
+- [ ] Interrupteur de billetterie : fermer les ventes désactive le formulaire de tickets.
+- [ ] Modifier les tarifs → prix mis à jour sur l'accueil et tarifs de ticket sur la billetterie.
 - [ ] Stand : corriger un texte, approuver / refuser / remplacer la photo, masquer / réafficher, affiche exposant, export CSV.
 - [ ] Scanner un ticket sur téléphone : vert « Entrée validée », second scan orange « Déjà utilisé à HHhMM », ticket annulé rouge.
 - [ ] Programme, sponsors, FAQ, affiche : créer, publier, dépublier, supprimer → visible / masqué sur le site.

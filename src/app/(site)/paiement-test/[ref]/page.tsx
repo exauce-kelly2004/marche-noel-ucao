@@ -9,7 +9,7 @@ import { verifyRefKey } from "@/lib/qr";
 
 export const metadata: Metadata = { title: "Paiement de démonstration", robots: { index: false } };
 
-/** Page de paiement factice (adaptateur `mock`). Inexistante si PAYMENT_ENV=live. */
+/** Page de paiement factice (adaptateur `mock`), réservée au développement local. */
 export default async function MockPaymentPage({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ k?: string }> }) {
   const [{ ref }, { k }] = await Promise.all([params, searchParams]);
   if (!mockEnabled() || !verifyRefKey(ref, k)) notFound();

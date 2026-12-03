@@ -20,7 +20,7 @@ export default async function AdminStands({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <Head title="Stands" sub={`${rows.length} demande${rows.length > 1 ? "s" : ""}`}>
+      <Head title="Stands" sub={`${rows.length} dossier${rows.length > 1 ? "s" : ""} enregistré${rows.length > 1 ? "s" : ""} · réservations en ligne désactivées`}>
         <a href={`/api/admin/stands/export${qs ? `?${qs}` : ""}`} className={btnGhost}>Exporter en CSV</a>
       </Head>
       <Card>
@@ -36,7 +36,7 @@ export default async function AdminStands({ searchParams }: { searchParams: Prom
           </label>
           <button type="submit" className="h-10 rounded-[10px] border-0 bg-ink px-4 text-[14px] font-bold text-white">Filtrer</button>
         </form>
-        {rows.length === 0 ? <Empty>Aucune demande ne correspond.</Empty> : (
+        {rows.length === 0 ? <Empty>Aucun dossier ne correspond.</Empty> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[860px] border-collapse">
               <thead><tr><th className={th}>Photo</th><th className={th}>Réf.</th><th className={th}>Stand · produit</th><th className={th}>Exposant</th><th className={th}>Profil</th><th className={th}>Montant</th><th className={th}>Statut</th><th className={th}>Créé le</th><th className={th} /></tr></thead>

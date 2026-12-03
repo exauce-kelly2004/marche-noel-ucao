@@ -101,8 +101,8 @@ export default function Hero({ kicker, subtitle, texts, ticketLabel }: Props) {
             {texts[slide]}
           </p>
           <div className="a-rise a-d4 flex flex-wrap gap-[14px]">
-            <Link href="/stands/reserver" className="btn halo inline-flex h-[62px] items-center gap-3 rounded-full bg-white px-[30px] text-[17px] font-extrabold text-red">
-              Réserver mon stand <span className="arr" aria-hidden>→</span>
+            <Link href="/stands" className="btn halo inline-flex h-[62px] items-center gap-3 rounded-full bg-white px-[30px] text-[17px] font-extrabold text-red">
+              Découvrir les stands <span className="arr" aria-hidden>→</span>
             </Link>
             <Link href="/billetterie" className="btn btn-ink inline-flex h-[62px] items-center gap-3 rounded-full px-7 text-[17px] font-extrabold" style={{ boxShadow: "0 18px 40px -14px rgba(60,0,10,.6)" }}>
               {ticketLabel}

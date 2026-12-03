@@ -14,6 +14,10 @@ export async function proxy(req: NextRequest) {
   const host = (req.headers.get("host") ?? "").toLowerCase().split(":")[0];
   const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/api/admin/");
 
+  if (process.env.VERCEL && isAdminPath && !adminHost) {
+    return new NextResponse("Not Found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex" } });
+  }
+
   if (adminHost) {
     const onAdminHost = host === adminHost;
     if (!onAdminHost && isAdminPath) {

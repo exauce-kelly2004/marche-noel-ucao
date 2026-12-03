@@ -95,15 +95,15 @@ export function ProgramDays({ items }: { items: ProgRow[] }) {
 }
 
 // ── Tarifs ───────────────────────────────────────────────────────────────
-export function PricingBlock({ internal, external, open }: { internal: number; external: number; open: boolean }) {
+export function PricingBlock({ internal, external }: { internal: number; external: number }) {
   const [ext, setExt] = useState(false);
   const tab = (on: boolean) => `h-[46px] rounded-full border-0 px-[22px] text-[15px] font-bold transition-colors ${on ? "bg-white text-ink" : "bg-transparent text-white"}`;
   return (
     <div className="grid grid-cols-1 overflow-hidden rounded-[24px] bg-ink text-white lg:grid-cols-[6fr_5fr]">
       <div className="px-7 py-12 lg:px-16 lg:pb-14 lg:pt-16">
-        <p className="kick !text-white/70">Devenez exposant</p>
+        <p className="kick !text-white/70">Tarifs des stands</p>
         <h2 className="h2 !mb-[18px]">Un stand pour les trois jours.</h2>
-        <p className="mb-9 mt-0 max-w-[440px] text-[16px] leading-[1.7] text-white/[.72]">Aucune restriction de produit. Une seule formule, un tarif selon votre profil.</p>
+        <p className="mb-9 mt-0 max-w-[440px] text-[16px] leading-[1.7] text-white/[.72]">Une seule formule, un tarif selon votre profil.</p>
         <div role="radiogroup" aria-label="Votre profil" className="mb-9 inline-flex rounded-full border border-white/[.14] bg-white/[.08] p-[5px]">
           <button type="button" role="radio" aria-checked={!ext} onClick={() => setExt(false)} className={tab(!ext)}>Étudiant UCAO-UUC</button>
           <button type="button" role="radio" aria-checked={ext} onClick={() => setExt(true)} className={tab(ext)}>Externe</button>
@@ -112,20 +112,12 @@ export function PricingBlock({ internal, external, open }: { internal: number; e
           <span key={String(ext)} className="price-in font-serif text-[72px] leading-[.9] tracking-[-0.02em] lg:text-[112px]">{fcfa(ext ? external : internal)}</span>
           <span className="pb-3 text-[18px] text-white/[.72]">FCFA<br />les 3 jours</span>
         </div>
-        {open ? (
-          <Link href={`/stands/reserver${ext ? "?profil=externe" : ""}`} className="btn btn-red inline-flex h-[60px] items-center gap-3 rounded-full px-[30px] text-[17px] font-bold">
-            Réserver mon stand <span className="arr" aria-hidden>→</span>
-          </Link>
-        ) : (
-          <p className="m-0 inline-flex h-[60px] items-center rounded-full border border-white/30 px-[30px] text-[15px] font-bold text-white/80">Réservations fermées pour le moment</p>
-        )}
       </div>
       <div className="flex flex-col gap-7 bg-ink-3 px-7 py-12 lg:px-14 lg:py-16">
-        <p className="m-0 text-[12px] font-bold uppercase tracking-[.18em] text-white/60">Inclus</p>
+        <p className="m-0 text-[12px] font-bold uppercase tracking-[.18em] text-white/60">À savoir</p>
         {[
           ["Un emplacement pour 3 jours", "Du 16 au 18 décembre, au Site Saint-Jean"],
-          ["Votre fiche sur le site", "Publiée automatiquement dès le paiement"],
-          ["Votre affiche de présentation", "Créée à partir de vos informations"],
+          ["Vitrine publique", "Les stands confirmés sont présentés sur le site"],
         ].map(([t, d]) => (
           <div key={t} className="flex gap-4">
             <span className="text-[18px] text-red" aria-hidden>✦</span>
@@ -133,7 +125,7 @@ export function PricingBlock({ internal, external, open }: { internal: number; e
           </div>
         ))}
         <div className="mt-auto grid grid-cols-3 gap-3 border-t border-white/[.12] pt-7 text-[13px] text-white/75">
-          {["Formulaire et photo du produit", "Paiement en ligne sécurisé", "Fiche publiée"].map((t, i) => (
+          {["16–18 décembre", "Site Saint-Jean", "Cotonou"].map((t, i) => (
             <span key={t}><strong className="block font-serif text-[26px] text-white">{i + 1}</strong>{t}</span>
           ))}
         </div>

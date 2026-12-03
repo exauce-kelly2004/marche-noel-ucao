@@ -8,6 +8,20 @@
       "when": 1794512530395,
       "tag": "0000_crazy_deadpool",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794664532490,
+      "tag": "0001_disable_stand_reservation_faq",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794664532491,
+      "tag": "0002_remove_stand_reservation_faq",
+      "breakpoints": true
     }
   ]
 }
