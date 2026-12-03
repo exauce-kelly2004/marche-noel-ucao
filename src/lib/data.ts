@@ -11,7 +11,15 @@ export const getSettings = cache(async (): Promise<Settings> => {
   const db = await getDb();
   const rows = await db.select().from(schema.settings);
   const out: Record<string, unknown> = { ...DEFAULT_SETTINGS };
-  for (const r of rows) if (r.key in out) out[r.key] = r.value;
+  for (const r of rows) {
+    if (!(r.key in out)) continue;
+    const def = out[r.key];
+    // Objets (tarifs…) : on complète les clés manquantes avec les valeurs par défaut.
+    out[r.key] =
+      def && typeof def === "object" && !Array.isArray(def) && r.value && typeof r.value === "object"
+        ? { ...def, ...(r.value as object) }
+        : r.value;
+  }
   return out as Settings;
 });
 
@@ -95,18 +103,35 @@ export const getFaq = cache(async () => {
   return db.select().from(f).where(eq(f.published, true)).orderBy(asc(f.sort));
 });
 
-/** Textes éditables depuis le dashboard, avec les textes validés de la maquette par défaut. */
+/** FAQ du site : celle du dashboard si elle existe, sinon les 4 questions validées (tarifs et contacts tirés des réglages). */
+export async function getSiteFaq(): Promise<{ question: string; answer: string }[]> {
+  const rows = await getFaq();
+  if (rows.length) return rows.map((r) => ({ question: r.question, answer: r.answer }));
+  const s = await getSettings();
+  const f = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const tel = s.contacts.join(", ").replace(/, ([^,]*)$/, " ou $1");
+  return [
+    { question: "L'entrée au marché est-elle payante ?", answer: "Non. L'entrée au Marché de Noël de l'UCAO-UUC est libre et gratuite pendant les trois jours." },
+    { question: "Comment réserver un stand ?", answer: `Rapprochez-vous du Bureau Exécutif des Étudiants (BEE) de l'UCAO-UUC. Le stand interne coûte ${f(s.prices.standInternal)} FCFA et le stand externe ${f(s.prices.standExternal)} FCFA, pour les trois jours.` },
+    { question: "Comment avoir son ticket pour le Christmas Chill ?", answer: `Le ticket coûte ${f(s.prices.chillTicket)} FCFA. Il s'obtient auprès du BEE de l'UCAO-UUC. Pour toute question : ${tel}.` },
+    { question: "Peut-on payer ou réserver en ligne ?", answer: "Non. Ce site sert uniquement à vous informer : aucune vente, aucune réservation et aucun paiement ne se font en ligne." },
+  ];
+}
+
+/** Textes éditables depuis le dashboard, avec les textes validés (maquette v15) par défaut. */
 export const CONTENT_DEFAULTS = {
-  "hero.kicker": "UCAO-UUC · 16, 17 & 18 décembre 2026",
-  "hero.subtitle": "Trois jours de marché, de jeux et de fête à l'université.",
-  "hero.slide1": "Le marché : des stands où tout se vend, des gourmandises aux gadgets. Étudiants comme exposants externes.",
-  "hero.slide2": "Jeux, concours et tirages de la tombola : chaque journée du marché réserve ses surprises et ses lots.",
-  "hero.slide3": "Vendredi 18 décembre, le marché se termine en fête avec la grande soirée de clôture.",
-  "intro.title": "Le Marché de Noël s'installe à l'UCAO-UUC.",
+  "hero.lead":
+    "Trois jours de stands, de jeux et de fête au siège de l'UCAO-UUC, Site Saint-Jean, avant le Christmas Chill du 18 décembre.",
+  "intro.title": "Toute l'UCAO-UUC se met à l'heure de Noël.",
   "intro.text":
-    "Du 16 au 18 décembre, le siège de l'UCAO-UUC au Site Saint-Jean accueille le marché, les jeux et la grande soirée de clôture.",
-  "sponsors.text": "Merci à nos sponsors : leur soutien finance chaque stand, chaque jeu et la soirée du 18.",
-  "footer.tagline": "Venez partager la magie de Noël et la joie des fêtes avec nous.",
+    "Du 16 au 18 décembre 2026, l'Université Catholique de l'Afrique de l'Ouest, Unité Universitaire à Cotonou, ouvre son siège du Site Saint-Jean au Marché de Noël. Porté par l'ESMEA et organisé par le Bureau Exécutif des Étudiants, il réunit les stands de la communauté UCAO-UUC et d'exposants venus de l'extérieur, des jeux, des concours, puis le Christmas Chill pour finir en beauté.",
+  "stands.lead":
+    "Les exposants confirmés du Marché de Noël de l'UCAO-UUC : gourmandises, boissons, artisanat, mode, high-tech et bien plus.",
+  "chill.text":
+    "La soirée détente qui clôture le Marché de Noël de l'UCAO-UUC. On se pose, on partage un verre, on profite de l'ambiance de Noël entre amis, au Site Saint-Jean.",
+  "sponsors.text": "Merci à nos partenaires : leur soutien fait vivre le Marché de Noël de l'UCAO-UUC.",
+  "footer.tagline":
+    "Un événement de l'Université Catholique de l'Afrique de l'Ouest, Unité Universitaire à Cotonou, porté par l'ESMEA et organisé par le Bureau Exécutif des Étudiants (BEE).",
 } as const;
 export type ContentKey = keyof typeof CONTENT_DEFAULTS;
 

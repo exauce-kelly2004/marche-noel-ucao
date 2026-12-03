@@ -42,10 +42,13 @@ export default async function AdminSettings() {
     <>
       <Head title="Paramètres" />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <Card title="Événement, infoline et réseaux sociaux">
+        <Card title="Événement, contacts et tarifs" sub="Les contacts et les tarifs sont affichés sur le site à titre d’information (aucun paiement en ligne).">
           <form action={saveSettings} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className={`${lab} sm:col-span-2`}>Ouverture du marché (compte à rebours)<input className={inp} name="eventStart" defaultValue={s.eventStart} placeholder="2026-12-16T00:00:00+01:00" /></label>
-            <label className={`${lab} sm:col-span-2`}>Infoline (un numéro par ligne)<textarea className={`${inp} h-20 py-2`} name="infoline" defaultValue={s.infoline.join("\n")} /></label>
+            <label className={`${lab} sm:col-span-2`}>Contacts affichés sur le site (un numéro par ligne, dans l’ordre)<textarea className={`${inp} h-24 py-2`} name="contacts" defaultValue={s.contacts.join("\n")} /></label>
+            <label className={lab}>Stand interne (FCFA)<input className={inp} name="standInternal" inputMode="numeric" defaultValue={s.prices.standInternal} /></label>
+            <label className={lab}>Stand externe (FCFA)<input className={inp} name="standExternal" inputMode="numeric" defaultValue={s.prices.standExternal} /></label>
+            <label className={`${lab} sm:col-span-2`}>Ticket Christmas Chill (FCFA)<input className={inp} name="chillTicket" inputMode="numeric" defaultValue={s.prices.chillTicket} /></label>
             {["facebook", "instagram", "tiktok", "whatsapp"].map((k) => (
               <label key={k} className={lab}><span className="capitalize">{k}</span><input className={inp} name={k} type="url" defaultValue={s.socials?.[k] ?? ""} placeholder="https://" /></label>
             ))}
@@ -54,7 +57,7 @@ export default async function AdminSettings() {
         </Card>
 
         <Card title="Interrupteurs" sub="Chaque interrupteur s'applique au site immédiatement.">
-          <Switch name="programVisible" on={s.programVisible} action={toggleSetting} label="Programme visible sur le site" />
+          <Switch name="sponsorsVisible" on={s.sponsorsVisible} action={toggleSetting} label="Afficher la section Sponsors sur le site (si au moins un sponsor est publié)" />
           <Switch name="posterDownload" on={s.posterDownload} action={toggleSetting} label="Téléchargement de l’affiche" />
           <Switch name="posterShare" on={s.posterShare} action={toggleSetting} label="Partage de l’affiche" />
         </Card>

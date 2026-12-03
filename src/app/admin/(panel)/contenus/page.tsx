@@ -7,15 +7,13 @@ import { CONTENT_DEFAULTS, getContent, type ContentKey } from "@/lib/data";
 import { deleteRow, saveContent, saveFaq, savePoster } from "../../actions";
 
 const LABELS: Record<ContentKey, string> = {
-  "hero.kicker": "Hero — ligne du haut",
-  "hero.subtitle": "Hero — phrase d'accroche",
-  "hero.slide1": "Hero — texte « On achète »",
-  "hero.slide2": "Hero — texte « On joue »",
-  "hero.slide3": "Hero — texte « On fête » ({prix} = prix du ticket)",
-  "intro.title": "Section « Bienvenue » — titre",
-  "intro.text": "Section « Bienvenue » — texte",
-  "sponsors.text": "Section sponsors — texte",
-  "footer.tagline": "Pied de page — accroche",
+  "hero.lead": "Accueil — phrase sous le grand titre",
+  "intro.title": "Section « Bienvenue à l'UCAO-UUC » — titre",
+  "intro.text": "Section « Bienvenue à l'UCAO-UUC » — texte",
+  "stands.lead": "Section « Les stands » — texte d'introduction",
+  "chill.text": "Section « Christmas Chill » — texte",
+  "sponsors.text": "Section « Partenaires » — texte",
+  "footer.tagline": "Pied de page — présentation de l'événement",
 };
 
 function FaqForm({ f }: { f?: FaqItem }) {

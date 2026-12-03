@@ -99,7 +99,7 @@ export async function logout() {
 }
 
 // ── Réglages ─────────────────────────────────────────────────────────────
-const TOGGLES = ["programVisible", "posterDownload", "posterShare"] as const;
+const TOGGLES = ["sponsorsVisible", "posterDownload", "posterShare"] as const;
 
 export async function toggleSetting(fd: FormData) {
   await requireAdmin();
@@ -113,17 +113,28 @@ export async function toggleSetting(fd: FormData) {
 
 export async function saveSettings(fd: FormData) {
   await requireAdmin();
-  const infoline = str(fd, "infoline").split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
+  const contacts = str(fd, "contacts").split(/[\n,;]+/).map((s) => s.trim().slice(0, 30)).filter(Boolean).slice(0, 5);
+  const price = (k: string) => {
+    const n = Number(str(fd, k, 12).replace(/\D/g, ""));
+    return Number.isFinite(n) && n > 0 && n <= 10_000_000 ? n : null;
+  };
+  const current = (await getSettings()).prices;
+  const prices = {
+    standInternal: price("standInternal") ?? current.standInternal,
+    standExternal: price("standExternal") ?? current.standExternal,
+    chillTicket: price("chillTicket") ?? current.chillTicket,
+  };
   const socials: Record<string, string> = {};
   for (const k of ["facebook", "instagram", "tiktok", "whatsapp"]) {
     const v = cleanUrl(str(fd, k, 300));
     if (v.startsWith("https://")) socials[k] = v;
   }
   const start = str(fd, "eventStart", 40);
-  if (infoline.length) await setSetting("infoline", infoline);
+  if (contacts.length) await setSetting("contacts", contacts);
+  await setSetting("prices", prices);
   await setSetting("socials", socials);
   if (!Number.isNaN(Date.parse(start))) await setSetting("eventStart", start);
-  await audit("update", "settings", "general", { infoline, socials, start });
+  await audit("update", "settings", "general", { contacts, prices, socials, start });
   refresh();
 }
 
