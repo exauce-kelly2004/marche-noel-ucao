@@ -16,3 +16,6 @@ ACCES-ADMIN-PRODUCTION.local.txt
 .data
 public/uploads
 .vercel
+
+# Sauvegardes de la base (données personnelles)
+sauvegardes/
