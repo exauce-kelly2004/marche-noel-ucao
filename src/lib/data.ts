@@ -68,14 +68,6 @@ export const countPublishedStands = cache(async (): Promise<number> => {
   return r?.n ?? 0;
 });
 
-export const getProgram = cache(async () => {
-  const s = await getSettings();
-  if (!s.programVisible) return [];
-  const db = await getDb();
-  const p = schema.programItems;
-  return db.select().from(p).where(eq(p.published, true)).orderBy(asc(p.day), asc(p.sort), asc(p.startTime));
-});
-
 export const getSponsors = cache(async () => {
   const db = await getDb();
   const sp = schema.sponsors;
@@ -84,17 +76,6 @@ export const getSponsors = cache(async () => {
     main: rows.find((r) => r.tier === "main") ?? null,
     officials: rows.filter((r) => r.tier === "official"),
   };
-});
-
-export const getPoster = cache(async () => {
-  const db = await getDb();
-  const [p] = await db
-    .select()
-    .from(schema.eventPoster)
-    .where(and(eq(schema.eventPoster.published, true)))
-    .orderBy(desc(schema.eventPoster.updatedAt))
-    .limit(1);
-  return p ?? null;
 });
 
 export const getFaq = cache(async () => {

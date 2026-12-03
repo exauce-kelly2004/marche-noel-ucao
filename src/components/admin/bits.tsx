@@ -7,7 +7,7 @@ export function Head({ title, sub, children }: { title: string; sub?: string; ch
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
         {sub && <p className="mb-1 mt-0 text-[13px] text-ink-2">{sub}</p>}
-        <h1 className="m-0 font-serif text-[30px] font-medium lg:text-[36px]">{title}</h1>
+        <h1 className="m-0 font-serif text-[26px] font-semibold tracking-[-.02em] lg:text-[32px]">{title}</h1>
       </div>
       <div className="flex flex-wrap gap-[10px]">{children}</div>
     </div>
@@ -16,8 +16,8 @@ export function Head({ title, sub, children }: { title: string; sub?: string; ch
 
 export function Card({ title, sub, children, className = "" }: { title?: string; sub?: string; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-[14px] bg-white px-5 py-[22px] lg:px-6 ${className}`}>
-      {title && <h2 className="mb-[6px] mt-0 font-serif text-[22px] font-medium">{title}</h2>}
+    <section className={`rounded-[18px] border border-[#F1E9E4] bg-white px-5 py-[22px] lg:px-6 ${className}`}>
+      {title && <h2 className="mb-[6px] mt-0 font-serif text-[19px] font-semibold tracking-[-.01em]">{title}</h2>}
       {sub && <p className="mb-[14px] mt-0 text-[13px] text-ink-2">{sub}</p>}
       {children}
     </section>
@@ -53,7 +53,7 @@ export function Pills({ base, param, current, options }: { base: string; param: 
     <div className="flex flex-wrap gap-[6px] text-[13px] font-bold">
       {options.map(([value, label]) => (
         <Link key={value} href={value ? `${base}?${param}=${encodeURIComponent(value)}` : base}
-          className={`rounded-full px-3 py-[7px] ${current === value ? "bg-ink text-white hover:text-white" : "bg-[#F7F3EF] text-ink"}`}>
+          className={`rounded-full px-3 py-[7px] ${current === value ? "bg-red text-white hover:text-white" : "bg-[#F7F3EF] text-ink"}`}>
           {label}
         </Link>
       ))}

@@ -10,23 +10,6 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export const DAYS = [
-  { key: "2026-12-16", num: "16", weekday: "Mercredi", label: "Mercredi 16 décembre", sub: "Ouverture du marché" },
-  { key: "2026-12-17", num: "17", weekday: "Jeudi", label: "Jeudi 17 décembre", sub: "Jeux et concours" },
-  { key: "2026-12-18", num: "18", weekday: "Vendredi", label: "Vendredi 18 décembre", sub: "Dernier jour et soirée" },
-] as const;
-export type DayKey = (typeof DAYS)[number]["key"];
-
-export const PROGRAM_TYPES = {
-  jeu: "Jeu",
-  concours: "Concours",
-  tombola: "Tombola",
-  animation: "Animation",
-  karaoke: "Karaoké",
-  soiree: "Soirée",
-  autre: "Autre",
-} as const;
-
 export const VENUE = "Siège de l'UCAO-UUC, Site Saint-Jean, Cotonou";
 
 /** 10000 → « 10 000 » */

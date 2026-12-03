@@ -1,10 +1,10 @@
 import { asc } from "drizzle-orm";
 import { Card, Head, inp, lab } from "@/components/admin/bits";
-import { Submit, UploadField } from "@/components/admin/ui";
+import { Submit } from "@/components/admin/ui";
 import { getDb, schema } from "@/db";
 import type { FaqItem } from "@/db/schema";
 import { CONTENT_DEFAULTS, getContent, type ContentKey } from "@/lib/data";
-import { deleteRow, saveContent, saveFaq, savePoster } from "../../actions";
+import { deleteRow, saveContent, saveFaq } from "../../actions";
 
 const LABELS: Record<ContentKey, string> = {
   "hero.lead": "Accueil — phrase sous le grand titre",
@@ -34,27 +34,14 @@ function FaqForm({ f }: { f?: FaqItem }) {
 
 export default async function AdminContent() {
   const db = await getDb();
-  const [[poster], faq, content] = await Promise.all([
-    db.select().from(schema.eventPoster).limit(1),
+  const [faq, content] = await Promise.all([
     db.select().from(schema.faqItems).orderBy(asc(schema.faqItems.sort)),
     getContent(),
   ]);
   return (
     <>
-      <Head title="Affiche & contenus" />
+      <Head title="Textes & FAQ" />
       <div className="flex flex-col gap-6">
-        <Card title="Affiche officielle" sub="Une seule affiche. La section n'apparaît sur l'accueil que si l'affiche est publiée. Les boutons Télécharger / Partager s'activent dans les réglages rapides.">
-          <form action={savePoster} className="flex flex-col gap-4">
-            <UploadField name="imageUrl" label="Image de l'affiche (JPG, PNG ou WebP)" initial={poster?.imageUrl} />
-            <UploadField name="pdfUrl" label="Version PDF à télécharger (facultatif)" initial={poster?.pdfUrl ?? ""} accept="application/pdf" compress={false} />
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="flex items-center gap-2 text-[14px] font-semibold"><input type="checkbox" name="published" defaultChecked={poster?.published ?? false} className="h-[18px] w-[18px] accent-red" />Publiée sur le site</label>
-              <Submit>Enregistrer l&apos;affiche</Submit>
-              {poster && <><input type="hidden" name="id" value={poster.id} /><button type="submit" formAction={deleteRow.bind(null, "event_poster")} className="h-10 rounded-[10px] border border-solid border-field bg-white px-4 text-[14px] font-bold text-ink-2">Retirer l&apos;affiche</button></>}
-            </div>
-          </form>
-        </Card>
-
         <Card title="Questions fréquentes">
           {faq.map((f) => <FaqForm key={f.id} f={f} />)}
           <details className="border-t border-[#F1E9E4] pt-3">
@@ -63,7 +50,7 @@ export default async function AdminContent() {
           </details>
         </Card>
 
-        <Card title="Textes du site" sub="Laissez un champ vide pour revenir au texte d'origine. Le titre « Le Marché de Noël » du hero n'est pas modifiable.">
+        <Card title="Textes du site" sub="Laissez un champ vide pour revenir au texte d'origine. Le grand titre de l'accueil n'est pas modifiable.">
           <form action={saveContent} className="grid grid-cols-1 gap-3">
             {(Object.keys(CONTENT_DEFAULTS) as ContentKey[]).map((k) => (
               <label key={k} className={lab}>{LABELS[k]}

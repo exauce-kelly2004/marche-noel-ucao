@@ -5,7 +5,7 @@ import { and, eq, gt, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb, schema } from "@/db";
-import { CATEGORIES, DAYS, PROGRAM_TYPES } from "@/lib/constants";
+import { CATEGORIES } from "@/lib/constants";
 import { CONTENT_DEFAULTS, getSettings, setSetting } from "@/lib/data";
 import { getAdminCredentials, saveAdminCredentials } from "@/lib/admin-auth";
 import { getSession, requireAdmin, revokeSessions } from "@/lib/session";
@@ -99,7 +99,7 @@ export async function logout() {
 }
 
 // ── Réglages ─────────────────────────────────────────────────────────────
-const TOGGLES = ["sponsorsVisible", "posterDownload", "posterShare"] as const;
+const TOGGLES = ["sponsorsVisible"] as const;
 
 export async function toggleSetting(fd: FormData) {
   await requireAdmin();
@@ -197,31 +197,6 @@ export async function deleteStand(fd: FormData) {
   redirect("/admin/stands");
 }
 
-// ── Programme ────────────────────────────────────────────────────────────
-export async function saveProgramItem(fd: FormData) {
-  await requireAdmin();
-  const id = str(fd, "id");
-  const day = str(fd, "day") as (typeof DAYS)[number]["key"];
-  const type = str(fd, "type") as keyof typeof PROGRAM_TYPES;
-  const values = {
-    day,
-    type: type in PROGRAM_TYPES ? type : ("autre" as const),
-    startTime: str(fd, "startTime", 5),
-    endTime: str(fd, "endTime", 5) || null,
-    title: str(fd, "title", 120),
-    description: str(fd, "description", 300),
-    place: str(fd, "place", 120),
-    sort: int(fd, "sort"),
-    published: on(fd, "published"),
-  };
-  if (!DAYS.some((d) => d.key === day) || !values.title || !/^\d{2}:\d{2}$/.test(values.startTime)) return;
-  const db = await getDb();
-  if (id) await db.update(schema.programItems).set(values).where(eq(schema.programItems.id, id));
-  else await db.insert(schema.programItems).values(values);
-  await audit(id ? "update" : "create", "program_item", id || null, values);
-  refresh();
-}
-
 // ── Sponsors ─────────────────────────────────────────────────────────────
 export async function saveSponsor(fd: FormData) {
   await requireAdmin();
@@ -240,21 +215,6 @@ export async function saveSponsor(fd: FormData) {
   if (id) await db.update(schema.sponsors).set(values).where(eq(schema.sponsors.id, id));
   else await db.insert(schema.sponsors).values(values);
   await audit(id ? "update" : "create", "sponsor", id || null, values);
-  refresh();
-}
-
-// ── Affiche officielle (une seule) ───────────────────────────────────────
-export async function savePoster(fd: FormData) {
-  await requireAdmin();
-  const imageUrl = cleanUrl(str(fd, "imageUrl", 500));
-  const pdfUrl = cleanUrl(str(fd, "pdfUrl", 500)) || null;
-  const published = on(fd, "published");
-  if (!imageUrl) return;
-  const db = await getDb();
-  const [existing] = await db.select().from(schema.eventPoster).limit(1);
-  if (existing) await db.update(schema.eventPoster).set({ imageUrl, pdfUrl, published, updatedAt: new Date() }).where(eq(schema.eventPoster.id, existing.id));
-  else await db.insert(schema.eventPoster).values({ imageUrl, pdfUrl, published });
-  await audit("save", "event_poster", existing?.id ?? null, { imageUrl, pdfUrl, published });
   refresh();
 }
 
@@ -285,16 +245,14 @@ export async function saveContent(fd: FormData) {
   refresh();
 }
 
-// ── Suppressions (programme, sponsors, FAQ, affiche) ─────────────────────
+// ── Suppressions (sponsors, FAQ) ─────────────────────
 /** L'entité est liée côté serveur (`deleteRow.bind(null, "sponsor")`) ; l'id vient du formulaire. */
-export async function deleteRow(entity: "program_item" | "sponsor" | "faq_item" | "event_poster", fd: FormData) {
+export async function deleteRow(entity: "sponsor" | "faq_item", fd: FormData) {
   await requireAdmin();
   const id = str(fd, "id");
   const db = await getDb();
-  if (entity === "program_item") await db.delete(schema.programItems).where(eq(schema.programItems.id, id));
-  else if (entity === "sponsor") await db.delete(schema.sponsors).where(eq(schema.sponsors.id, id));
+  if (entity === "sponsor") await db.delete(schema.sponsors).where(eq(schema.sponsors.id, id));
   else if (entity === "faq_item") await db.delete(schema.faqItems).where(eq(schema.faqItems.id, id));
-  else if (entity === "event_poster") await db.delete(schema.eventPoster).where(eq(schema.eventPoster.id, id));
   else return;
   await audit("delete", entity, id);
   refresh();

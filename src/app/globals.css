@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Tokens du design system — un seul rouge, l'encre, blancs et sables. Aucun or. */
+/* Tokens du design system (dashboard) — mêmes couleurs que le site : rouge #C8102E, encre, blancs et sables. Aucun or. */
 @theme {
   --color-red: #c8102e;
   --color-red-hover: #a50d26;
@@ -16,9 +16,9 @@
   --color-success-bg: #e3f2ea;
   --color-pending: #8a5a12;
   --color-pending-bg: #fdf3e1;
-  --font-sans: var(--font-dm), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-script: var(--font-vibes), cursive;
+  /* Mêmes polices que le site public : Figtree (texte) et Unbounded (titres). */
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-unbounded), system-ui, sans-serif;
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
   --breakpoint-lg: 61.3125rem; /* 981 px, comme la maquette */
 }

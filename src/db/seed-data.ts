@@ -6,9 +6,6 @@ type AnyDb = PgDatabase<PgQueryResultHKT, typeof schema>;
 /** Valeurs par défaut des réglages (cahier des charges §1 et prompt §3). */
 export const DEFAULT_SETTINGS = {
   eventStart: "2026-12-16T00:00:00+01:00",
-  programVisible: true,
-  posterDownload: false,
-  posterShare: false,
   /** La section Sponsors n'apparaît sur le site que si l'administrateur l'active (et publie au moins un sponsor). */
   sponsorsVisible: false,
   infoline: ["+229 66 40 53 77", "01 53 34 67 47"],
@@ -43,7 +40,7 @@ export const FAQ = [
 
 /**
  * Seed idempotent : réglages par défaut + FAQ de la maquette.
- * Aucun faux stand, sponsor ou programme (tables vides → états vides).
+ * Aucun faux stand ni sponsor (tables vides → sections masquées).
  */
 export async function seed(db: AnyDb) {
   for (const [key, value] of Object.entries(DEFAULT_SETTINGS)) {

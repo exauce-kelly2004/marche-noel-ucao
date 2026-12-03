@@ -1,23 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Figtree, Great_Vibes, Playfair_Display, Unbounded } from "next/font/google";
+import { Figtree, Unbounded } from "next/font/google";
 import { siteUrl } from "@/lib/constants";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-const dm = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-dm",
-  display: "swap",
-});
-const vibes = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-vibes", display: "swap" });
-// Site public : Unbounded (titres) + Figtree (texte).
+// Site public et dashboard : Unbounded (titres) + Figtree (texte).
 const unbounded = Unbounded({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-unbounded", display: "swap" });
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-figtree", display: "swap" });
 
@@ -43,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#C8102E", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" data-theme="rouge" suppressHydrationWarning className={`${playfair.variable} ${dm.variable} ${vibes.variable} ${unbounded.variable} ${figtree.variable}`}>
+    <html lang="fr" data-scroll-behavior="smooth" data-theme="rouge" suppressHydrationWarning className={`${unbounded.variable} ${figtree.variable}`}>
       {/* suppressHydrationWarning : certaines extensions de navigateur ajoutent des attributs à <body>. */}
       <body suppressHydrationWarning>{children}</body>
     </html>
