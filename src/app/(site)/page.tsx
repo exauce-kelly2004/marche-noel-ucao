@@ -3,17 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import StandKiosk from "@/components/StandKiosk";
-import { Countdown, Faq, PricingBlock, ProgramDays, ShareButton, SoireeBlock, type ProgRow } from "@/components/HomeWidgets";
-import { CATEGORIES, VENUE, fcfa, publicName, siteUrl } from "@/lib/constants";
-import { countPaidStands, getContent, getFaq, getPaidStands, getPoster, getProgram, getSettings, getSponsors } from "@/lib/data";
+import { Countdown, Faq, ProgramDays, ShareButton, SoireeInfo, type ProgRow } from "@/components/HomeWidgets";
+import { CATEGORIES, VENUE, siteUrl } from "@/lib/constants";
+import { countPublishedStands, getContent, getFaq, getPoster, getProgram, getPublishedStands, getSettings, getSponsors } from "@/lib/data";
 
 const MARQUEE = ["Gourmandises", "Mode", "Artisanat", "Beauté", "High-tech", "Jeux", "Tombola", "Soirée"];
 
 export default async function HomePage() {
   const [settings, content, stands, standCount, program, sponsors, poster, faq] = await Promise.all([
-    getSettings(), getContent(), getPaidStands(3), countPaidStands(), getProgram(), getSponsors(), getPoster(), getFaq(),
+    getSettings(), getContent(), getPublishedStands(4), countPublishedStands(), getProgram(), getSponsors(), getPoster(), getFaq(),
   ]);
-  const { prices } = settings;
   const hasSponsors = Boolean(sponsors.main) || sponsors.officials.length > 0;
 
   return (
@@ -23,8 +22,7 @@ export default async function HomePage() {
         <Hero
           kicker={content["hero.kicker"]}
           subtitle={content["hero.subtitle"]}
-          texts={[content["hero.slide1"], content["hero.slide2"], content["hero.slide3"].replace("{prix}", fcfa(prices.ticket))]}
-          ticketLabel={`Mon ticket · ${fcfa(prices.ticket)} F`}
+          texts={[content["hero.slide1"], content["hero.slide2"], content["hero.slide3"]]}
         />
         <div className="relative z-[6] mx-auto -mt-14 grid max-w-[1240px] grid-cols-1 items-center gap-6 rounded-[28px] border border-line bg-white px-5 py-[26px] lg:grid-cols-2 lg:gap-8 lg:px-10 lg:py-[30px]" style={{ boxShadow: "0 34px 70px -34px rgba(94,6,20,.45)" }}>
           <div>
@@ -122,7 +120,7 @@ export default async function HomePage() {
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {stands.map((s) => (
-              <StandKiosk key={s.id} standName={s.standName} productName={s.productName} category={s.category} exhibitor={publicName(s.firstName, s.lastName)} photoUrl={s.photoUrl} />
+              <StandKiosk key={s.id} standName={s.standName} productName={s.productName} category={s.category} exhibitor={s.exhibitorName} photoUrl={s.photoUrl} />
             ))}
             {stands.length === 0 && <p className="col-span-full m-0 rounded-[18px] bg-white px-6 py-12 text-center text-[15px] text-ink-2">Les stands confirmés seront présentés ici.</p>}
           </div>
@@ -130,14 +128,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* TARIFS */}
-      <section id="tarifs" className="wrap max-w-[1240px] py-[72px] lg:py-[120px]">
-        <PricingBlock internal={prices.standInternal} external={prices.standExternal} />
-      </section>
-
-      {/* SOIRÉE */}
-      <section id="soiree" className="wrap max-w-[1440px] pb-[72px] lg:pb-[104px]">
-        <SoireeBlock price={prices.ticket} max={settings.ticketMaxPerOrder} open={settings.ticketsOpen} sponsorName={sponsors.main?.name ?? null} />
+      {/* SOIRÉE (information uniquement) */}
+      <section id="soiree" className="wrap max-w-[1440px] py-[72px] lg:py-[104px]">
+        <SoireeInfo infoline={settings.infoline} />
       </section>
 
       {/* AFFICHE OFFICIELLE — absente tant qu'aucune affiche n'est publiée */}

@@ -9,7 +9,6 @@ const NAV = [
   { href: "/", label: "Accueil" },
   { href: "/programme", label: "Programme" },
   { href: "/stands", label: "Les stands" },
-  { href: "/billetterie", label: "Billetterie" },
   { href: "/infos", label: "Infos pratiques" },
 ];
 
@@ -44,9 +43,6 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-[10px]">
-          <Link href="/billetterie" className="btn btn-ink hidden h-12 items-center gap-2 rounded-full px-5 text-[15px] font-extrabold sm:inline-flex">
-            Ticket
-          </Link>
           <Link href="/stands" className="btn btn-red hidden h-12 items-center gap-[10px] rounded-full px-[22px] text-[15px] font-extrabold md:inline-flex">
             Les stands <span className="arr" aria-hidden>→</span>
           </Link>
@@ -71,10 +67,7 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <Link href="/billetterie" className="btn-ink flex h-12 items-center justify-center rounded-full text-[15px] font-extrabold">Ticket</Link>
-            <Link href="/stands" className="btn-red flex h-12 items-center justify-center rounded-full text-[15px] font-extrabold">Les stands</Link>
-          </div>
+          <Link href="/stands" className="btn-red mt-4 flex h-12 items-center justify-center rounded-full text-[15px] font-extrabold">Découvrir les stands</Link>
         </nav>
       )}
     </header>

@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { DAYS, PROGRAM_TYPES, fcfa } from "@/lib/constants";
+import { DAYS, PROGRAM_TYPES } from "@/lib/constants";
 
 // ── Compte à rebours ─────────────────────────────────────────────────────
 export function Countdown({ target }: { target: string }) {
@@ -94,119 +93,22 @@ export function ProgramDays({ items }: { items: ProgRow[] }) {
   );
 }
 
-// ── Tarifs ───────────────────────────────────────────────────────────────
-export function PricingBlock({ internal, external }: { internal: number; external: number }) {
-  const [ext, setExt] = useState(false);
-  const tab = (on: boolean) => `h-[46px] rounded-full border-0 px-[22px] text-[15px] font-bold transition-colors ${on ? "bg-white text-ink" : "bg-transparent text-white"}`;
-  return (
-    <div className="grid grid-cols-1 overflow-hidden rounded-[24px] bg-ink text-white lg:grid-cols-[6fr_5fr]">
-      <div className="px-7 py-12 lg:px-16 lg:pb-14 lg:pt-16">
-        <p className="kick !text-white/70">Tarifs des stands</p>
-        <h2 className="h2 !mb-[18px]">Un stand pour les trois jours.</h2>
-        <p className="mb-9 mt-0 max-w-[440px] text-[16px] leading-[1.7] text-white/[.72]">Une seule formule, un tarif selon votre profil.</p>
-        <div role="radiogroup" aria-label="Votre profil" className="mb-9 inline-flex rounded-full border border-white/[.14] bg-white/[.08] p-[5px]">
-          <button type="button" role="radio" aria-checked={!ext} onClick={() => setExt(false)} className={tab(!ext)}>Étudiant UCAO-UUC</button>
-          <button type="button" role="radio" aria-checked={ext} onClick={() => setExt(true)} className={tab(ext)}>Externe</button>
-        </div>
-        <div className="mb-10 flex items-end gap-[14px]">
-          <span key={String(ext)} className="price-in font-serif text-[72px] leading-[.9] tracking-[-0.02em] lg:text-[112px]">{fcfa(ext ? external : internal)}</span>
-          <span className="pb-3 text-[18px] text-white/[.72]">FCFA<br />les 3 jours</span>
-        </div>
-      </div>
-      <div className="flex flex-col gap-7 bg-ink-3 px-7 py-12 lg:px-14 lg:py-16">
-        <p className="m-0 text-[12px] font-bold uppercase tracking-[.18em] text-white/60">À savoir</p>
-        {[
-          ["Un emplacement pour 3 jours", "Du 16 au 18 décembre, au Site Saint-Jean"],
-          ["Vitrine publique", "Les stands confirmés sont présentés sur le site"],
-        ].map(([t, d]) => (
-          <div key={t} className="flex gap-4">
-            <span className="text-[18px] text-red" aria-hidden>✦</span>
-            <span><strong className="block text-[16px]">{t}</strong><span className="text-[14px] text-white/65">{d}</span></span>
-          </div>
-        ))}
-        <div className="mt-auto grid grid-cols-3 gap-3 border-t border-white/[.12] pt-7 text-[13px] text-white/75">
-          {["16–18 décembre", "Site Saint-Jean", "Cotonou"].map((t, i) => (
-            <span key={t}><strong className="block font-serif text-[26px] text-white">{i + 1}</strong>{t}</span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ── QR d'exemple (décoratif, maquette) ───────────────────────────────────
-export function SampleQr({ size = 100 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 21 21" role="img" aria-label="QR code d'exemple" shapeRendering="crispEdges">
-      <rect width="21" height="21" fill="#FFFFFF" />
-      <path fill="#1C1416" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM9 3h1v3H9zM8 8h3v1H8zM12 8h2v2h-2zM15 8h3v1h-3zM19 8h2v3h-2zM8 10h1v3H8zM10 11h3v1h-3zM14 11h2v2h-2zM17 10h1v4h-1zM0 8h2v2H0zM3 9h3v1H3zM1 11h4v1H1zM5 12h2v1H5zM9 14h2v2H9zM12 14h1v3h-1zM14 15h3v1h-3zM18 15h3v2h-3zM8 17h3v1H8zM14 18h2v3h-2zM17 18h1v3h-1zM19 19h2v2h-2zM10 19h3v2h-3z" />
-    </svg>
-  );
-}
-
-// ── Soirée festive : ticket en direct ────────────────────────────────────
-export function SoireeBlock({ price, max, open, sponsorName }: { price: number; max: number; open: boolean; sponsorName: string | null }) {
-  const [name, setName] = useState("");
-  const [qty, setQty] = useState(1);
-  const href = `/billetterie?qte=${qty}${name.trim() ? `&nom=${encodeURIComponent(name.trim())}` : ""}`;
+// ── Soirée festive (information uniquement, aucune vente) ────────────────
+export function SoireeInfo({ infoline }: { infoline: string[] }) {
   return (
     <div className="relative overflow-hidden rounded-[24px] bg-ink px-6 py-12 text-white lg:rounded-[32px] lg:p-[76px]">
       <Image src="/images/soiree-bokeh.webp" alt="" aria-hidden fill sizes="100vw" className="object-cover opacity-35 mix-blend-screen" />
       <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(28,20,22,.96) 30%, rgba(28,20,22,.6) 100%)" }} />
-      <div className="relative grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-        <div>
-          <p className="m-0 text-[13px] font-extrabold uppercase tracking-[.2em] text-white/70">Vendredi 18 décembre 2026</p>
-          <h2 className="m-0 font-normal">
-            <span className="mt-[10px] block font-serif text-[64px] italic leading-[1.25] lg:text-[96px]">Soirée</span>
-            <span className="h2 !mb-[18px] block !leading-[1.05]">festive de clôture</span>
-          </h2>
-          <p className="mb-[26px] mt-0 max-w-[460px] text-[17px] leading-[1.6] text-white/85">Votre ticket porte votre nom et un QR code unique, scanné à l&apos;entrée. Essayez : tapez votre nom.</p>
-          <label className="mb-4 block max-w-[420px]">
-            <span className="mb-2 block text-[13px] font-bold text-white/85">Nom sur le ticket</span>
-            <input type="text" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} placeholder="Votre nom et prénom" className="h-14 w-full rounded-[14px] border-[1.5px] border-white/35 bg-white/10 px-[18px] text-[17px] font-semibold text-white placeholder:text-white/50 focus:border-white focus:outline-none" />
-          </label>
-          <div className="flex flex-wrap items-center gap-[14px]">
-            <div className="flex h-[60px] items-center rounded-full border border-white/30 bg-white/10">
-              <button type="button" aria-label="Retirer un ticket" onClick={() => setQty((q) => Math.max(1, q - 1))} className="h-[60px] w-14 border-0 bg-transparent text-[24px] text-white">−</button>
-              <span className="min-w-[34px] text-center font-serif text-[24px] font-semibold" aria-live="polite">{qty}</span>
-              <button type="button" aria-label="Ajouter un ticket" onClick={() => setQty((q) => Math.min(max, q + 1))} className="h-[60px] w-14 border-0 bg-transparent text-[24px] text-white">+</button>
-            </div>
-            {open ? (
-              <Link href={href} className="btn btn-red inline-flex h-[60px] items-center gap-[10px] rounded-full px-7 text-[17px] font-extrabold">
-                Acheter · {fcfa(qty * price)} FCFA <span className="arr" aria-hidden>→</span>
-              </Link>
-            ) : (
-              <span className="inline-flex h-[60px] items-center rounded-full border border-white/30 px-7 text-[15px] font-bold text-white/80">Billetterie fermée pour le moment</span>
-            )}
-          </div>
-        </div>
-        <div className="flex w-full max-w-[540px] -rotate-3 justify-self-center rounded-[24px] bg-white text-ink" style={{ boxShadow: "0 40px 80px -30px rgba(0,0,0,.6)" }}>
-          <div className="min-w-0 flex-1 border-r-2 border-dashed border-line p-5 lg:p-7">
-            <div className="mb-[18px] flex items-center gap-[10px]">
-              <Image src="/brand/logo-ucao-couleur.png" alt="Logo UCAO-UUC" width={90} height={68} className="h-[34px] w-auto" />
-              <span className="text-[11px] font-extrabold uppercase tracking-[.16em] text-ink-2">Marché de Noël 2026</span>
-            </div>
-            <p className="m-0 font-script text-[42px] leading-[1.1] text-red lg:text-[50px]">Soirée festive</p>
-            <div className="my-4 rounded-[12px] bg-frost px-[14px] py-3">
-              <div className="text-[11px] font-extrabold uppercase tracking-[.12em] text-ink-2">Au nom de</div>
-              <div className="mt-[2px] break-words font-serif text-[20px] font-semibold uppercase lg:text-[24px]">{name.trim() || "Votre nom ici"}</div>
-            </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-ink-2">
-              {[["Date", "18.12.2026", false], ["Lieu", "Site Saint-Jean", false], ["Admission", "1 personne", true]].map(([k, v, red]) => (
-                <div key={String(k)}>
-                  <div className="font-extrabold uppercase tracking-[.1em]">{k}</div>
-                  <div className={`mt-[2px] text-[15px] font-extrabold ${red ? "text-red" : "text-ink"}`}>{v}</div>
-                </div>
-              ))}
-            </div>
-            {sponsorName && <p className="mb-0 mt-[14px] text-[11px] text-ink-2">Avec le soutien de {sponsorName}</p>}
-          </div>
-          <div className="flex w-[120px] flex-col items-center justify-center gap-[10px] px-3 py-[22px] lg:w-[156px] lg:px-[18px]">
-            <SampleQr size={88} />
-            <span className="text-[11px] font-extrabold tracking-[.08em] text-ink-2">MDN26-TK-0001</span>
-            <span className="text-[10px] font-bold text-success">Valable 1 fois</span>
-          </div>
-        </div>
+      <div className="relative max-w-[640px]">
+        <p className="m-0 text-[13px] font-extrabold uppercase tracking-[.2em] text-white/70">Vendredi 18 décembre 2026</p>
+        <h2 className="m-0 font-normal">
+          <span className="mt-[10px] block font-serif text-[64px] italic leading-[1.25] lg:text-[96px]">Soirée</span>
+          <span className="h2 !mb-[18px] block !leading-[1.05]">festive de clôture</span>
+        </h2>
+        <p className="mb-0 mt-0 text-[17px] leading-[1.6] text-white/85">
+          Le Marché de Noël se termine en fête au Site Saint-Jean. Pour toute information sur la soirée, contactez l&apos;infoline
+          {infoline.length > 0 ? <> : <strong className="text-white">{infoline.join(" · ")}</strong></> : null}.
+        </p>
       </div>
     </div>
   );

@@ -1,17 +1,15 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { and, eq, gt, isNotNull, sql } from "drizzle-orm";
+import { and, eq, gt, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb, schema } from "@/db";
 import { CATEGORIES, DAYS, PROGRAM_TYPES } from "@/lib/constants";
-import { CONTENT_DEFAULTS, getSettings, setSetting, type Settings } from "@/lib/data";
+import { CONTENT_DEFAULTS, getSettings, setSetting } from "@/lib/data";
 import { getAdminCredentials, saveAdminCredentials } from "@/lib/admin-auth";
-import { sendTicketsMail } from "@/lib/fulfill";
-import { verifyTicketCode } from "@/lib/qr";
 import { getSession, requireAdmin, revokeSessions } from "@/lib/session";
-import { audit, clientIp, rateLimit } from "@/lib/server-utils";
+import { audit, clientKey, rateLimit } from "@/lib/server-utils";
 
 const str = (fd: FormData, k: string, max = 2000) => String(fd.get(k) ?? "").trim().slice(0, max);
 const int = (fd: FormData, k: string) => Math.max(0, Math.round(Number(String(fd.get(k) ?? "0").replace(/\s/g, "")) || 0));
@@ -38,7 +36,7 @@ async function loginLocked(ip: string): Promise<boolean> {
 }
 
 export async function login(_prev: { error: string } | null, fd: FormData): Promise<{ error: string }> {
-  const ip = await clientIp();
+  const ip = await clientKey();
   if (!(await rateLimit("login", 8, 10 * 60_000)) || (await loginLocked(ip))) return { error: "Trop de tentatives. Réessayez dans 15 minutes." };
   const email = str(fd, "email", 200).toLowerCase();
   const password = String(fd.get("password") ?? "");
@@ -73,7 +71,7 @@ export async function changeCredentials(_prev: CredentialsState, fd: FormData): 
   const email = str(fd, "email", 200).toLowerCase();
   const creds = await getAdminCredentials();
   if (!creds.hash || !(await bcrypt.compare(current, creds.hash))) {
-    await audit("credentials-refused", "admin", await clientIp());
+    await audit("credentials-refused", "admin");
     return { error: "Mot de passe actuel incorrect." };
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "E-mail de connexion invalide." };
@@ -100,74 +98,8 @@ export async function logout() {
   redirect("/admin/login");
 }
 
-// ── Contrôle d'entrée ────────────────────────────────────────────────────
-type TicketCheckInResult = {
-  status: "checked-in" | "already-used" | "cancelled" | "invalid";
-  number?: string;
-  holderName?: string;
-  checkedInAt?: string;
-};
-
-async function registerTicketEntry(code: string): Promise<TicketCheckInResult> {
-  if (!verifyTicketCode(code)) return { status: "invalid" };
-  const db = await getDb();
-  const t = schema.tickets;
-  const [ticket] = await db.select().from(t).where(eq(t.code, code)).limit(1);
-  if (!ticket) return { status: "invalid" };
-  if (ticket.status === "cancelled") return { status: "cancelled", number: ticket.number, holderName: ticket.holderName };
-  if (ticket.status === "used") {
-    return {
-      status: "already-used",
-      number: ticket.number,
-      holderName: ticket.holderName,
-      checkedInAt: ticket.checkedInAt?.toISOString(),
-    };
-  }
-
-  // Atomique : un seul scan concurrent peut faire passer le ticket de valid à used.
-  const checkedInAt = new Date();
-  const [done] = await db
-    .update(t)
-    .set({ status: "used", checkedInAt })
-    .where(and(eq(t.code, code), eq(t.status, "valid")))
-    .returning({ id: t.id, number: t.number, holderName: t.holderName });
-  if (done) {
-    await audit("checkin", "ticket", done.id);
-    refresh();
-    return {
-      status: "checked-in",
-      number: done.number,
-      holderName: done.holderName,
-      checkedInAt: checkedInAt.toISOString(),
-    };
-  }
-
-  const [latest] = await db.select().from(t).where(eq(t.code, code)).limit(1);
-  if (!latest) return { status: "invalid" };
-  return latest.status === "cancelled"
-    ? { status: "cancelled", number: latest.number, holderName: latest.holderName }
-    : {
-        status: "already-used",
-        number: latest.number,
-        holderName: latest.holderName,
-        checkedInAt: latest.checkedInAt?.toISOString(),
-      };
-}
-
-export async function checkInScannedTicket(rawCode: string): Promise<TicketCheckInResult> {
-  await requireAdmin();
-  return registerTicketEntry(String(rawCode ?? "").trim().slice(0, 200));
-}
-
-export async function checkInTicket(fd: FormData) {
-  await requireAdmin();
-  const code = str(fd, "code", 200);
-  const result = await registerTicketEntry(code);
-  redirect(`/t/${encodeURIComponent(code)}${result.status === "checked-in" ? "?ok=1" : ""}`);
-}
-
 // ── Réglages ─────────────────────────────────────────────────────────────
-const TOGGLES = ["ticketsOpen", "programVisible", "posterDownload", "posterShare"] as const;
+const TOGGLES = ["programVisible", "posterDownload", "posterShare"] as const;
 
 export async function toggleSetting(fd: FormData) {
   await requireAdmin();
@@ -176,15 +108,6 @@ export async function toggleSetting(fd: FormData) {
   const value = !(await getSettings())[key];
   await setSetting(key, value);
   await audit("toggle", "settings", key, { value });
-  refresh();
-}
-
-export async function savePrices(fd: FormData) {
-  await requireAdmin();
-  const prices: Settings["prices"] = { standInternal: int(fd, "standInternal"), standExternal: int(fd, "standExternal"), ticket: int(fd, "ticket") };
-  if (!prices.standInternal || !prices.standExternal || !prices.ticket) return;
-  await setSetting("prices", prices);
-  await audit("update", "settings", "prices", prices);
   refresh();
 }
 
@@ -200,101 +123,67 @@ export async function saveSettings(fd: FormData) {
   if (infoline.length) await setSetting("infoline", infoline);
   await setSetting("socials", socials);
   if (!Number.isNaN(Date.parse(start))) await setSetting("eventStart", start);
-  await setSetting("ticketMaxPerOrder", Math.min(50, Math.max(1, int(fd, "ticketMaxPerOrder") || 10)));
   await audit("update", "settings", "general", { infoline, socials, start });
   refresh();
 }
 
-// ── Stands ───────────────────────────────────────────────────────────────
-export async function updateStand(fd: FormData) {
-  await requireAdmin();
-  const id = str(fd, "id");
+// ── Stands confirmés (ajoutés par l'administrateur) ─────────────────────
+export type StandFormState = { error?: string; ok?: boolean } | null;
+
+function readStand(fd: FormData) {
   const category = str(fd, "category") as (typeof CATEGORIES)[number];
-  const patch = {
+  return {
     standName: str(fd, "standName", 22),
     productName: str(fd, "productName", 30),
+    category: CATEGORIES.includes(category) ? category : ("Autre" as const),
     shortDescription: str(fd, "shortDescription", 160),
-    adminNote: str(fd, "adminNote", 1000) || null,
-    ...(CATEGORIES.includes(category) ? { category } : {}),
-    updatedAt: new Date(),
+    exhibitorName: str(fd, "exhibitorName", 40),
+    photoUrl: cleanUrl(str(fd, "photoUrl", 500)) || null,
+    sort: Math.min(9999, int(fd, "sort")),
+    published: on(fd, "published"),
   };
-  if (!patch.standName || !patch.productName) return;
-  const db = await getDb();
-  await db.update(schema.standBookings).set(patch).where(eq(schema.standBookings.id, id));
-  await audit("update", "stand", id, patch);
-  refresh();
 }
 
-/**
- * Masquer / réafficher / annuler. Un stand ne peut redevenir visible (`paid`) que s'il a
- * réellement été payé (paid_at renseigné par le webhook) : l'admin ne « paie » jamais à la place.
- */
-export async function setStandStatus(fd: FormData) {
+/** Ajoute (sans id) ou modifie (avec id) un stand confirmé. */
+export async function saveStand(_prev: StandFormState, fd: FormData): Promise<StandFormState> {
   await requireAdmin();
-  const id = str(fd, "id");
-  const to = str(fd, "to");
+  const id = str(fd, "id", 36);
+  const values = readStand(fd);
+  if (values.standName.length < 2) return { error: "Le nom du stand doit contenir au moins 2 caractères." };
+  if (values.productName.length < 2) return { error: "Le nom du produit doit contenir au moins 2 caractères." };
   const db = await getDb();
-  const s = schema.standBookings;
-  if (to === "hidden") await db.update(s).set({ status: "hidden", updatedAt: new Date() }).where(and(eq(s.id, id), eq(s.status, "paid")));
-  else if (to === "paid") await db.update(s).set({ status: "paid", updatedAt: new Date() }).where(and(eq(s.id, id), eq(s.status, "hidden"), isNotNull(s.paidAt)));
-  else if (to === "cancelled") await db.update(s).set({ status: "cancelled", updatedAt: new Date() }).where(and(eq(s.id, id), eq(s.status, "pending")));
-  else return;
-  await audit("status", "stand", id, { to });
-  refresh();
-}
-
-export async function setPhotoStatus(fd: FormData) {
-  await requireAdmin();
-  const id = str(fd, "id");
-  const to = str(fd, "to");
-  if (to !== "approved" && to !== "rejected" && to !== "pending") return;
-  const db = await getDb();
-  await db.update(schema.standBookings).set({ photoStatus: to, updatedAt: new Date() }).where(eq(schema.standBookings.id, id));
-  await audit("photo", "stand", id, { to });
-  refresh();
-}
-
-export async function replaceStandPhoto(fd: FormData) {
-  await requireAdmin();
-  const id = str(fd, "id");
-  const url = cleanUrl(str(fd, "url", 500));
-  if (!url) return;
-  const db = await getDb();
-  await db.update(schema.standBookings).set({ photoOriginalUrl: url, photoCutoutUrl: null, photoStatus: "approved", updatedAt: new Date() }).where(eq(schema.standBookings.id, id));
-  await audit("photo-replace", "stand", id, { url });
-  refresh();
-}
-
-// ── Billetterie ──────────────────────────────────────────────────────────
-export async function cancelTicket(fd: FormData) {
-  await requireAdmin();
-  const id = str(fd, "id");
-  const db = await getDb();
-  const t = schema.tickets;
-  await db.update(t).set({ status: "cancelled" }).where(and(eq(t.id, id), eq(t.status, "valid")));
-  await audit("cancel", "ticket", id);
-  refresh();
-}
-
-export async function cancelOrder(fd: FormData) {
-  await requireAdmin();
-  const id = str(fd, "id");
-  const db = await getDb();
-  const o = schema.ticketOrders;
-  await db.update(o).set({ status: "cancelled" }).where(and(eq(o.id, id), eq(o.status, "pending")));
-  await audit("cancel", "ticket_order", id);
-  refresh();
-}
-
-export async function resendOrderMail(fd: FormData) {
-  await requireAdmin();
-  const id = str(fd, "id");
-  const db = await getDb();
-  const [order] = await db.select().from(schema.ticketOrders).where(eq(schema.ticketOrders.id, id)).limit(1);
-  if (order?.status === "paid") {
-    await sendTicketsMail(order);
-    await audit("resend-mail", "ticket_order", id);
+  if (id) {
+    if (!/^[0-9a-f-]{36}$/.test(id)) return { error: "Stand introuvable." };
+    await db.update(schema.stands).set({ ...values, updatedAt: new Date() }).where(eq(schema.stands.id, id));
+    await audit("update", "stand", id, values);
+    refresh();
+    return { ok: true };
   }
+  const [created] = await db.insert(schema.stands).values(values).returning({ id: schema.stands.id });
+  await audit("create", "stand", created.id, values);
+  refresh();
+  redirect(`/admin/stands/${created.id}?ajoute=1`);
+}
+
+export async function toggleStandPublished(fd: FormData) {
+  await requireAdmin();
+  const id = str(fd, "id", 36);
+  const db = await getDb();
+  const [row] = await db.select({ published: schema.stands.published }).from(schema.stands).where(eq(schema.stands.id, id)).limit(1);
+  if (!row) return;
+  await db.update(schema.stands).set({ published: !row.published, updatedAt: new Date() }).where(eq(schema.stands.id, id));
+  await audit(row.published ? "unpublish" : "publish", "stand", id);
+  refresh();
+}
+
+export async function deleteStand(fd: FormData) {
+  await requireAdmin();
+  const id = str(fd, "id", 36);
+  const db = await getDb();
+  await db.delete(schema.stands).where(eq(schema.stands.id, id));
+  await audit("delete", "stand", id);
+  refresh();
+  redirect("/admin/stands");
 }
 
 // ── Programme ────────────────────────────────────────────────────────────

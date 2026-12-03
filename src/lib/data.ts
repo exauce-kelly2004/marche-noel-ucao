@@ -6,7 +6,7 @@ import { DEFAULT_SETTINGS } from "@/db/seed-data";
 
 export type Settings = typeof DEFAULT_SETTINGS;
 
-/** Réglages du site (prix, interrupteurs…) fusionnés avec les valeurs par défaut. */
+/** Réglages du site (interrupteurs, infoline…) fusionnés avec les valeurs par défaut. */
 export const getSettings = cache(async (): Promise<Settings> => {
   const db = await getDb();
   const rows = await db.select().from(schema.settings);
@@ -23,30 +23,25 @@ export async function setSetting<K extends keyof Settings>(key: K, value: Settin
     .onConflictDoUpdate({ target: schema.settings.key, set: { value, updatedAt: new Date() } });
 }
 
-/** Champs publics d'un stand : jamais de téléphone, d'e-mail ni de nom complet. */
+/** Champs d'un stand affichés sur le site (aucune donnée personnelle n'est stockée). */
 export type PublicStand = {
   id: string;
   standName: string;
   productName: string;
   category: string;
   shortDescription: string;
-  firstName: string;
-  lastName: string;
+  exhibitorName: string;
   photoUrl: string | null;
 };
 
 /**
- * RÈGLE STRICTE : seules les réservations `paid` sont lues par le site public.
- * Photo : version détourée (ou originale) sauf si refusée par l'admin → visuel de catégorie (null).
+ * Stands confirmés, ajoutés par l'administrateur. Le site public ne lit que les stands publiés.
+ * Sans photo → visuel de la catégorie.
  */
-export const getPaidStands = cache(async (limit?: number): Promise<PublicStand[]> => {
+export const getPublishedStands = cache(async (limit?: number): Promise<PublicStand[]> => {
   const db = await getDb();
-  const s = schema.standBookings;
-  const q = db
-    .select()
-    .from(s)
-    .where(eq(s.status, "paid"))
-    .orderBy(desc(s.publishedAt));
+  const s = schema.stands;
+  const q = db.select().from(s).where(eq(s.published, true)).orderBy(asc(s.sort), desc(s.createdAt));
   const rows = limit ? await q.limit(limit) : await q;
   return rows.map((r) => ({
     id: r.id,
@@ -54,18 +49,14 @@ export const getPaidStands = cache(async (limit?: number): Promise<PublicStand[]
     productName: r.productName,
     category: r.category,
     shortDescription: r.shortDescription,
-    firstName: r.firstName,
-    lastName: r.lastName,
-    photoUrl: r.photoStatus === "rejected" ? null : (r.photoCutoutUrl ?? r.photoOriginalUrl),
+    exhibitorName: r.exhibitorName,
+    photoUrl: r.photoUrl,
   }));
 });
 
-export const countPaidStands = cache(async (): Promise<number> => {
+export const countPublishedStands = cache(async (): Promise<number> => {
   const db = await getDb();
-  const [r] = await db
-    .select({ n: sql<number>`count(*)::int` })
-    .from(schema.standBookings)
-    .where(eq(schema.standBookings.status, "paid"));
+  const [r] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.stands).where(eq(schema.stands.published, true));
   return r?.n ?? 0;
 });
 
@@ -110,7 +101,7 @@ export const CONTENT_DEFAULTS = {
   "hero.subtitle": "Trois jours de marché, de jeux et de fête à l'université.",
   "hero.slide1": "Le marché : des stands où tout se vend, des gourmandises aux gadgets. Étudiants comme exposants externes.",
   "hero.slide2": "Jeux, concours et tirages de la tombola : chaque journée du marché réserve ses surprises et ses lots.",
-  "hero.slide3": "Vendredi 18 décembre, le marché se termine en fête. Ticket nominatif à {prix} FCFA.",
+  "hero.slide3": "Vendredi 18 décembre, le marché se termine en fête avec la grande soirée de clôture.",
   "intro.title": "Le Marché de Noël s'installe à l'UCAO-UUC.",
   "intro.text":
     "Du 16 au 18 décembre, le siège de l'UCAO-UUC au Site Saint-Jean accueille le marché, les jeux et la grande soirée de clôture.",

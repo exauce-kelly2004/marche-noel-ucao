@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { eq, sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import Image from "next/image";
 import { AdminNav } from "@/components/admin/ui";
 import { getDb, schema } from "@/db";
@@ -12,10 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin();
   const db = await getDb();
-  const [[stands], [tix]] = await Promise.all([
-    db.select({ n: sql<number>`count(*)::int` }).from(schema.standBookings),
-    db.select({ n: sql<number>`count(*)::int` }).from(schema.tickets).where(eq(schema.tickets.status, "valid")),
-  ]);
+  const [stands] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.stands);
   return (
     <div className="grid min-h-screen grid-cols-1 bg-[#F7F3EF] lg:grid-cols-[260px_minmax(0,1fr)]">
       <aside className="flex flex-col gap-1 bg-ink px-4 py-5 text-white lg:sticky lg:top-0 lg:h-screen lg:py-6">
@@ -23,7 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Image src="/brand/logo-ucao-blanc.png" alt="Logo UCAO-UUC" width={105} height={80} className="h-10 w-auto" />
           <span className="leading-[1.2]"><strong className="block font-serif text-[17px] font-medium">Marché de Noël</strong><span className="text-[12px] text-white/55">Espace admin</span></span>
         </div>
-        <AdminNav badges={{ "/admin/stands": stands.n, "/admin/billetterie": tix.n }} />
+        <AdminNav badges={{ "/admin/stands": stands.n }} />
         <div className="mt-3 flex items-center gap-[10px] rounded-[12px] bg-white/[.06] p-[14px] lg:mt-auto">
           <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-red text-[13px] font-bold">AD</span>
           <span className="text-[13px] leading-[1.2]"><strong className="block">Administrateur</strong><span className="text-white/55">Compte unique</span></span>

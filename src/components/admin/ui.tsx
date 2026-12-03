@@ -10,9 +10,6 @@ import { compressImage } from "@/lib/image-client";
 const NAV: [string, string][] = [
   ["/admin", "Tableau de bord"],
   ["/admin/stands", "Stands"],
-  ["/admin/billetterie", "Billetterie"],
-  ["/admin/scan", "Contrôle d’entrée"],
-  ["/admin/paiements", "Paiements"],
   ["/admin/programme", "Programme"],
   ["/admin/sponsors", "Sponsors"],
   ["/admin/contenus", "Affiche & contenus"],
@@ -69,7 +66,7 @@ function SwitchButton({ label, on }: { label: string; on: boolean }) {
   );
 }
 
-/** Envoi d'un fichier vers /api/upload ; l'URL obtenue est placée dans un champ caché du formulaire. */
+/** Envoi d'un fichier vers /api/admin/upload ; l'URL obtenue est placée dans un champ caché du formulaire. */
 export function UploadField({ name, label, initial = "", accept = "image/jpeg,image/png,image/webp", compress = true }: { name: string; label: string; initial?: string; accept?: string; compress?: boolean }) {
   const inputId = useId();
   const [url, setUrl] = useState(initial);
@@ -97,7 +94,7 @@ export function UploadField({ name, label, initial = "", accept = "image/jpeg,im
       const blob = isImage && compress && file.type !== "image/png" ? await compressImage(file, 2000, 0.9) : file;
       const fd = new FormData();
       fd.append("file", new File([blob], file.name, { type: blob.type || file.type }));
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
       const data = (await res.json()) as { url?: string; error?: string };
       if (!res.ok || !data.url) throw new Error(data.error || "Envoi impossible.");
       setUrl(data.url);
@@ -164,14 +161,66 @@ export function CredentialsForm({ email, action }: { email: string; action: (pre
   return (
     <form action={formAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2" autoComplete="off">
       <label className={`${lab} sm:col-span-2`}>E-mail de connexion<input className={inp} name="email" type="email" defaultValue={email} required autoComplete="username" /></label>
-      <label className={`${lab} sm:col-span-2`}>Mot de passe actuel<input className={inp} name="current" type="password" required autoComplete="current-password" /></label>
-      <label className={lab}>Nouveau mot de passe (12 caractères min.)<input className={inp} name="next" type="password" required minLength={12} autoComplete="new-password" /></label>
-      <label className={lab}>Confirmer le nouveau mot de passe<input className={inp} name="confirm" type="password" required minLength={12} autoComplete="new-password" /></label>
+      <label className={`${lab} sm:col-span-2`}>Mot de passe actuel<PasswordInput className={inp} name="current" autoComplete="current-password" /></label>
+      <label className={lab}>Nouveau mot de passe (12 caractères min.)<PasswordInput className={inp} name="next" minLength={12} autoComplete="new-password" /></label>
+      <label className={lab}>Confirmer le nouveau mot de passe<PasswordInput className={inp} name="confirm" minLength={12} autoComplete="new-password" /></label>
       {state?.error && <p className="m-0 rounded-[10px] bg-red-50 px-4 py-3 text-[14px] font-bold text-red sm:col-span-2" role="alert">{state.error}</p>}
       {state?.ok && <p className="m-0 rounded-[10px] bg-success-bg px-4 py-3 text-[14px] font-bold text-success sm:col-span-2" role="status">Identifiants modifiés. Les autres appareils connectés ont été déconnectés.</p>}
       <div className="sm:col-span-2">
         <button type="submit" disabled={pending} className="inline-flex h-10 items-center rounded-[10px] border-0 bg-red px-4 text-[14px] font-bold text-white disabled:opacity-50">{pending ? "…" : "Modifier mes identifiants"}</button>
       </div>
     </form>
+  );
+}
+
+/**
+ * Champ mot de passe avec bouton œil (afficher / masquer).
+ * Le texte redevient masqué automatiquement au bout de 10 secondes et à l'envoi du formulaire.
+ */
+export function PasswordInput({ name, className = "", autoComplete, minLength, id }: { name: string; className?: string; autoComplete: string; minLength?: number; id?: string }) {
+  const [visible, setVisible] = useState(false);
+  const autoId = useId();
+  const inputId = id ?? autoId;
+  useEffect(() => {
+    if (!visible) return;
+    const t = setTimeout(() => setVisible(false), 10_000);
+    return () => clearTimeout(t);
+  }, [visible]);
+  return (
+    <span className="relative block">
+      <input
+        id={inputId}
+        className={`${className} pr-12`}
+        name={name}
+        type={visible ? "text" : "password"}
+        autoComplete={autoComplete}
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        minLength={minLength}
+        required
+        onBlur={(e) => { if (!e.relatedTarget || (e.relatedTarget as HTMLElement).dataset.pwdToggle !== inputId) setVisible(false); }}
+      />
+      <button
+        type="button"
+        data-pwd-toggle={inputId}
+        aria-controls={inputId}
+        aria-pressed={visible}
+        aria-label={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+        title={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+        onClick={() => setVisible((v) => !v)}
+        className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[8px] border-0 bg-transparent text-ink-2 hover:bg-[#F7F3EF] hover:text-ink"
+      >
+        {visible ? (
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M3 3l18 18" /><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" /><path d="M9.9 4.2A10.4 10.4 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-3.2 4.3" /><path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6" />
+          </svg>
+        ) : (
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M2 12s3.5-8 10-8 10 8 10 8-3.5 8-10 8S2 12 2 12z" /><circle cx="12" cy="12" r="3" />
+          </svg>
+        )}
+      </button>
+    </span>
   );
 }

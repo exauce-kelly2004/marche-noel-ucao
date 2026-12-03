@@ -22,6 +22,20 @@
       "when": 1794664532491,
       "tag": "0002_remove_stand_reservation_faq",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796319143061,
+      "tag": "0003_add_stands",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796319163155,
+      "tag": "0004_remove_tickets_payments",
+      "breakpoints": true
     }
   ]
 }
