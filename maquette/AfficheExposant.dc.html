@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Affiche exposant générée automatiquement</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..700&amp;family=Great+Vibes&amp;family=DM+Sans:opsz,wght@9..40,400..800&amp;display=swap">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: radial-gradient(110% 80% at 50% 40%, #C8102E 0%, #C8102E 45%, #C8102E 100%); color: #FFFFFF; padding: 64px 72px; display: flex; flex-direction: column">
+<svg aria-hidden="true" viewBox="0 0 1080 1350" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="#000000" fill-opacity="0.07"><polygon points="0,1350 110,1000 220,1350"></polygon><polygon points="40,1150 110,920 180,1150"></polygon><polygon points="860,1350 970,980 1080,1350"></polygon><polygon points="900,1140 970,900 1040,1140"></polygon></g>
+<path d="M0 10 Q270 90 540 30 T1080 10" fill="none" stroke="#3a0610" stroke-opacity=".5" stroke-width="2"></path>
+<g><circle cx="90" cy="38" r="8" fill="#FFFFFF"></circle><circle cx="200" cy="56" r="8" fill="#FFFFFF"></circle><circle cx="310" cy="58" r="8" fill="#FFFFFF"></circle><circle cx="420" cy="44" r="8" fill="#FFFFFF"></circle><circle cx="660" cy="44" r="8" fill="#FFFFFF"></circle><circle cx="770" cy="56" r="8" fill="#FFFFFF"></circle><circle cx="880" cy="52" r="8" fill="#FFFFFF"></circle><circle cx="990" cy="34" r="8" fill="#FFFFFF"></circle></g>
+</svg>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 30px">
+<img src="/brand/logo-ucao-blanc.png" alt="Logo UCAO-UUC" style="height: 110px; width: auto">
+<div style="text-align: right"><p style="margin: 0; font-family: 'Great Vibes', cursive; font-size: 64px; line-height: 1">Marché de Noël</p><p style="margin: 0; font-size: 18px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.82)">Exposant officiel</p></div>
+</div>
+<div style="position: relative; margin: 44px auto 0; width: 620px; height: 640px; border-radius: 310px 310px 40px 40px; overflow: hidden; border: 10px solid #FFFFFF; box-shadow: 0 40px 80px -30px rgba(40,0,8,.7); background: #F3ECE6">
+<img src="/images/exemple-produit-detoure.webp" alt="Photo du produit" style="width: 100%; height: 100%; object-fit: cover">
+<span style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 22px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-size: 20px; font-weight: 800; white-space: nowrap">{{category}}</span>
+</div>
+<div style="position: relative; text-align: center; margin-top: 40px">
+<p style="margin: 0; font-size: 24px; font-weight: 700; color: rgba(255,255,255,.85)">{{standName}}</p>
+<p style="margin: 6px 0 10px; font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 600; line-height: 1.02">{{productName}}</p>
+<p style="margin: 0; font-size: 24px; color: rgba(255,255,255,.85)">par <strong style="color: #FFFFFF">{{exhibitor}}</strong></p>
+</div>
+<div style="position: relative; margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 22px 30px; border-radius: 24px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25)">
+<span style="font-size: 22px; font-weight: 800">16 · 17 · 18 décembre 2026</span>
+<span style="font-size: 22px; font-weight: 600">Siège UCAO-UUC, Site Saint-Jean</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"standName":{"editor":"text","default":"[Nom du stand]"},"productName":{"editor":"text","default":"[Nom du produit]"},"exhibitor":{"editor":"text","default":"[Prénom Nom]"},"category":{"editor":"text","default":"[Catégorie]"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      standName: this.props.standName ?? '[Nom du stand]',
+      productName: this.props.productName ?? '[Nom du produit]',
+      exhibitor: this.props.exhibitor ?? '[Prénom Nom]',
+      category: this.props.category ?? '[Catégorie]'
+    };
+  }
+}
+</script>
+</body>
+</html>

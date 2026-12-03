@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Playfair;font-weight:900;src:url(fonts/fontsource-playfair-display-5.3.0/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:700;src:url(fonts/fontsource-playfair-display-5.3.0/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:400;font-style:italic;src:url(fonts/fontsource-playfair-display-5.3.0/files/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Vibes;src:url(fonts/fontsource-great-vibes-5.3.0/files/great-vibes-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-weight:400;src:url(fonts/fontsource-dm-sans-5.3.0/files/dm-sans-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-weight:500;src:url(fonts/fontsource-dm-sans-5.3.0/files/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:DM;font-weight:600;src:url(fonts/fontsource-dm-sans-5.3.0/files/dm-sans-latin-600-normal.woff2)}
+@font-face{font-family:DM;font-weight:700;src:url(fonts/fontsource-dm-sans-5.3.0/files/dm-sans-latin-700-normal.woff2)}
+@page{size:1240px 1754px;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1240px;height:1754px;background:#7a0a1c}
+.poster{position:relative;width:1240px;height:1754px;overflow:hidden;font-family:DM,sans-serif;color:#fff}
+.bg{position:absolute;left:0;top:-104px;width:1240px;height:auto}
+/* deepen the top so the type sits on velvet */
+.veil{position:absolute;inset:0;background:
+  radial-gradient(120% 55% at 50% 20%, rgba(120,6,24,0) 0%, rgba(90,4,18,.35) 70%, rgba(60,2,12,.55) 100%),
+  linear-gradient(180deg, rgba(70,3,15,.55) 0%, rgba(70,3,15,0) 26%);}
+.snow{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(180deg, rgba(251,246,241,0) 0%, rgba(251,246,241,.7) 22%, #FBF6F1 40%, #FBF6F1 100%)}
+.top{position:absolute;top:40px;left:0;right:0;text-align:center}
+.logo{height:116px;display:block;margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,190,200,.35)) drop-shadow(0 2px 2px rgba(60,0,10,.35));opacity:.96}
+.presente{margin-top:14px;font-weight:600;font-size:14px;letter-spacing:.62em;text-indent:.62em;opacity:.85}
+.title{position:absolute;top:204px;left:0;right:0;text-align:center}
+.t1{font-family:Playfair;font-weight:900;font-size:162px;line-height:1;letter-spacing:-.01em;text-shadow:0 8px 30px rgba(40,0,8,.45)}
+.t2{font-family:Vibes;font-size:170px;line-height:1;margin-top:-36px;padding-left:120px;text-shadow:0 8px 30px rgba(40,0,8,.45)}
+.tag{margin-top:2px;font-weight:600;font-size:19px;letter-spacing:.5em;text-indent:.5em;opacity:.92}
+.dates{position:absolute;top:522px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px}
+.dates i{display:block;width:120px;height:1px;background:rgba(255,255,255,.6)}
+.dates b{font-weight:700;font-size:44px;letter-spacing:.06em}
+.dates b span{opacity:.55;font-weight:400;margin:0 .18em}
+.lieu{position:absolute;top:580px;left:0;right:0;text-align:center;font-size:20px;font-weight:500;letter-spacing:.08em;opacity:.92}
+.bottom{position:absolute;left:70px;right:70px;bottom:40px;color:#1C1416;text-align:center}
+.slogan{font-family:Vibes;font-size:50px;color:#C8102E;line-height:1}
+.acts{margin-top:10px;font-weight:700;font-size:16.5px;letter-spacing:.24em;color:#C8102E}
+.acts span{color:#d9b7bd;margin:0 .35em}
+.cols{margin-top:18px;display:grid;grid-template-columns:1.05fr 1.2fr 1fr;align-items:stretch;border-top:1px solid #EDE4DF}
+.col{padding:16px 18px 0;text-align:center}
+.col + .col{border-left:1px solid #EDE4DF}
+.k{font-weight:700;font-size:13.5px;letter-spacing:.28em;color:#C8102E}
+.v{margin-top:7px;font-family:Playfair;font-weight:700;font-size:25px;line-height:1.12}
+.s{margin-top:7px;font-size:16.5px;color:#5C5254;font-weight:500}
+.soiree{background:#C8102E;color:#fff;border-radius:12px;padding:14px 14px 13px;margin:0 6px}
+.soiree .k{color:#fff;opacity:.85}
+.soiree .s{color:#fff;opacity:.9}
+.tel{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+</style></head><body>
+<div class="poster">
+  <img class="bg" src="bg.jpg">
+  <div class="veil"></div>
+  <div class="snow"></div>
+
+  <div class="top">
+    <img class="logo" src="logo-ucao-blanc.png" alt="UCAO-UUC">
+    <div class="presente">L’UCAO-UUC PRÉSENTE</div>
+  </div>
+
+  <div class="title">
+    <div class="t1">Le Marché</div>
+    <div class="t2">de Noël</div>
+    <div class="tag">UCAO – UUC</div>
+  </div>
+
+  <div class="dates"><i></i><b>16<span>·</span>17<span>·</span>18 DÉCEMBRE 2026</b><i></i></div>
+  <div class="lieu">Au siège de l’UCAO-UUC · Saint-Jean, Cotonou</div>
+
+  <div class="bottom">
+    <div class="slogan">Venez vivre la magie de Noël !</div>
+    <div class="acts">STANDS<span>•</span>GOURMANDISES<span>•</span>JEUX<span>•</span>CONCOURS<span>•</span>TOMBOLA<span>•</span>KARAOKÉ<span>•</span>ANIMATIONS</div>
+    <div class="cols">
+      <div class="col"><div class="soiree">
+        <div class="k">GRANDE SOIRÉE FESTIVE</div>
+        <div class="v">Vendredi 18 déc.</div>
+        <div class="s">à partir de 19 h</div>
+      </div></div>
+      <div class="col">
+        <div class="k">RÉSERVATION DES STANDS OUVERTE</div>
+        <div class="v">Internes &amp; externes</div>
+        <div class="s">UCAO : 10 000 FCFA · Externes : 15 000 FCFA</div>
+      </div>
+      <div class="col">
+        <div class="k">INFOLINE</div>
+        <div class="v tel">01 66 40 53 77</div>
+        <div class="v tel" style="margin-top:2px">01 53 34 67 47</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

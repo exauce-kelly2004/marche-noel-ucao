@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Marché de Noël UCAO-UUC 2026</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..700&amp;family=Great+Vibes&amp;family=DM+Sans:opsz,wght@9..40,400..800&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF;color:#1C1416;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#C8102E;text-decoration:none}a:hover{color:#A50D26}
+*{box-sizing:border-box}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes scriptIn{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes snow{0%{transform:translate3d(0,-20px,0)}100%{transform:translate3d(30px,780px,0)}}
+@keyframes mqScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 18px 40px -14px rgba(60,0,10,.6)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0),0 18px 40px -14px rgba(60,0,10,.6)}}
+@keyframes wheel{0%{transform:rotate(0)}70%{transform:rotate(1440deg)}100%{transform:rotate(1440deg)}}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.a-rise{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.a-d1{animation-delay:.1s}.a-d2{animation-delay:.22s}.a-d3{animation-delay:.34s}.a-d4{animation-delay:.46s}
+.a-script{animation:scriptIn 1.1s cubic-bezier(.22,1,.36,1) .15s both}
+.flake{position:absolute;top:-20px;border-radius:50%;background:#fff;animation:snow linear infinite;pointer-events:none}
+.mq{display:flex;width:max-content;animation:mqScroll 45s linear infinite}
+.mq-wrap:hover .mq{animation-play-state:paused}
+.btn{transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn .arr{transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.btn:hover .arr{transform:translateX(5px)}
+.halo{animation:halo 1.8s ease-out infinite}
+.cam{transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
+.ping{position:absolute;inset:0;border-radius:50%;background:#FFFFFF;animation:ping 1.8s ease-out infinite}
+.glint{position:absolute;width:14px;height:14px;background:radial-gradient(circle,#fff 0 18%,transparent 20%),linear-gradient(90deg,transparent 45%,#fff 50%,transparent 55%),linear-gradient(0deg,transparent 45%,#fff 50%,transparent 55%);animation:glint 3s ease-in-out infinite;pointer-events:none}
+.pill{transition:background .25s,color .25s,transform .25s}
+.pill:hover{transform:translateY(-2px)}
+.card-img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.card:hover .card-img{transform:scale(1.05)}
+.card{transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:0 26px 50px -26px rgba(94,6,20,.4);transform:translateY(-4px)}
+.wheel{animation:wheel 6s cubic-bezier(.12,.75,.25,1) infinite}
+.price-card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.price-card:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 30px 60px -30px rgba(94,6,20,.45)}
+.door-wrap{perspective:1400px}
+.door{transform-origin:left center;transition:transform 1.1s cubic-bezier(.65,0,.2,1);transform-style:preserve-3d;backface-visibility:hidden}
+.door-wrap:hover .door.closed{transform:rotateY(-14deg)}
+.stall{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.stall:hover{transform:translateY(-8px);box-shadow:0 34px 60px -30px rgba(94,6,20,.5)}
+.stall .awning{transform-origin:top center}
+.stall:hover .awning{animation:sway 1.2s ease-in-out}
+.stall:hover .prod{animation:lift 1.4s ease-in-out infinite}
+.awning{height:46px;background:repeating-linear-gradient(90deg,#C8102E 0 28px,#FFFFFF 28px 56px);-webkit-mask:radial-gradient(14px at 14px 100%,#0000 98%,#000) 0 0/28px 100%;mask:radial-gradient(14px at 14px 100%,#0000 98%,#000) 0 0/28px 100%}
+.spons{transition:transform .3s,box-shadow .3s}
+.spons:hover{transform:translateY(-4px);box-shadow:0 26px 50px -26px rgba(0,0,0,.5)}
+.stage{display:none !important}
+@keyframes kb{from{opacity:0;transform:scale(1.06) translate(1.5%,1%)}12%{opacity:1}to{opacity:1;transform:scale(1.16) translate(-2%,-1.5%)}}
+.kb{animation:kb 9s cubic-bezier(.22,1,.36,1) both;transform-origin:65% 55%}
+.sparkle{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0 25%,rgba(255,255,255,.6) 40%,rgba(255,255,255,0) 70%);animation:glint 2.8s ease-in-out infinite;pointer-events:none}
+.kick{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C8102E}
+@keyframes rowIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes priceIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.row-in{animation:rowIn .7s cubic-bezier(.22,1,.36,1) both}
+.reveal{animation:rowIn .9s cubic-bezier(.22,1,.36,1) both}
+.price-in{animation:priceIn .6s cubic-bezier(.22,1,.36,1) both}
+.stand .zoom{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.stand:hover .zoom{transform:scale(1.06)}
+.stand{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.stand:hover{transform:translateY(-6px)}
+.nav a{color:#1C1416;font-weight:600;font-size:15px}
+.nav a:hover{color:#C8102E}
+@media (max-width:980px){
+ .nav{display:none !important}
+ .hero{height:auto !important;border-radius:24px !important}
+ .hero-grid{grid-template-columns:repeat(1,minmax(0,1fr)) !important;padding:56px 22px 32px !important}
+ .stage{height:360px !important}
+ .hero-script{font-size:96px !important}
+ .count,.g-2,.g-3,.g-4{grid-template-columns:repeat(1,minmax(0,1fr)) !important}
+ .count-digits{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+ .h2{font-size:34px !important}
+ .soiree{padding:48px 24px !important}
+ .wrap{padding-left:20px !important;padding-right:20px !important}
+}
+</style>
+</helmet>
+
+<div style="width: 100%; background: #FFFFFF; overflow: hidden">
+
+<!-- HEADER -->
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #EDE4DF">
+<div class="wrap" style="max-width: 1392px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; color: #1C1416">
+<img src="/brand/logo-ucao-couleur.png" alt="Logo UCAO-UUC" style="height: 46px; width: auto; display: block">
+<span style="display: flex; flex-direction: column; line-height: 1.15">
+<span style="font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600">Marché de Noël</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5C5254">UCAO-UUC · 2026</span>
+</span>
+</a>
+<nav class="nav" aria-label="Navigation principale" style="display: flex; gap: 32px">
+<a href="Main.dc.html">Accueil</a><a href="Programme.dc.html">Programme</a><a href="Stands.dc.html">Les stands</a><a href="Billetterie.dc.html">Billetterie</a><a href="Infos.dc.html">Infos pratiques</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<a href="Billetterie.dc.html" class="btn" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; background: #1C1416; color: #FFFFFF; font-weight: 800; font-size: 15px">Ticket</a>
+<a href="Reserver.dc.html" class="btn" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-weight: 800; font-size: 15px">Réserver mon stand <span class="arr" aria-hidden="true">→</span></a>
+</div>
+</div>
+</header>
+
+<!-- HERO : LE VILLAGE DE NOEL -->
+<section id="top" class="wrap" style="max-width: 1440px; margin: 0 auto; padding: 20px 24px 0">
+<div class="hero" style="position: relative; height: 740px; border-radius: 32px; overflow: hidden; background: #1C1416; color: #FFFFFF">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; overflow: hidden">
+<sc-if value="{{is0}}" hint-placeholder-val="{{ true }}"><img class="kb" src="/images/hero-marche.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%"></sc-if>
+<sc-if value="{{is1}}" hint-placeholder-val="{{ false }}"><img class="kb" src="/images/hero-jeux.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%"></sc-if>
+<sc-if value="{{is2}}" hint-placeholder-val="{{ false }}"><img class="kb" src="/images/hero-soiree.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 45%"></sc-if>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, #C8102E 0%, rgba(200,16,46,.94) 26%, rgba(170,12,38,.62) 46%, rgba(94,6,20,.08) 72%, rgba(94,6,20,0) 100%)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,3,9,.55) 0%, rgba(25,3,9,0) 38%, rgba(25,3,9,0) 70%, rgba(25,3,9,.5) 100%)"></div>
+<span class="sparkle" style="left: 62%; top: 30%"></span><span class="sparkle" style="left: 74%; top: 52%; animation-delay: .7s"></span><span class="sparkle" style="left: 84%; top: 38%; animation-delay: 1.4s"></span><span class="sparkle" style="left: 68%; top: 70%; animation-delay: 2.1s"></span><span class="sparkle" style="left: 90%; top: 64%; animation-delay: 1s"></span>
+</div>
+<div style="position: absolute; right: 32px; bottom: 30px; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(25,3,9,.45); backdrop-filter: blur(6px); font-size: 13px; font-weight: 800; letter-spacing: .04em"><span style="width: 8px; height: 8px; border-radius: 99px; background: #FFFFFF"></span>{{caption}}</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 1">
+<span class="flake" style="left: 5%; width: 4px; height: 4px; opacity: .6; animation-duration: 12s; animation-delay: -2s"></span>
+<span class="flake" style="left: 16%; width: 3px; height: 3px; opacity: .5; animation-duration: 15s; animation-delay: -7s"></span>
+<span class="flake" style="left: 29%; width: 5px; height: 5px; opacity: .45; animation-duration: 13s; animation-delay: -4s"></span>
+<span class="flake" style="left: 44%; width: 3px; height: 3px; opacity: .6; animation-duration: 16s; animation-delay: -10s"></span>
+<span class="flake" style="left: 58%; width: 4px; height: 4px; opacity: .5; animation-duration: 12s; animation-delay: -1s"></span>
+<span class="flake" style="left: 71%; width: 3px; height: 3px; opacity: .6; animation-duration: 15s; animation-delay: -12s"></span>
+<span class="flake" style="left: 83%; width: 5px; height: 5px; opacity: .45; animation-duration: 13s; animation-delay: -6s"></span>
+<span class="flake" style="left: 94%; width: 3px; height: 3px; opacity: .6; animation-duration: 17s; animation-delay: -3s"></span>
+</div>
+
+<div class="hero-grid" style="position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 5fr 7fr; gap: 16px; padding: 0 40px 0 88px">
+<!-- texte -->
+<div style="display: flex; flex-direction: column; justify-content: center">
+<p class="a-rise" style="margin: 0 0 18px; font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.82)">UCAO-UUC · 16, 17 &amp; 18 décembre 2026</p>
+<h1 style="margin: 0 0 22px; font-weight: 400">
+<span class="a-rise a-d1" style="display: block; font-family: 'Playfair Display', serif; font-size: 60px; line-height: 1.05; letter-spacing: -0.01em">Le Marché</span>
+<span class="hero-script a-script" style="display: block; font-family: 'Great Vibes', cursive; font-size: 128px; line-height: 1.3; padding-top: 4px; text-shadow: 0 10px 40px rgba(60,0,10,.35)">de Noël</span>
+</h1>
+<p class="a-rise a-d2" style="margin: 0 0 18px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.92); max-width: 440px">Trois jours de marché, de jeux et de fête à l'université.</p>
+<div class="a-rise a-d2" role="tablist" aria-label="Les temps forts" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px">
+<button type="button" role="tab" class="pill" onClick="{{go0}}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 8px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.55); background: {{pb0}}; color: {{pc0}}; font: 800 15px 'DM Sans', sans-serif; cursor: pointer"><span style="width: 34px; height: 34px; border-radius: 99px; background: rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg></span>On achète</button>
+<button type="button" role="tab" class="pill" onClick="{{go1}}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 8px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.55); background: {{pb1}}; color: {{pc1}}; font: 800 15px 'DM Sans', sans-serif; cursor: pointer"><span style="width: 34px; height: 34px; border-radius: 99px; background: rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.2" fill="currentColor"></circle><circle cx="15" cy="15" r="1.2" fill="currentColor"></circle><circle cx="15" cy="9" r="1.2" fill="currentColor"></circle><circle cx="9" cy="15" r="1.2" fill="currentColor"></circle></svg></span>On joue</button>
+<button type="button" role="tab" class="pill" onClick="{{go2}}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 8px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.55); background: {{pb2}}; color: {{pc2}}; font: 800 15px 'DM Sans', sans-serif; cursor: pointer"><span style="width: 34px; height: 34px; border-radius: 99px; background: rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 6.6L21 9l-5.2 4.3L17.5 20 12 16.3 6.5 20l1.7-6.7L3 9l6.6-.4z"></path></svg></span>On fête</button>
+</div>
+<p class="a-rise a-d3" style="margin: 0 0 26px; min-height: 52px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.88); max-width: 440px">{{zoneText}}</p>
+<div class="a-rise a-d4" style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#stands" class="btn halo" style="display: inline-flex; align-items: center; gap: 12px; height: 62px; padding: 0 30px; border-radius: 999px; background: #FFFFFF; color: #C8102E; font-weight: 800; font-size: 17px">Réserver mon stand <span class="arr" aria-hidden="true">→</span></a>
+<a href="#soiree" class="btn" style="display: inline-flex; align-items: center; gap: 12px; height: 62px; padding: 0 28px; border-radius: 999px; background: #1C1416; color: #FFFFFF; font-weight: 800; font-size: 17px; box-shadow: 0 18px 40px -14px rgba(60,0,10,.6)">Mon ticket · 1 000 F</a>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- COMPTE A REBOURS -->
+<div class="count" style="position: relative; z-index: 6; max-width: 1240px; margin: -56px auto 0; background: #FFFFFF; border-radius: 28px; box-shadow: 0 34px 70px -34px rgba(94,6,20,.45); border: 1px solid #EDE4DF; padding: 30px 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 32px">
+<div>
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #C8102E">Le marché ouvre dans</p>
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 500">Mercredi 16 décembre 2026</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #5C5254">Siège de l'UCAO-UUC, Site Saint-Jean, Cotonou</p>
+</div>
+<div class="count-digits" role="timer" aria-label="Temps restant avant l'ouverture" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="text-align: center; background: #FBF6F1; border-radius: 18px; padding: 16px 0 12px"><div style="font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 600; color: #C8102E; line-height: 1; font-variant-numeric: tabular-nums">{{cd.d}}</div><div style="font-size: 12px; font-weight: 700; color: #5C5254; margin-top: 6px; letter-spacing: .08em; text-transform: uppercase">Jours</div></div>
+<div style="text-align: center; background: #FBF6F1; border-radius: 18px; padding: 16px 0 12px"><div style="font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 600; color: #C8102E; line-height: 1; font-variant-numeric: tabular-nums">{{cd.h}}</div><div style="font-size: 12px; font-weight: 700; color: #5C5254; margin-top: 6px; letter-spacing: .08em; text-transform: uppercase">Heures</div></div>
+<div style="text-align: center; background: #FBF6F1; border-radius: 18px; padding: 16px 0 12px"><div style="font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 600; color: #C8102E; line-height: 1; font-variant-numeric: tabular-nums">{{cd.m}}</div><div style="font-size: 12px; font-weight: 700; color: #5C5254; margin-top: 6px; letter-spacing: .08em; text-transform: uppercase">Minutes</div></div>
+<div style="text-align: center; background: #C8102E; border-radius: 18px; padding: 16px 0 12px"><div style="font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 600; color: #FFFFFF; line-height: 1; font-variant-numeric: tabular-nums">{{cd.s}}</div><div style="font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); margin-top: 6px; letter-spacing: .08em; text-transform: uppercase">Secondes</div></div>
+</div>
+</div>
+</section>
+
+<!-- PRESENTE PAR -->
+<div class="wrap" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 0">
+<div style="display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; padding: 22px 32px; border-top: 1px solid #EDE4DF; border-bottom: 1px solid #EDE4DF">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #5C5254">Présenté par</span>
+<span style="height: 56px; width: 200px; border-radius: 10px; background: #FBF6F1; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #5C5254">[Sponsor principal]</span>
+<span style="width: 1px; height: 36px; background: #EDE4DF"></span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #5C5254">Avec le soutien de</span>
+<span style="height: 44px; width: 120px; border-radius: 10px; background: #FBF6F1; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5C5254">[Logo]</span><span style="height: 44px; width: 120px; border-radius: 10px; background: #FBF6F1; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5C5254">[Logo]</span><span style="height: 44px; width: 120px; border-radius: 10px; background: #FBF6F1; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5C5254">[Logo]</span>
+</div>
+</div>
+
+<!-- LE MARCHE A L'UCAO-UUC -->
+<section class="wrap" style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 96px">
+<div class="g-2" style="display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center">
+<div>
+<p class="kick">Bienvenue au marché</p>
+<h2 class="h2" style="margin: 0 0 20px; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 52px; line-height: 1.08">Le Marché de Noël s'installe à l'UCAO-UUC.</h2>
+<p style="margin: 0 0 36px; font-size: 17px; line-height: 1.7; color: #5C5254; max-width: 460px">Du 16 au 18 décembre, le siège de l'UCAO-UUC au Site Saint-Jean accueille le marché, les jeux et la grande soirée de clôture.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #1C1416">
+<div style="padding: 20px 16px 0 0"><p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 44px; line-height: 1; color: #C8102E">01</p><p style="margin: 10px 0 0; font-size: 15px; font-weight: 700">Le marché</p><p style="margin: 4px 0 0; font-size: 13px; color: #5C5254">Des stands où tout se vend</p></div>
+<div style="padding: 20px 16px 0; border-left: 1px solid #EDE4DF"><p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 44px; line-height: 1; color: #C8102E">02</p><p style="margin: 10px 0 0; font-size: 15px; font-weight: 700">Jeux &amp; tombola</p><p style="margin: 4px 0 0; font-size: 13px; color: #5C5254">Concours et lots chaque jour</p></div>
+<div style="padding: 20px 0 0 16px; border-left: 1px solid #EDE4DF"><p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 44px; line-height: 1; color: #C8102E">03</p><p style="margin: 10px 0 0; font-size: 15px; font-weight: 700">La soirée du 18</p><p style="margin: 4px 0 0; font-size: 13px; color: #5C5254">La fête de clôture</p></div>
+</div>
+</div>
+<div style="position: relative">
+<div class="reveal" style="position: relative; aspect-ratio: 1419 / 1108; border-radius: 20px; overflow: hidden">
+<img class="kb" src="/images/ucao-siege.webp" alt="Le siège de l'UCAO-UUC au Site Saint-Jean, Cotonou" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation-duration: 14s">
+</div>
+<div style="position: absolute; left: -28px; bottom: 28px; padding: 16px 20px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 24px 50px -24px rgba(94,6,20,.45); display: flex; align-items: center; gap: 14px"><img src="/brand/logo-ucao-couleur.png" alt="Logo UCAO-UUC" style="height: 44px; width: auto"><span style="line-height: 1.3"><strong style="display: block; font-size: 15px">Siège de l'UCAO-UUC</strong><span style="font-size: 13px; color: #5C5254">Site Saint-Jean, Cotonou</span></span></div>
+</div>
+</div>
+</section>
+
+<!-- BANDEAU -->
+<div class="mq-wrap" aria-hidden="true" style="background: #C8102E; color: #FFFFFF; overflow: hidden; padding: 22px 0">
+<div class="mq" style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 500; font-style: italic; white-space: nowrap; align-items: center">
+<span style="padding: 0 28px">Gourmandises</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Mode</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Artisanat</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Beauté</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">High-tech</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Jeux</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Tombola</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Soirée</span><span style="color: rgba(255,255,255,.55)">✦</span>
+<span style="padding: 0 28px">Gourmandises</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Mode</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Artisanat</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Beauté</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">High-tech</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Jeux</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Tombola</span><span style="color: rgba(255,255,255,.55)">✦</span><span style="padding: 0 28px">Soirée</span><span style="color: rgba(255,255,255,.55)">✦</span>
+</div>
+</div>
+
+<!-- PROGRAMME -->
+<section id="programme" class="wrap" style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 104px">
+<div class="g-2" style="display: grid; grid-template-columns: 4fr 8fr; gap: 72px">
+<div>
+<p class="kick">Le programme</p>
+<h2 class="h2" style="margin: 0 0 18px; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 52px; line-height: 1.08">Trois jours, jour après jour.</h2>
+<p style="margin: 0 0 32px; font-size: 16px; line-height: 1.7; color: #5C5254">Choisissez une journée pour voir ses temps forts.</p>
+<div role="tablist" aria-label="Jour du programme" style="display: flex; flex-direction: column; border-top: 1px solid #EDE4DF">
+<sc-for list="{{days}}" as="dy" hint-placeholder-count="3">
+<button type="button" role="tab" onClick="{{dy.pick}}" style="display: flex; align-items: baseline; gap: 18px; padding: 18px 0; background: transparent; border: 0; border-bottom: 1px solid #EDE4DF; cursor: pointer; text-align: left; color: {{dy.color}}">
+<span style="font-family: 'Playfair Display', serif; font-size: 40px; line-height: 1; min-width: 56px">{{dy.num}}</span>
+<span style="font: 700 16px 'DM Sans', sans-serif">{{dy.label}}</span>
+<span style="margin-left: auto; font-size: 20px; opacity: {{dy.arrow}}">→</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="border-radius: 20px; background: #FBF6F1; padding: 44px 48px; min-height: 420px">
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #C8102E">{{dayTitle}}</p>
+<p style="margin: 0 0 28px; font-family: 'Playfair Display', serif; font-size: 32px">{{daySub}}</p>
+<sc-if value="{{progEmpty}}" hint-placeholder-val="{{ true }}">
+<div class="reveal" style="display: flex; align-items: center; gap: 24px; padding: 28px 0; border-top: 1px solid #E8DDD6">
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#C8102E"></path></svg>
+<div><p style="margin: 0 0 4px; font-family: 'Playfair Display', serif; font-size: 24px">Le programme se dévoile bientôt</p><p style="margin: 0; font-size: 15px; color: #5C5254">Les horaires des jeux, concours, tirages et animations seront publiés ici.</p></div>
+</div>
+</sc-if>
+<sc-if value="{{progFull}}" hint-placeholder-val="{{ false }}">
+<div>
+<div class="row-in" style="display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid #E8DDD6"><span style="font-family: 'Playfair Display', serif; font-size: 24px; color: #C8102E">[HH:MM]</span><div><p style="margin: 0; font-size: 17px; font-weight: 700">[Activité]</p><p style="margin: 4px 0 0; font-size: 14px; color: #5C5254">[Description · lieu]</p></div><span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5C5254">Jeu</span></div>
+<div class="row-in" style="display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid #E8DDD6; animation-delay: .12s"><span style="font-family: 'Playfair Display', serif; font-size: 24px; color: #C8102E">[HH:MM]</span><div><p style="margin: 0; font-size: 17px; font-weight: 700">[Activité]</p><p style="margin: 4px 0 0; font-size: 14px; color: #5C5254">[Description · lieu]</p></div><span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5C5254">Tombola</span></div>
+<div class="row-in" style="display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid #E8DDD6; border-bottom: 1px solid #E8DDD6; animation-delay: .24s"><span style="font-family: 'Playfair Display', serif; font-size: 24px; color: #C8102E">[HH:MM]</span><div><p style="margin: 0; font-size: 17px; font-weight: 700">[Activité]</p><p style="margin: 4px 0 0; font-size: 14px; color: #5C5254">[Description · lieu]</p></div><span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5C5254">Concours</span></div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- LES STANDS -->
+<section id="exposants" style="background: #FBF6F1">
+<div class="wrap" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 36px">
+<div style="max-width: 620px">
+<p class="kick">Les stands</p>
+<h2 class="h2" style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 52px; line-height: 1.08">Ils seront au marché.</h2>
+</div>
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-family: 'Playfair Display', serif; font-size: 56px; line-height: 1; color: #C8102E">[N]</span><span style="font-size: 14px; color: #5C5254">stands confirmés</span></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px">
+<span style="padding: 9px 16px; border-radius: 999px; background: #1C1416; color: #FFFFFF; font-size: 14px; font-weight: 700">Tous</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 500">Gastronomie</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 500">Mode</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 500">Beauté</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 500">Artisanat</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 500">High-tech</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 500">Services</span>
+</div>
+<div class="g-4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-detoure.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Artisanat</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-photo.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Gastronomie</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-photo.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Jeux</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<a href="Reserver.dc.html" class="stand" style="display: block; color: #FFFFFF">
+<div style="aspect-ratio: 4 / 5; border-radius: 18px; background: #C8102E; padding: 28px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.82)">Places disponibles</span>
+<span><span style="display: block; font-family: 'Playfair Display', serif; font-size: 34px; line-height: 1.1; margin-bottom: 14px">Votre stand ici.</span><span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px">Réserver <span class="arr" aria-hidden="true">→</span></span></span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">Publié dès le paiement</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500; color: #1C1416">Rejoindre le marché</h3>
+</a>
+</div>
+<p style="margin: 28px 0 0"><a href="Stands.dc.html" style="font-weight: 700">Voir tous les stands →</a></p>
+</div>
+</section>
+
+<!-- TARIFS -->
+<section id="stands" class="wrap" style="max-width: 1240px; margin: 0 auto; padding: 120px 24px">
+<div style="border-radius: 24px; background: #1C1416; color: #FFFFFF; overflow: hidden; display: grid; grid-template-columns: 6fr 5fr" class="g-2">
+<div style="padding: 64px 64px 56px">
+<p class="kick" style="color: rgba(255,255,255,.7)">Devenez exposant</p>
+<h2 class="h2" style="margin: 0 0 18px; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 52px; line-height: 1.08">Un stand pour les trois jours.</h2>
+<p style="margin: 0 0 36px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.72); max-width: 440px">Aucune restriction de produit. Une seule formule, un tarif selon votre profil.</p>
+<div role="radiogroup" aria-label="Votre profil" style="display: inline-flex; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); margin-bottom: 36px">
+<button type="button" role="radio" onClick="{{setInt}}" style="height: 46px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; font: 700 15px 'DM Sans', sans-serif; background: {{tbI}}; color: {{tcI}}">Étudiant UCAO-UUC</button>
+<button type="button" role="radio" onClick="{{setExt}}" style="height: 46px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; font: 700 15px 'DM Sans', sans-serif; background: {{tbE}}; color: {{tcE}}">Externe</button>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 14px; margin-bottom: 40px">
+<span class="price-in" style="font-family: 'Playfair Display', serif; font-size: 112px; line-height: .9; letter-spacing: -0.02em">{{price}}</span>
+<span style="padding-bottom: 12px; font-size: 18px; color: rgba(255,255,255,.72)">FCFA<br>les 3 jours</span>
+</div>
+<a href="#stands" class="btn" style="display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 30px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 17px">Réserver mon stand <span class="arr" aria-hidden="true">→</span></a>
+</div>
+<div style="padding: 64px 56px; background: #2A1F22; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.6)">Inclus</p>
+<div style="display: flex; gap: 16px"><span style="color: #C8102E; font-size: 18px">✦</span><span><strong style="display: block; font-size: 16px">Un emplacement pour 3 jours</strong><span style="font-size: 14px; color: rgba(255,255,255,.65)">Du 16 au 18 décembre, au Site Saint-Jean</span></span></div>
+<div style="display: flex; gap: 16px"><span style="color: #C8102E; font-size: 18px">✦</span><span><strong style="display: block; font-size: 16px">Votre fiche sur le site</strong><span style="font-size: 14px; color: rgba(255,255,255,.65)">Publiée automatiquement dès le paiement</span></span></div>
+<div style="display: flex; gap: 16px"><span style="color: #C8102E; font-size: 18px">✦</span><span><strong style="display: block; font-size: 16px">Votre affiche de présentation</strong><span style="font-size: 14px; color: rgba(255,255,255,.65)">Créée à partir de vos informations</span></span></div>
+<div style="margin-top: auto; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.12); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 13px; color: rgba(255,255,255,.75)">
+<span><strong style="display: block; font-family: 'Playfair Display', serif; font-size: 26px; color: #FFFFFF">1</strong>Formulaire et photo du produit</span>
+<span><strong style="display: block; font-family: 'Playfair Display', serif; font-size: 26px; color: #FFFFFF">2</strong>Paiement Mobile Money</span>
+<span><strong style="display: block; font-family: 'Playfair Display', serif; font-size: 26px; color: #FFFFFF">3</strong>Fiche publiée</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SOIREE -->
+<section id="soiree" class="wrap" style="max-width: 1440px; margin: 0 auto; padding: 0 24px 104px">
+<div class="soiree" style="position: relative; border-radius: 32px; overflow: hidden; background: #1C1416; color: #FFFFFF; padding: 76px 76px">
+<img src="/images/soiree-bokeh.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; mix-blend-mode: screen">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,20,22,.96) 30%, rgba(28,20,22,.6) 100%)"></div>
+<div class="g-2" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #C8102E">Vendredi 18 décembre 2026</p>
+<p style="margin: 10px 0 0; font-family: 'Great Vibes', cursive; font-size: 110px; line-height: 1.25">Soirée</p>
+<h2 class="h2" style="margin: 0 0 18px; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 52px; line-height: 1.05">festive de clôture</h2>
+<p style="margin: 0 0 26px; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.85); max-width: 460px">Votre ticket porte votre nom et un QR code unique, scanné à l'entrée. Essayez : tapez votre nom.</p>
+<label style="display: block; margin-bottom: 16px; max-width: 420px">
+<span style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: rgba(255,255,255,.85)">Nom sur le ticket</span>
+<input type="text" value="{{name}}" onChange="{{onName}}" placeholder="Votre nom et prénom" style="width: 100%; height: 56px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #FFFFFF; padding: 0 18px; font: 600 17px 'DM Sans', sans-serif">
+</label>
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; height: 60px">
+<button type="button" aria-label="Retirer un ticket" onClick="{{dec}}" style="width: 56px; height: 60px; border: 0; background: transparent; color: #FFFFFF; font-size: 24px; cursor: pointer">−</button>
+<span style="min-width: 34px; text-align: center; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600">{{qty}}</span>
+<button type="button" aria-label="Ajouter un ticket" onClick="{{inc}}" style="width: 56px; height: 60px; border: 0; background: transparent; color: #FFFFFF; font-size: 24px; cursor: pointer">+</button>
+</div>
+<a href="#soiree" class="btn" style="display: inline-flex; align-items: center; gap: 10px; height: 60px; padding: 0 28px; border-radius: 999px; background: #1C1416; color: #FFFFFF; font-weight: 800; font-size: 17px">Acheter · {{total}} <span class="arr" aria-hidden="true">→</span></a>
+</div>
+</div>
+<div style="display: flex; background: #FFFFFF; color: #1C1416; border-radius: 24px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); transform: rotate(-3deg); max-width: 540px; width: 100%; justify-self: center">
+<div style="flex: 1; padding: 28px; border-right: 2px dashed #EDE4DF">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px"><img src="/brand/logo-ucao-couleur.png" alt="Logo UCAO-UUC" style="height: 34px; width: auto"><span style="font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #5C5254">Marché de Noël 2026</span></div>
+<p style="margin: 0; font-family: 'Great Vibes', cursive; font-size: 50px; line-height: 1.1; color: #C8102E">Soirée festive</p>
+<div style="margin: 16px 0; padding: 12px 14px; border-radius: 12px; background: #FBF6F1"><div style="font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5C5254">Au nom de</div><div style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; margin-top: 2px; text-transform: uppercase">{{ticketName}}</div></div>
+<div style="display: flex; gap: 20px; font-size: 12px; color: #5C5254">
+<div><div style="font-weight: 800; letter-spacing: .1em; text-transform: uppercase">Date</div><div style="font-size: 15px; font-weight: 800; color: #1C1416; margin-top: 2px">18.12.2026</div></div>
+<div><div style="font-weight: 800; letter-spacing: .1em; text-transform: uppercase">Lieu</div><div style="font-size: 15px; font-weight: 800; color: #1C1416; margin-top: 2px">Site Saint-Jean</div></div>
+<div><div style="font-weight: 800; letter-spacing: .1em; text-transform: uppercase">Admission</div><div style="font-size: 15px; font-weight: 800; color: #C8102E; margin-top: 2px">1 personne</div></div>
+</div>
+<p style="margin: 14px 0 0; font-size: 11px; color: #5C5254">Avec le soutien de [sponsor principal]</p>
+</div>
+<div style="width: 156px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<svg width="100" height="100" viewBox="0 0 21 21" role="img" aria-label="QR code d'exemple" shape-rendering="crispEdges"><rect width="21" height="21" fill="#FFFFFF"></rect><path fill="#1C1416" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM9 3h1v3H9zM8 8h3v1H8zM12 8h2v2h-2zM15 8h3v1h-3zM19 8h2v3h-2zM8 10h1v3H8zM10 11h3v1h-3zM14 11h2v2h-2zM17 10h1v4h-1zM0 8h2v2H0zM3 9h3v1H3zM1 11h4v1H1zM5 12h2v1H5zM9 14h2v2H9zM12 14h1v3h-1zM14 15h3v1h-3zM18 15h3v2h-3zM8 17h3v1H8zM14 18h2v3h-2zM17 18h1v3h-1zM19 19h2v2h-2zM10 19h3v2h-3z"></path></svg>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #5C5254">MDN26-TK-0001</span>
+<span style="font-size: 10px; font-weight: 700; color: #1F7A4D">Valable 1 fois</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AFFICHE OFFICIELLE (visible seulement si publiée) -->
+<section style="background: #F3ECE6">
+<div class="wrap g-2" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: grid; grid-template-columns: 6fr 5fr; gap: 80px; align-items: center">
+<div style="position: relative; display: flex; justify-content: center">
+<div aria-hidden="true" style="position: absolute; inset: 8% 4%; background: #C8102E; border-radius: 4px; transform: rotate(4deg)"></div>
+<figure class="reveal" style="position: relative; margin: 0; width: 78%; aspect-ratio: 3 / 4; background: #FFFFFF; padding: 16px; box-shadow: 0 50px 90px -40px rgba(60,0,10,.55)">
+<div style="width: 100%; height: 100%; background: #FBF6F1; border: 1.5px dashed #D9CCC6; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 15px; font-weight: 700; color: #5C5254">Affiche officielle<br>(ajoutée depuis le dashboard)</div>
+</figure>
+</div>
+<div>
+<p class="kick">L'affiche officielle</p>
+<h2 class="h2" style="margin: 0 0 22px; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 52px; line-height: 1.08">Le Marché de Noël, en une affiche.</h2>
+<dl style="margin: 0 0 36px; display: grid; grid-template-columns: 110px 1fr; row-gap: 14px; font-size: 16px; border-top: 1px solid #DCCFC8; padding-top: 22px">
+<dt style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5C5254; padding-top: 3px">Dates</dt><dd style="margin: 0">16, 17 et 18 décembre 2026</dd>
+<dt style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5C5254; padding-top: 3px">Lieu</dt><dd style="margin: 0">Siège de l'UCAO-UUC, Site Saint-Jean</dd>
+<dt style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5C5254; padding-top: 3px">Infoline</dt><dd style="margin: 0">+229 66 40 53 77 · 01 53 34 67 47</dd>
+</dl>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#" class="btn" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 26px; border-radius: 999px; background: #1C1416; color: #FFFFFF; font-weight: 700; font-size: 15px">Télécharger l'affiche</a>
+<a href="#" class="btn" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #1C1416; color: #1C1416; font-weight: 700; font-size: 15px">Partager</a>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #5C5254">Chaque bouton s'active ou se désactive depuis le dashboard.</p>
+</div>
+</div>
+</section>
+
+<!-- SPONSORS -->
+<section id="sponsors" style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 112px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px">
+<div style="max-width: 640px"><p class="kick">Nos sponsors</p><h2 class="h2" style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 56px; line-height: 1.05">Ils rendent le Marché de Noël possible.</h2></div>
+<p style="margin: 0; max-width: 360px; font-size: 16px; line-height: 1.7; color: #5C5254">Merci à nos sponsors : leur soutien finance chaque stand, chaque jeu et la soirée du 18.</p>
+</div>
+
+<div class="spons g-2" style="display: grid; grid-template-columns: 7fr 5fr; border-radius: 20px; overflow: hidden; background: #1C1416; color: #FFFFFF; margin-bottom: 24px">
+<div style="position: relative; min-height: 380px; background: #FFFFFF; margin: 14px; border-radius: 12px; display: flex; align-items: center; justify-content: center">
+<span style="position: absolute; top: 18px; left: 18px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #C8102E">Sponsor principal</span>
+<span style="font-size: 15px; font-weight: 700; color: #5C5254">[Logo du sponsor principal, en grand]</span>
+</div>
+<div style="padding: 48px 48px 44px; display: flex; flex-direction: column; gap: 18px">
+<span style="align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: #FFFFFF; color: #C8102E; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase">Présente le Marché de Noël</span>
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 44px; line-height: 1.05">[Nom du sponsor principal]</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.75)">[Présentation et message du sponsor aux étudiants, saisis dans le dashboard.]</p>
+<p style="margin: 0; font-size: 13px; color: rgba(255,255,255,.6)">Son logo figure aussi en tête du site, sur chaque ticket et sur les affiches des exposants.</p>
+<a href="#" class="btn" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px; border-radius: 999px; background: #FFFFFF; color: #1C1416; font-weight: 700; font-size: 15px">Découvrir [le sponsor] <span class="arr" aria-hidden="true">→</span></a>
+</div>
+</div>
+
+<div class="g-3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div class="spons" style="border-radius: 20px; background: #FBF6F1; padding: 14px">
+<div style="background: #FFFFFF; border-radius: 12px"><div style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #5C5254">[Logo]</div></div>
+<div style="padding: 18px 10px 8px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Playfair Display', serif; font-size: 22px">[Nom]</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #C8102E">Sponsor officiel</span></div>
+</div>
+<div class="spons" style="border-radius: 20px; background: #FBF6F1; padding: 14px">
+<div style="background: #FFFFFF; border-radius: 12px"><div style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #5C5254">[Logo]</div></div>
+<div style="padding: 18px 10px 8px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Playfair Display', serif; font-size: 22px">[Nom]</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #C8102E">Sponsor officiel</span></div>
+</div>
+<div class="spons" style="border-radius: 20px; background: #FBF6F1; padding: 14px">
+<div style="background: #FFFFFF; border-radius: 12px"><div style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #5C5254">[Logo]</div></div>
+<div style="padding: 18px 10px 8px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Playfair Display', serif; font-size: 22px">[Nom]</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #C8102E">Sponsor officiel</span></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FAQ -->
+<section style="background: #FBF6F1">
+<div class="wrap g-2" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px">
+<div>
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #C8102E">Questions fréquentes</p>
+<h2 class="h2" style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 46px; line-height: 1.08">Tout ce qu'il faut savoir avant de venir.</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 18px; border: 1px solid #EDE4DF">
+<button type="button" onClick="{{f.toggle}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 22px; background: transparent; border: 0; text-align: left; font: 700 16px 'DM Sans', sans-serif; color: #1C1416; cursor: pointer">{{f.q}}<span style="flex: none; width: 30px; height: 30px; border-radius: 99px; background: #FDECEE; color: #C8102E; display: flex; align-items: center; justify-content: center; font-size: 18px">{{f.sign}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.6; color: #5C5254">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="infos" style="background: #1C1416; color: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 36px">
+<div class="g-3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.15)">
+<div>
+<img src="/brand/logo-ucao-blanc.png" alt="Logo UCAO-UUC" style="height: 72px; width: auto; margin-bottom: 18px">
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 500; line-height: 1.2">Venez partager la magie de Noël et la joie des fêtes avec nous.</p>
+</div>
+<div>
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #C8102E">Infos pratiques</p>
+<p style="margin: 0 0 8px; font-size: 16px">Siège de l'UCAO-UUC, Site Saint-Jean, Cotonou</p>
+<p style="margin: 0 0 8px; font-size: 16px">16, 17 et 18 décembre 2026</p>
+<p style="margin: 0; font-size: 16px">Infoline : <a href="tel:+22966405377" style="color: #FFFFFF; font-weight: 800">+229 66 40 53 77</a> · <a href="tel:+2290153346747" style="color: #FFFFFF; font-weight: 800">01 53 34 67 47</a></p>
+</div>
+<div>
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #C8102E">Liens</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px">
+<a href="Programme.dc.html" style="color: #FFFFFF">Programme</a><a href="Stands.dc.html" style="color: #FFFFFF">Vitrine des exposants</a><a href="Reserver.dc.html" style="color: #FFFFFF">Réserver un stand</a><a href="Billetterie.dc.html" style="color: #FFFFFF">Billetterie de la soirée</a><a href="https://www.ucaobenin.org/" style="color: #FFFFFF">Site de l'UCAO-UUC</a>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; font-size: 13px; color: rgba(255,255,255,.75)">
+<span>© 2026 UCAO-UUC · ESMEA</span>
+<span>Conçu et développé par la promotion <strong style="color: #FFFFFF">IG3 — Informatique de Gestion</strong></span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"programmeRempli":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":8600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { slide: 0, now: Date.now(), qty: 1, open: 0, name: '', day: 0, ext: false };
+  }
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    this.auto = setInterval(() => this.setState({ slide: (this.state.slide + 1) % 3 }), 8000);
+  }
+  componentWillUnmount() { clearInterval(this.t); clearInterval(this.auto); }
+  go(i) { clearInterval(this.auto); this.setState({ slide: i }); }
+  renderVals() {
+    const s = this.state.slide, dy = this.state.day, ext = this.state.ext;
+    let diff = Math.max(0, Date.parse('2026-12-16T00:00:00+01:00') - this.state.now);
+    const p = n => String(n).padStart(2, '0');
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+    const sec = Math.floor(diff / 1e3);
+    const qty = this.state.qty;
+    const total = String(qty * 1000).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+    const full = !!this.props.programmeRempli;
+    const texts = [
+      'Le march\u00e9 : des stands o\u00f9 tout se vend, des gourmandises aux gadgets. \u00c9tudiants comme exposants externes.',
+      'Jeux, concours et tirages de la tombola : chaque journ\u00e9e du march\u00e9 r\u00e9serve ses surprises et ses lots.',
+      'Vendredi 18 d\u00e9cembre, le march\u00e9 se termine en f\u00eate. Ticket nominatif \u00e0 1 000 FCFA.'
+    ];
+    const faqData = [
+      { q: 'Peut-on vraiment vendre n\u2019importe quel produit ?', a: 'Oui. Il n\u2019y a aucune restriction. Pr\u00e9cisez-le dans le formulaire avec une photo de votre produit.' },
+      { q: 'Quand mon stand appara\u00eet-il sur le site ?', a: 'Automatiquement, d\u00e8s que votre paiement est confirm\u00e9. Sans paiement, la demande reste en attente.' },
+      { q: 'Comment payer mon stand ou mon ticket ?', a: 'En ligne, de fa\u00e7on s\u00e9curis\u00e9e, par Mobile Money. Vous recevez imm\u00e9diatement une confirmation.' },
+      { q: 'Comment entrer \u00e0 la soir\u00e9e du 18 ?', a: 'Votre ticket porte votre nom et un QR code unique, scann\u00e9 \u00e0 l\u2019entr\u00e9e. Il ne sert qu\u2019une seule fois.' }
+    ];
+    const faq = faqData.map((f, i) => ({ ...f, open: this.state.open === i, sign: this.state.open === i ? '\u2212' : '+', toggle: () => this.setState({ open: this.state.open === i ? -1 : i }) }));
+    const dl = [['16', 'Mercredi 16 d\u00e9cembre', 'Ouverture du march\u00e9'], ['17', 'Jeudi 17 d\u00e9cembre', 'Jeux et concours'], ['18', 'Vendredi 18 d\u00e9cembre', 'Dernier jour et soir\u00e9e']];
+    const days = dl.map((x, i) => ({ num: x[0], label: x[1], color: dy === i ? '#C8102E' : '#1C1416', arrow: dy === i ? 1 : 0, pick: () => this.setState({ day: i }) }));
+    const pb = i => s === i ? '#FFFFFF' : 'transparent';
+    const pc = i => s === i ? '#C8102E' : '#FFFFFF';
+    return {
+      zoneText: texts[s],
+      is0: s === 0, is1: s === 1, is2: s === 2,
+      caption: ['01 / 03 \u00b7 Le march\u00e9', '02 / 03 \u00b7 Jeux & tombola', '03 / 03 \u00b7 La soir\u00e9e du 18'][s],
+      pb0: pb(0), pb1: pb(1), pb2: pb(2), pc0: pc(0), pc1: pc(1), pc2: pc(2),
+      go0: () => this.go(0), go1: () => this.go(1), go2: () => this.go(2),
+      cd: { d: p(d), h: p(h), m: p(m), s: p(sec) },
+      days, dayTitle: dl[dy][1], daySub: dl[dy][2],
+      progEmpty: !full, progFull: full,
+      price: ext ? '15 000' : '10 000',
+      tbI: ext ? 'transparent' : '#FFFFFF', tcI: ext ? '#FFFFFF' : '#1C1416',
+      tbE: ext ? '#FFFFFF' : 'transparent', tcE: ext ? '#1C1416' : '#FFFFFF',
+      setInt: () => this.setState({ ext: false }), setExt: () => this.setState({ ext: true }),
+      qty, total,
+      inc: () => this.setState({ qty: Math.min(10, this.state.qty + 1) }),
+      dec: () => this.setState({ qty: Math.max(1, this.state.qty - 1) }),
+      name: this.state.name,
+      onName: (e) => this.setState({ name: e.target.value }),
+      ticketName: this.state.name.trim() || 'Votre nom ici',
+      faq
+    };
+  }
+}
+</script>
+</body>
+</html>
