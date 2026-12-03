@@ -46,3 +46,6 @@ export function siteUrl(): string {
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
   return u.replace(/\/$/, "");
 }
+
+/** Itinéraire vers le siège de l'UCAO-UUC (Site Saint-Jean, Cotonou). */
+export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=UCAO-UUC+Site+Saint-Jean+Cotonou";

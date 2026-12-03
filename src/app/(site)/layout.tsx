@@ -1,18 +1,27 @@
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import Motion from "@/components/site/Motion";
+import SiteFooter from "@/components/site/SiteFooter";
+import SiteHeader from "@/components/site/SiteHeader";
+import Snow from "@/components/site/Snow";
+import "./site.css";
 
 // Les contenus viennent de la base (dashboard) : rendu à la demande, toujours à jour.
 export const dynamic = "force-dynamic";
 
+/** Thème mémorisé appliqué avant l'affichage (évite un éclair rouge pour qui a choisi le blanc). */
+const THEME_INIT = `(function(){var d=document.documentElement;d.classList.add("js");try{var q=new URLSearchParams(location.search).get("theme");var t=q==="blanc"||q==="rouge"?q:localStorage.getItem("mdn-theme")==="blanc"?"blanc":"rouge";d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="rouge"?"#C8102E":"#FFFFFF";}catch(e){}})();`;
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full overflow-x-clip bg-white">
-      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">
-        Aller au contenu
-      </a>
-      <Header />
+    <>
+      <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      <a href="#contenu" className="skip">Aller au contenu</a>
+      <div className="site-bg" aria-hidden="true" />
+      <div className="progress" aria-hidden="true" />
+      <Snow />
+      <SiteHeader />
       <main id="contenu">{children}</main>
-      <Footer />
-    </div>
+      <SiteFooter />
+      <Motion />
+    </>
   );
 }

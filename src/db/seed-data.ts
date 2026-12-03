@@ -9,26 +9,35 @@ export const DEFAULT_SETTINGS = {
   programVisible: true,
   posterDownload: false,
   posterShare: false,
+  /** La section Sponsors n'apparaît sur le site que si l'administrateur l'active (et publie au moins un sponsor). */
+  sponsorsVisible: false,
   infoline: ["+229 66 40 53 77", "01 53 34 67 47"],
+  /** Contacts affichés sur le site, dans cet ordre. */
+  contacts: ["01 66 40 53 77", "01 96 16 06 65", "01 95 27 04 04"],
+  /** Tarifs affichés à titre d'information (aucun paiement en ligne), en FCFA. */
+  prices: { standInternal: 10000, standExternal: 15000, chillTicket: 1000 },
   socials: {} as Record<string, string>,
 };
 
-/** FAQ validée de la maquette (Main.dc.html). */
-const FAQ = [
+/** FAQ par défaut du site (validée le 03/12/2026). */
+export const FAQ = [
   {
-    question: "Quels produits peut-on retrouver au marché ?",
-    answer:
-      "La vitrine présente les produits des stands confirmés par l’organisation.",
+    question: "L'entrée au marché est-elle payante ?",
+    answer: "Non. L'entrée au Marché de Noël de l'UCAO-UUC est libre et gratuite pendant les trois jours.",
   },
   {
-    question: "Quels stands sont présentés sur le site ?",
+    question: "Comment réserver un stand ?",
     answer:
-      "Les stands confirmés par l’organisation apparaissent dans la vitrine du site.",
+      "Rapprochez-vous du Bureau Exécutif des Étudiants (BEE) de l'UCAO-UUC. Le stand interne coûte 10 000 FCFA et le stand externe 15 000 FCFA, pour les trois jours.",
   },
   {
-    question: "Comment obtenir des informations sur la soirée du 18 ?",
+    question: "Comment avoir son ticket pour le Christmas Chill ?",
     answer:
-      "Contactez l’infoline indiquée en bas de page : l’organisation vous renseignera sur l’accès à la soirée de clôture.",
+      "Le ticket coûte 1 000 FCFA. Il s'obtient auprès du BEE de l'UCAO-UUC. Pour toute question : 01 66 40 53 77, 01 96 16 06 65 ou 01 95 27 04 04.",
+  },
+  {
+    question: "Peut-on payer ou réserver en ligne ?",
+    answer: "Non. Ce site sert uniquement à vous informer : aucune vente, aucune réservation et aucun paiement ne se font en ligne.",
   },
 ];
 

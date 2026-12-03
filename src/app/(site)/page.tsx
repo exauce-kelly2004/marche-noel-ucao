@@ -1,200 +1,217 @@
-/* eslint-disable @next/next/no-img-element */
-import Image from "next/image";
-import Link from "next/link";
-import Hero from "@/components/Hero";
-import StandsAlley from "@/components/StandsAlley";
-import { Countdown, Faq, ProgramDays, ShareButton, SoireeInfo, type ProgRow } from "@/components/HomeWidgets";
-import { DAYS, VENUE, siteUrl } from "@/lib/constants";
-import { countPublishedStands, getContent, getFaq, getPoster, getProgram, getPublishedStands, getSettings, getSponsors } from "@/lib/data";
+import Countdown from "@/components/site/Countdown";
+import { Clock, Pin } from "@/components/site/icons";
+import Ribbon from "@/components/site/Ribbon";
+import Split from "@/components/site/Split";
+import StandsGrid from "@/components/site/StandsAlley";
+import { fcfa, MAPS_URL } from "@/lib/constants";
+import { getContent, getPublishedStands, getSettings, getSiteFaq, getSponsors } from "@/lib/data";
 
-const MARQUEE = ["Gourmandises", "Mode", "Artisanat", "Beauté", "High-tech", "Jeux", "Tombola", "Soirée"];
+
+const HOME_STANDS = 8;
 
 export default async function HomePage() {
-  const [settings, content, stands, standCount, program, sponsors, poster, faq] = await Promise.all([
-    getSettings(), getContent(), getPublishedStands(4), countPublishedStands(), getProgram(), getSponsors(), getPoster(), getFaq(),
+  const [settings, content, stands, sponsors, faq] = await Promise.all([
+    getSettings(),
+    getContent(),
+    getPublishedStands(),
+    getSponsors(),
+    getSiteFaq(),
   ]);
-  const hasSponsors = Boolean(sponsors.main) || sponsors.officials.length > 0;
+  const { prices } = settings;
+  const shown = stands.slice(0, HOME_STANDS);
+  const hasSponsors = settings.sponsorsVisible && (sponsors.main !== null || sponsors.officials.length > 0);
+  const h1 = ["Le", "Marché", "de Noël", "s'installe", "à", "l'UCAO-UUC."];
 
   return (
     <>
-      {/* HERO + COMPTE À REBOURS */}
-      <section id="top" className="wrap max-w-[1440px] pt-5">
-        <Hero
-          kicker={content["hero.kicker"]}
-          subtitle={content["hero.subtitle"]}
-          texts={[content["hero.slide1"], content["hero.slide2"], content["hero.slide3"]]}
-        />
-        <div className="relative z-[6] mx-auto -mt-14 grid max-w-[1240px] grid-cols-1 items-center gap-6 rounded-[28px] border border-line bg-white px-5 py-[26px] lg:grid-cols-2 lg:gap-8 lg:px-10 lg:py-[30px]" style={{ boxShadow: "0 34px 70px -34px rgba(94,6,20,.45)" }}>
-          <div>
-            <p className="mb-1 mt-0 text-[12px] font-extrabold uppercase tracking-[.2em] text-red">Le marché ouvre dans</p>
-            <p className="m-0 font-serif text-[26px] font-medium lg:text-[30px]">Mercredi 16 décembre 2026</p>
-            <p className="mb-0 mt-1 text-[15px] text-ink-2">{VENUE}</p>
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div className="hero-text">
+            <p className="kicker">UCAO-UUC · 16, 17 et 18 décembre 2026</p>
+            <h1 aria-label="Le Marché de Noël s'installe à l'UCAO-UUC.">
+              {h1.map((w, i) => (
+                <span key={i}>
+                  <span className="w" aria-hidden="true">
+                    <span className={w === "de Noël" ? "hl" : undefined} style={{ ["--i" as string]: i }}>{w}</span>
+                  </span>
+                  {i < h1.length - 1 ? " " : null}
+                </span>
+              ))}
+            </h1>
+            <p className="lead-hero">{content["hero.lead"]}</p>
+            <div className="ctas">
+              <a className="btn btn-main" href="#stands">Découvrir les stands</a>
+              <a className="btn btn-ghost" href="#christmas-chill">Christmas Chill · {fcfa(prices.chillTicket)} F</a>
+            </div>
+            <ul className="facts-row">
+              <li><Pin />UCAO-UUC, Site Saint-Jean, Cotonou</li>
+              <li role="timer" aria-label="Temps restant avant l'ouverture"><Clock />Ouverture dans <Countdown target={settings.eventStart} /></li>
+            </ul>
           </div>
-          <Countdown target={settings.eventStart} />
+          <div className="collage" aria-label="Les trois jours du marché">
+            <figure className="snap snap-1">
+              <div className="pic">
+                <img src="/images/accueil-stand.webp" width={1024} height={796} alt="Un stand du marché sous son auvent rayé rouge et blanc, garni de cadeaux" loading="eager" decoding="async" />
+              </div>
+              <figcaption><b>16 déc.</b> Les stands ouvrent</figcaption>
+            </figure>
+            <figure className="snap snap-2">
+              <div className="pic">
+                <img src="/images/accueil-tombola.webp" width={1024} height={796} alt="La roue de la tombola, rouge et blanche, entourée de petits lots" decoding="async" />
+              </div>
+              <figcaption><b>17 déc.</b> Jeux et concours</figcaption>
+            </figure>
+            <figure className="snap snap-3">
+              <div className="pic">
+                <img src="/images/accueil-soiree.webp" width={1024} height={796} alt="Le grand sapin illuminé du Christmas Chill" decoding="async" />
+              </div>
+              <figcaption><b>18 déc.</b> Christmas Chill</figcaption>
+            </figure>
+            <span className="sticker" aria-hidden="true"><b>3</b>jours<br />de fête</span>
+          </div>
         </div>
       </section>
 
-      {/* PRÉSENTÉ PAR — uniquement si des sponsors sont publiés (aucune donnée inventée) */}
-      {hasSponsors && (
-        <div className="wrap max-w-[1240px] pt-14">
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 border-y border-line px-8 py-[22px]">
-            {sponsors.main && (
-              <>
-                <span className="text-[12px] font-bold uppercase tracking-[.2em] text-ink-2">Présenté par</span>
-                <SponsorLogo name={sponsors.main.name} url={sponsors.main.logoUrl} className="h-14 max-w-[200px]" />
-              </>
-            )}
-            {sponsors.main && sponsors.officials.length > 0 && <span className="hidden h-9 w-px bg-line sm:block" />}
-            {sponsors.officials.length > 0 && (
-              <>
-                <span className="text-[12px] font-bold uppercase tracking-[.2em] text-ink-2">Avec le soutien de</span>
-                {sponsors.officials.map((s) => <SponsorLogo key={s.id} name={s.name} url={s.logoUrl} className="h-11 max-w-[120px]" />)}
-              </>
-            )}
-          </div>
-        </div>
-      )}
+      <Ribbon variant="r1" dir={1} />
 
-      {/* LE MARCHÉ À L'UCAO-UUC */}
-      <section className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-24 lg:pt-[120px]">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-[72px]">
+      <section className="ecole">
+        <div className="wrap ecole-grid">
           <div>
-            <p className="kick">Bienvenue au marché</p>
-            <h2 className="h2 !mb-5">{content["intro.title"]}</h2>
-            <p className="mb-9 mt-0 max-w-[460px] text-[17px] leading-[1.7] text-ink-2">{content["intro.text"]}</p>
-            <ol className="m-0 grid list-none grid-cols-3 border-t border-ink p-0">
-              {DAYS.map((d, i) => (
-                <li key={d.key} className={`pt-5 ${i === 0 ? "pr-4" : i === 1 ? "border-l border-line px-4" : "border-l border-line pl-4"}`}>
-                  <p className="m-0 font-serif text-[44px] leading-none text-red">{d.num}<span className="ml-1 text-[15px] text-ink">déc.</span></p>
-                  <p className="mb-0 mt-[10px] text-[15px] font-bold">{d.weekday}</p>
-                  <p className="mb-0 mt-1 text-[13px] text-ink-2">{d.sub}</p>
-                </li>
-              ))}
+            <p className="kicker">Bienvenue à l&apos;UCAO-UUC</p>
+            <Split text={content["intro.title"]} />
+            <p className="lead">{content["intro.text"]}</p>
+            <ol className="days">
+              <li><span className="n" data-count="16">16</span><div><h3>Mercredi</h3><p className="muted">Ouverture des stands</p></div></li>
+              <li><span className="n" data-count="17">17</span><div><h3>Jeudi</h3><p className="muted">Jeux et concours</p></div></li>
+              <li><span className="n" data-count="18">18</span><div><h3>Vendredi</h3><p className="muted">Christmas Chill</p></div></li>
             </ol>
           </div>
-          <div className="relative">
-            <div className="relative aspect-[1419/1108] overflow-hidden rounded-[20px]">
-              <Image className="kb object-cover" style={{ animationDuration: "14s" }} src="/images/ucao-siege.webp" alt="Le siège de l'UCAO-UUC au Site Saint-Jean, Cotonou" fill sizes="(max-width: 980px) 100vw, 640px" />
+          <figure className="siege" data-par="-0.07">
+            <div className="siege-pic">
+              <img src="/images/ucao-siege.webp" width={1419} height={1108} alt="Le siège de l'UCAO-UUC au Site Saint-Jean, Cotonou" loading="lazy" decoding="async" />
             </div>
-            <div className="absolute bottom-5 left-3 flex items-center gap-[14px] rounded-[14px] bg-white px-5 py-4 lg:-left-7 lg:bottom-7" style={{ boxShadow: "0 24px 50px -24px rgba(94,6,20,.45)" }}>
-              <Image src="/brand/logo-ucao-couleur.png" alt="" width={115} height={88} className="h-11 w-auto" />
-              <span className="leading-[1.3]"><strong className="block text-[15px]">Siège de l&apos;UCAO-UUC</strong><span className="text-[13px] text-ink-2">Site Saint-Jean, Cotonou</span></span>
+            <figcaption className="siege-badge">
+              <img src="/brand/logo-ucao-couleur.png" alt="" width={115} height={88} />
+              <span><b>Siège de l&apos;UCAO-UUC</b>Site Saint-Jean, Cotonou</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="stands" className="stands">
+        <div className="wrap">
+          {/* L'allée n'apparaît que si l'administrateur a publié au moins un stand */}
+          {shown.length > 0 && (
+            <div className="alley">
+              <p className="kicker">L&apos;allée des stands</p>
+              <Split text="Les stands du marché" />
+              <p className="lead">{content["stands.lead"]}</p>
+              <StandsGrid stands={shown} />
+              {stands.length > shown.length && (
+                <a className="link sec-link" href="/stands">Voir les {stands.length} stands</a>
+              )}
             </div>
+          )}
+          <div className="rs glass">
+            <div className="rs-head">
+              <p className="kicker">Exposer au marché</p>
+              <Split as="h3" className="rs-title" text="Votre stand au cœur de l'UCAO-UUC" />
+            </div>
+            <div className="pts" data-par="0.05" aria-label="Tarifs des stands, pour les trois jours">
+              <div className="pt-wrap">
+                <div className="pt pt-1">
+                  <div className="pt-main"><span className="pt-k">Tarif</span><b>Stand interne</b><span>Pour les trois jours du marché</span></div>
+                  <div className="pt-stub"><b data-count={prices.standInternal}>{fcfa(prices.standInternal)}</b><span>FCFA</span></div>
+                </div>
+              </div>
+              <div className="pt-wrap">
+                <div className="pt pt-2">
+                  <div className="pt-main"><span className="pt-k">Tarif</span><b>Stand externe</b><span>Pour les trois jours du marché</span></div>
+                  <div className="pt-stub"><b data-count={prices.standExternal}>{fcfa(prices.standExternal)}</b><span>FCFA</span></div>
+                </div>
+              </div>
+            </div>
+            <ol className="rs-steps">
+              <li><span className="num">1</span><div><b>Rapprochez-vous du BEE</b>Le Bureau Exécutif des Étudiants de l&apos;UCAO-UUC gère toutes les réservations.</div></li>
+              <li><span className="num">2</span><div><b>Choisissez votre formule</b>Interne ou externe, le stand vous est réservé pour les trois jours.</div></li>
+              <li><span className="num">3</span><div><b>Votre stand s&apos;affiche ici</b>Dès sa confirmation, il rejoint l&apos;allée des stands sur ce site.</div></li>
+            </ol>
+            <p className="rs-note">Aucune réservation ni aucun paiement en ligne : tout se fait auprès du BEE.</p>
           </div>
         </div>
       </section>
 
-      {/* BANDEAU */}
-      <div className="mq-wrap overflow-hidden bg-red py-[22px] text-white" aria-hidden>
-        <div className="mq items-center whitespace-nowrap font-serif text-[28px] font-medium italic">
-          {[0, 1].map((k) => MARQUEE.map((w) => (
-            <span key={`${k}-${w}`} className="flex items-center"><span className="px-7">{w}</span><span className="text-white/55">✦</span></span>
-          )))}
-        </div>
-      </div>
-
-      {/* L'ALLÉE DES STANDS — élément marquant de l'accueil */}
-      <StandsAlley stands={stands} total={standCount} />
-
-      {/* PROGRAMME — sur l'accueil seulement quand des activités sont publiées (la page Programme garde son état vide) */}
-      {program.length > 0 && (
-        <section id="programme" className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-[104px] lg:pt-[120px]">
-          <ProgramDays items={program as ProgRow[]} />
-          <p className="mb-0 mt-7"><Link href="/programme" className="font-bold">Voir tout le programme</Link></p>
-        </section>
-      )}
-
-      {/* SOIRÉE (information uniquement) */}
-      <section id="soiree" className="wrap max-w-[1440px] py-[72px] lg:py-[104px]">
-        <SoireeInfo infoline={settings.infoline} />
-      </section>
-
-      {/* AFFICHE OFFICIELLE — absente tant qu'aucune affiche n'est publiée */}
-      {poster && (
-        <section className="bg-sand">
-          <div className="wrap grid max-w-[1240px] grid-cols-1 items-center gap-14 py-[72px] lg:grid-cols-[6fr_5fr] lg:gap-20 lg:py-28">
-            <div className="relative flex justify-center">
-              <div aria-hidden className="absolute inset-x-[4%] inset-y-[8%] rotate-[4deg] rounded bg-red" />
-              <figure className="reveal relative m-0 w-[78%] bg-white p-4" style={{ boxShadow: "0 50px 90px -40px rgba(60,0,10,.55)" }}>
-                <img src={poster.imageUrl} alt="Affiche officielle du Marché de Noël UCAO-UUC 2026" className="block h-auto w-full" loading="lazy" />
-              </figure>
+      <section className="cc" id="christmas-chill">
+        <div className="cc-band">
+          <div className="cc-media" aria-hidden="true">
+            <img src="/images/christmas-chill.webp" width={1280} height={832} alt="" loading="lazy" decoding="async" />
+          </div>
+          <div className="cc-inner">
+            <div className="cc-copy" data-par="0.06">
+              <p className="cc-kick">Vendredi 18 décembre 2026 · <span className="nw">UCAO-UUC</span></p>
+              <Split className="cc-title" text="Christmas Chill" />
+              <p className="cc-lead">{content["chill.text"]}</p>
             </div>
-            <div>
-              <p className="kick">L&apos;affiche officielle</p>
-              <h2 className="h2 !mb-[22px]">Le Marché de Noël, en une affiche.</h2>
-              <dl className="mb-9 mt-0 grid grid-cols-[110px_1fr] gap-y-[14px] border-t border-[#DCCFC8] pt-[22px] text-[16px]">
-                {[["Dates", "16, 17 et 18 décembre 2026"], ["Lieu", "Siège de l'UCAO-UUC, Site Saint-Jean"], ["Infoline", settings.infoline.join(" · ")]].map(([k, v]) => (
-                  <div key={k} className="contents">
-                    <dt className="pt-[3px] text-[12px] font-bold uppercase tracking-[.14em] text-ink-2">{k}</dt>
-                    <dd className="m-0">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="flex flex-wrap gap-3">
-                {settings.posterDownload && (
-                  <a href={poster.pdfUrl || poster.imageUrl} download className="btn btn-ink inline-flex h-14 items-center gap-[10px] rounded-full px-[26px] text-[15px] font-bold">Télécharger l&apos;affiche</a>
-                )}
-                {settings.posterShare && <ShareButton url={siteUrl()} title="Marché de Noël UCAO-UUC 2026" />}
+            <div className="tk-wrap">
+              <div className="tk" role="img" aria-label={`Ticket d'entrée du Christmas Chill : ${fcfa(prices.chillTicket)} francs CFA`}>
+                <div className="tk-main"><span className="tk-k">Ticket d&apos;entrée</span><b>Christmas Chill</b><span>Ven. 18 décembre 2026</span><span>UCAO-UUC · Site Saint-Jean</span></div>
+                <div className="tk-stub"><b>{fcfa(prices.chillTicket)}</b><span>FCFA</span></div>
               </div>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* SPONSORS — absente tant qu'aucun sponsor n'est publié */}
+      {/* Sponsors : section absente tant que l'administrateur ne l'a pas activée et n'a publié aucun sponsor */}
       {hasSponsors && (
-        <section id="sponsors" className="bg-white">
-          <div className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-28 lg:pt-[120px]">
-            <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
-              <div className="max-w-[640px]"><p className="kick">Nos sponsors</p><h2 className="h2 lg:!text-[56px] lg:!leading-[1.05]">Ils rendent le Marché de Noël possible.</h2></div>
-              <p className="m-0 max-w-[360px] text-[16px] leading-[1.7] text-ink-2">{content["sponsors.text"]}</p>
-            </div>
+        <section className="sponsors" id="sponsors">
+          <div className="wrap">
+            <p className="kicker">Partenaires</p>
+            <Split text="Ils accompagnent le Marché de Noël de l'UCAO-UUC" />
             {sponsors.main && (
-              <div className="spons mb-6 grid grid-cols-1 overflow-hidden rounded-[20px] bg-ink text-white lg:grid-cols-[7fr_5fr]">
-                <div className="relative m-[14px] flex min-h-[260px] items-center justify-center rounded-[12px] bg-white p-10 lg:min-h-[380px]">
-                  <span className="absolute left-[18px] top-[18px] text-[11px] font-bold uppercase tracking-[.2em] text-red">Sponsor principal</span>
-                  <SponsorLogo name={sponsors.main.name} url={sponsors.main.logoUrl} className="max-h-[260px] max-w-[80%]" big />
+              <div className="sp-main">
+                <div className="sp-logo big">
+                  {sponsors.main.logoUrl ? <img src={sponsors.main.logoUrl} alt={sponsors.main.name} style={{ maxWidth: "80%", maxHeight: "70%", objectFit: "contain" }} /> : sponsors.main.name}
                 </div>
-                <div className="flex flex-col gap-[18px] px-7 pb-11 pt-8 lg:px-12 lg:pt-12">
-                  <span className="self-start rounded-full bg-white px-[14px] py-[7px] text-[12px] font-extrabold uppercase tracking-[.14em] text-red">Présente le Marché de Noël</span>
-                  <p className="m-0 font-serif text-[36px] leading-[1.05] lg:text-[44px]">{sponsors.main.name}</p>
-                  {sponsors.main.blurb && <p className="m-0 whitespace-pre-line text-[16px] leading-[1.7] text-white/75">{sponsors.main.blurb}</p>}
-                  {sponsors.main.website && (
-                    <a href={sponsors.main.website} target="_blank" rel="noopener noreferrer" className="btn mt-auto inline-flex h-[54px] items-center gap-[10px] self-start rounded-full bg-white px-6 text-[15px] font-bold text-ink hover:text-ink">
-                      Découvrir {sponsors.main.name}
-                    </a>
-                  )}
-                </div>
+                <p><b>{sponsors.main.name}</b>{sponsors.main.blurb || content["sponsors.text"]}</p>
               </div>
             )}
             {sponsors.officials.length > 0 && (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {sponsors.officials.map((s) => {
-                  const card = (
-                    <>
-                      <div className="flex h-[200px] items-center justify-center rounded-[12px] bg-white p-8"><SponsorLogo name={s.name} url={s.logoUrl} className="max-h-full max-w-full" big /></div>
-                      <div className="flex items-baseline justify-between gap-3 px-[10px] pb-2 pt-[18px]"><span className="font-serif text-[22px] text-ink">{s.name}</span><span className="text-[11px] font-bold uppercase tracking-[.16em] text-red">Sponsor officiel</span></div>
-                    </>
-                  );
-                  return s.website ? (
-                    <a key={s.id} href={s.website} target="_blank" rel="noopener noreferrer" className="spons block rounded-[20px] bg-frost p-[14px]">{card}</a>
-                  ) : (
-                    <div key={s.id} className="spons rounded-[20px] bg-frost p-[14px]">{card}</div>
-                  );
-                })}
-              </div>
+              <ul className="sp-grid">
+                {sponsors.officials.map((sp) => (
+                  <li key={sp.id}>
+                    <div className="sp-logo">
+                      {sp.logoUrl ? <img src={sp.logoUrl} alt={sp.name} style={{ maxWidth: "78%", maxHeight: "66%", objectFit: "contain" }} /> : sp.name}
+                    </div>
+                    <span>{sp.name}</span>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </section>
       )}
 
-      <Faq items={faq} />
+      <Ribbon variant="r2" dir={-1} />
+
+      <section id="venir">
+        <div className="wrap venir">
+          <div>
+            <Split text="Venir à l'UCAO-UUC" />
+            <p className="addr">Siège de l&apos;UCAO-UUC<br />Site Saint-Jean, Cotonou</p>
+            <p className="facts muted">16, 17 et 18 décembre 2026<br />Entrée libre au marché</p>
+            <a className="btn btn-main" href={MAPS_URL} target="_blank" rel="noopener noreferrer">Ouvrir l&apos;itinéraire</a>
+          </div>
+          <div className="faq">
+            {faq.map((f, i) => (
+              <details key={i} open={i === 0}>
+                <summary>{f.question}</summary>
+                <p>{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
-}
-
-/** Logo d'un sponsor, jamais déformé ; à défaut de logo, son nom. */
-function SponsorLogo({ name, url, className, big }: { name: string; url: string; className?: string; big?: boolean }) {
-  if (!url) return <span className={`font-serif ${big ? "text-[28px]" : "text-[18px]"} text-ink`}>{name}</span>;
-  return <img src={url} alt={name} className={`w-auto object-contain ${className ?? ""}`} loading="lazy" />;
 }
