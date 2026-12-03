@@ -1,0 +1,10 @@
+.data
+.env.local
+.env
+maquette
+ressources
+docs
+index.html
+public/uploads
+.env*
+*.local.txt

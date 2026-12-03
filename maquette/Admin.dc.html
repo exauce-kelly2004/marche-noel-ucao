@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espace admin — Marché de Noël UCAO-UUC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=DM+Sans:opsz,wght@9..40,400..800&amp;display=swap">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#1C1416}
+a{color:#C8102E}a:hover{color:#A50D26}
+*{box-sizing:border-box}
+.nv{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;color:rgba(255,255,255,.72);text-decoration:none}
+.nv:hover{background:rgba(255,255,255,.06);color:#FFFFFF}
+.tr:hover{background:#FBF6F1}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1000px; display: grid; grid-template-columns: 260px 1fr; background: #F7F3EF">
+
+<aside style="background: #1C1416; color: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 24px">
+<img src="/brand/logo-ucao-blanc.png" alt="Logo UCAO-UUC" style="height: 40px; width: auto">
+<span style="line-height: 1.2"><strong style="display: block; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 500">Marché de Noël</strong><span style="font-size: 12px; color: rgba(255,255,255,.55)">Espace admin</span></span>
+</div>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="9">
+<a href="#" class="nv" onClick="{{n.pick}}" style="background: {{n.bg}}; color: {{n.color}}"><span style="width: 8px; height: 8px; border-radius: 99px; background: {{n.dot}}"></span>{{n.label}}<span style="margin-left: auto; font-size: 12px; color: rgba(255,255,255,.55)">{{n.badge}}</span></a>
+</sc-for>
+<div style="margin-top: auto; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.06); display: flex; align-items: center; gap: 10px">
+<span style="width: 36px; height: 36px; border-radius: 99px; background: #C8102E; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">AD</span>
+<span style="line-height: 1.2; font-size: 13px"><strong style="display: block">Administrateur</strong><span style="color: rgba(255,255,255,.55)">Compte unique</span></span>
+</div>
+</aside>
+
+<main style="padding: 32px 40px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px">
+<div>
+<p style="margin: 0 0 4px; font-size: 13px; color: #5C5254">Jeudi 12 novembre 2026</p>
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 500">Tableau de bord</h1>
+</div>
+<div style="display: flex; gap: 10px">
+<a href="#" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #E5DAD5; background: #FFFFFF; color: #1C1416; font-weight: 700; font-size: 14px">Voir le site</a>
+<a href="#" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 10px; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 14px">Scanner les tickets</a>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 20px 22px"><p style="margin: 0 0 8px; font-size: 13px; color: #5C5254">Stands payés</p><p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 34px">[N]</p><p style="margin: 6px 0 0; font-size: 12px; color: #1F7A4D">publiés sur le site</p></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 20px 22px"><p style="margin: 0 0 8px; font-size: 13px; color: #5C5254">Demandes en attente</p><p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 34px">[N]</p><p style="margin: 6px 0 0; font-size: 12px; color: #5C5254">paiement non reçu</p></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 20px 22px"><p style="margin: 0 0 8px; font-size: 13px; color: #5C5254">Tickets vendus</p><p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 34px">[N]</p><p style="margin: 6px 0 0; font-size: 12px; color: #5C5254">soirée du 18</p></div>
+<div style="background: #1C1416; color: #FFFFFF; border-radius: 14px; padding: 20px 22px"><p style="margin: 0 0 8px; font-size: 13px; color: rgba(255,255,255,.65)">Recettes totales</p><p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 34px">[X] FCFA</p><p style="margin: 6px 0 0; font-size: 12px; color: rgba(255,255,255,.65)">stands + tickets</p></div>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px">
+<section style="background: #FFFFFF; border-radius: 14px; padding: 22px 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500">Dernières demandes de stand</h2>
+<div style="display: flex; gap: 6px; font-size: 13px; font-weight: 700"><span style="padding: 7px 12px; border-radius: 99px; background: #1C1416; color: #FFFFFF">Toutes</span><span style="padding: 7px 12px; border-radius: 99px; background: #F7F3EF">Payées</span><span style="padding: 7px 12px; border-radius: 99px; background: #F7F3EF">En attente</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 56px 1.4fr 1fr 0.8fr 0.9fr 90px; gap: 12px; padding: 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5C5254; border-bottom: 1px solid #EDE4DF"><span>Photo</span><span>Stand · produit</span><span>Exposant</span><span>Profil</span><span>Statut</span><span></span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div class="tr" style="display: grid; grid-template-columns: 56px 1.4fr 1fr 0.8fr 0.9fr 90px; gap: 12px; align-items: center; padding: 12px 8px; border-bottom: 1px solid #F1E9E4; font-size: 14px">
+<span style="width: 44px; height: 44px; border-radius: 10px; background: {{r.thumb}}"></span>
+<span><strong style="display: block">{{r.stand}}</strong><span style="font-size: 13px; color: #5C5254">{{r.product}}</span></span>
+<span>{{r.who}}</span>
+<span style="color: #5C5254">{{r.type}}</span>
+<span><span style="padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: {{r.sbg}}; color: {{r.sfg}}">{{r.status}}</span></span>
+<span style="display: flex; gap: 6px; justify-content: flex-end"><a href="#" style="font-size: 13px; font-weight: 700">Voir</a><a href="#" style="font-size: 13px; font-weight: 700; color: #5C5254">Affiche</a></span>
+</div>
+</sc-for>
+<p style="margin: 14px 0 0; font-size: 12px; color: #5C5254">Lignes d'exemple : les vraies demandes viennent de la base Neon.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 22px 24px">
+<h2 style="margin: 0 0 6px; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500">Réglages rapides</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #5C5254">Chaque interrupteur s'applique au site immédiatement.</p>
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid #F1E9E4">
+<span style="font-size: 14px; font-weight: 600">{{t.label}}</span>
+<button type="button" role="switch" aria-label="{{t.label}}" onClick="{{t.flip}}" style="width: 46px; height: 26px; border-radius: 99px; border: 0; cursor: pointer; background: {{t.bg}}; position: relative; padding: 0"><span style="position: absolute; top: 3px; left: {{t.x}}; width: 20px; height: 20px; border-radius: 99px; background: #FFFFFF; transition: left .2s"></span></button>
+</div>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 22px 24px">
+<h2 style="margin: 0 0 14px; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500">Tarifs</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; font-size: 12px; color: #5C5254">
+<label style="display: flex; flex-direction: column; gap: 6px">Stand interne<input type="text" value="10 000" style="height: 40px; border-radius: 8px; border: 1px solid #E5DAD5; padding: 0 10px; font: 700 15px 'DM Sans', sans-serif; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px">Stand externe<input type="text" value="15 000" style="height: 40px; border-radius: 8px; border: 1px solid #E5DAD5; padding: 0 10px; font: 700 15px 'DM Sans', sans-serif; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px">Ticket soirée<input type="text" value="1 000" style="height: 40px; border-radius: 8px; border: 1px solid #E5DAD5; padding: 0 10px; font: 700 15px 'DM Sans', sans-serif; width: 100%"></label>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { nav: 0, t: [true, true, true, false, false] };
+  }
+  renderVals() {
+    const items = [['Tableau de bord', ''], ['Stands', '[N]'], ['Billetterie', '[N]'], ['Contrôle d’entrée', ''], ['Paiements', ''], ['Programme', ''], ['Sponsors', ''], ['Affiche & contenus', ''], ['Paramètres', '']];
+    const nav = items.map((x, i) => ({ label: x[0], badge: x[1], bg: this.state.nav === i ? 'rgba(255,255,255,.1)' : 'transparent', color: this.state.nav === i ? '#FFFFFF' : 'rgba(255,255,255,.72)', dot: this.state.nav === i ? '#C8102E' : 'transparent', pick: (e) => { if (e) e.preventDefault(); this.setState({ nav: i }); } }));
+    const tl = ['Réservations de stands ouvertes', 'Billetterie de la soirée ouverte', 'Programme visible sur le site', 'Téléchargement de l’affiche', 'Partage de l’affiche'];
+    const toggles = tl.map((l, i) => ({ label: l, bg: this.state.t[i] ? '#C8102E' : '#D9CFCA', x: this.state.t[i] ? '23px' : '3px', flip: () => { const t = this.state.t.slice(); t[i] = !t[i]; this.setState({ t }); } }));
+    const st = { p: ['Payé · publié', '#E3F2EA', '#1F7A4D'], a: ['En attente', '#FDF3E1', '#8A5A12'], h: ['Masqué', '#F1ECEA', '#5C5254'] };
+    const rows = [
+      ['Stand A', 'Produit A', 'Exposant A', 'Interne', 'p', '#C8102E'],
+      ['Stand B', 'Produit B', 'Exposant B', 'Externe', 'a', '#C8102E'],
+      ['Stand C', 'Produit C', 'Exposant C', 'Interne', 'p', '#5E0614'],
+      ['Stand D', 'Produit D', 'Exposant D', 'Interne', 'h', '#E2D2C6'],
+      ['Stand E', 'Produit E', 'Exposant E', 'Externe', 'p', '#C8102E']
+    ].map(r => ({ stand: r[0], product: r[1], who: r[2], type: r[3], status: st[r[4]][0], sbg: st[r[4]][1], sfg: st[r[4]][2], thumb: r[5] }));
+    return { nav, toggles, rows };
+  }
+}
+</script>
+</body>
+</html>

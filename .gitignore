@@ -1,0 +1,18 @@
+# Dépendances et build
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets et environnements (ne jamais publier)
+.env
+.env.*
+!.env.example
+*.local.txt
+ACCES-ADMIN-PRODUCTION.local.txt
+
+# Données locales
+.data
+public/uploads
+.vercel

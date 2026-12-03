@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les stands — Marché de Noël UCAO-UUC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..700&amp;family=Great+Vibes&amp;family=DM+Sans:opsz,wght@9..40,400..800&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF;color:#1C1416;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#C8102E;text-decoration:none}a:hover{color:#A50D26}
+*{box-sizing:border-box}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes scriptIn{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes snow{0%{transform:translate3d(0,-20px,0)}100%{transform:translate3d(30px,780px,0)}}
+@keyframes mqScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 18px 40px -14px rgba(60,0,10,.6)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0),0 18px 40px -14px rgba(60,0,10,.6)}}
+@keyframes wheel{0%{transform:rotate(0)}70%{transform:rotate(1440deg)}100%{transform:rotate(1440deg)}}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.a-rise{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.a-d1{animation-delay:.1s}.a-d2{animation-delay:.22s}.a-d3{animation-delay:.34s}.a-d4{animation-delay:.46s}
+.a-script{animation:scriptIn 1.1s cubic-bezier(.22,1,.36,1) .15s both}
+.flake{position:absolute;top:-20px;border-radius:50%;background:#fff;animation:snow linear infinite;pointer-events:none}
+.mq{display:flex;width:max-content;animation:mqScroll 45s linear infinite}
+.mq-wrap:hover .mq{animation-play-state:paused}
+.btn{transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn .arr{transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.btn:hover .arr{transform:translateX(5px)}
+.halo{animation:halo 1.8s ease-out infinite}
+.cam{transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
+.ping{position:absolute;inset:0;border-radius:50%;background:#FFFFFF;animation:ping 1.8s ease-out infinite}
+.glint{position:absolute;width:14px;height:14px;background:radial-gradient(circle,#fff 0 18%,transparent 20%),linear-gradient(90deg,transparent 45%,#fff 50%,transparent 55%),linear-gradient(0deg,transparent 45%,#fff 50%,transparent 55%);animation:glint 3s ease-in-out infinite;pointer-events:none}
+.pill{transition:background .25s,color .25s,transform .25s}
+.pill:hover{transform:translateY(-2px)}
+.card-img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.card:hover .card-img{transform:scale(1.05)}
+.card{transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:0 26px 50px -26px rgba(94,6,20,.4);transform:translateY(-4px)}
+.wheel{animation:wheel 6s cubic-bezier(.12,.75,.25,1) infinite}
+.price-card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.price-card:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 30px 60px -30px rgba(94,6,20,.45)}
+.door-wrap{perspective:1400px}
+.door{transform-origin:left center;transition:transform 1.1s cubic-bezier(.65,0,.2,1);transform-style:preserve-3d;backface-visibility:hidden}
+.door-wrap:hover .door.closed{transform:rotateY(-14deg)}
+.stall{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.stall:hover{transform:translateY(-8px);box-shadow:0 34px 60px -30px rgba(94,6,20,.5)}
+.stall .awning{transform-origin:top center}
+.stall:hover .awning{animation:sway 1.2s ease-in-out}
+.stall:hover .prod{animation:lift 1.4s ease-in-out infinite}
+.awning{height:46px;background:repeating-linear-gradient(90deg,#C8102E 0 28px,#FFFFFF 28px 56px);-webkit-mask:radial-gradient(14px at 14px 100%,#0000 98%,#000) 0 0/28px 100%;mask:radial-gradient(14px at 14px 100%,#0000 98%,#000) 0 0/28px 100%}
+.spons{transition:transform .3s,box-shadow .3s}
+.spons:hover{transform:translateY(-4px);box-shadow:0 26px 50px -26px rgba(0,0,0,.5)}
+.stage{display:none !important}
+@keyframes kb{from{opacity:0;transform:scale(1.06) translate(1.5%,1%)}12%{opacity:1}to{opacity:1;transform:scale(1.16) translate(-2%,-1.5%)}}
+.kb{animation:kb 9s cubic-bezier(.22,1,.36,1) both;transform-origin:65% 55%}
+.sparkle{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0 25%,rgba(255,255,255,.6) 40%,rgba(255,255,255,0) 70%);animation:glint 2.8s ease-in-out infinite;pointer-events:none}
+.kick{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C8102E}
+@keyframes rowIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes priceIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.row-in{animation:rowIn .7s cubic-bezier(.22,1,.36,1) both}
+.reveal{animation:rowIn .9s cubic-bezier(.22,1,.36,1) both}
+.price-in{animation:priceIn .6s cubic-bezier(.22,1,.36,1) both}
+.stand .zoom{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.stand:hover .zoom{transform:scale(1.06)}
+.stand{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.stand:hover{transform:translateY(-6px)}
+.nav a{color:#1C1416;font-weight:600;font-size:15px}
+.nav a:hover{color:#C8102E}
+@media (max-width:980px){
+ .nav{display:none !important}
+ .hero{height:auto !important;border-radius:24px !important}
+ .hero-grid{grid-template-columns:repeat(1,minmax(0,1fr)) !important;padding:56px 22px 32px !important}
+ .stage{height:360px !important}
+ .hero-script{font-size:96px !important}
+ .count,.g-2,.g-3,.g-4{grid-template-columns:repeat(1,minmax(0,1fr)) !important}
+ .count-digits{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+ .h2{font-size:34px !important}
+ .soiree{padding:48px 24px !important}
+ .wrap{padding-left:20px !important;padding-right:20px !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; background: #FFFFFF; overflow: hidden">
+<!-- HEADER -->
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #EDE4DF">
+<div class="wrap" style="max-width: 1392px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; color: #1C1416">
+<img src="/brand/logo-ucao-couleur.png" alt="Logo UCAO-UUC" style="height: 46px; width: auto; display: block">
+<span style="display: flex; flex-direction: column; line-height: 1.15">
+<span style="font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600">Marché de Noël</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5C5254">UCAO-UUC · 2026</span>
+</span>
+</a>
+<nav class="nav" aria-label="Navigation principale" style="display: flex; gap: 32px">
+<a href="Main.dc.html">Accueil</a><a href="Programme.dc.html">Programme</a><a href="Stands.dc.html" style="color: #C8102E">Les stands</a><a href="Billetterie.dc.html">Billetterie</a><a href="Infos.dc.html">Infos pratiques</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<a href="Billetterie.dc.html" class="btn" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; background: #1C1416; color: #FFFFFF; font-weight: 800; font-size: 15px">Ticket</a>
+<a href="Reserver.dc.html" class="btn" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; background: #C8102E; color: #FFFFFF; font-weight: 800; font-size: 15px">Réserver mon stand <span class="arr" aria-hidden="true">→</span></a>
+</div>
+</div>
+</header>
+
+
+<section style="background: #C8102E; color: #FFFFFF"><div class="wrap" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 64px"><p style="margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël · 16, 17 &amp; 18 décembre</p><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 60px; line-height: 1.05">Les stands</h1><p style="margin: 14px 0 0; font-size: 17px; color: rgba(255,255,255,.85); max-width: 640px">Chaque stand apparaît ici, personnalisé avec les informations de l'exposant, dès que sa réservation est payée.</p></div></section>
+<section style="background: #FBF6F1"><div class="wrap" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 104px"><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px"><span style="padding: 9px 16px; border-radius: 999px; background: #1C1416; color: #FFFFFF; font-size: 14px; font-weight: 700">Tous</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EDE4DF; font-size: 14px; font-weight: 500">Gastronomie</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EDE4DF; font-size: 14px; font-weight: 500">Boissons</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EDE4DF; font-size: 14px; font-weight: 500">Mode</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EDE4DF; font-size: 14px; font-weight: 500">Beauté</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EDE4DF; font-size: 14px; font-weight: 500">Artisanat</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EDE4DF; font-size: 14px; font-weight: 500">High-tech</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EDE4DF; font-size: 14px; font-weight: 500">Services</span><span style="padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EDE4DF; font-size: 14px; font-weight: 500">Autre</span><span style="margin-left: auto; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #EDE4DF; font-size: 14px; color: #5C5254; min-width: 260px">Rechercher un stand ou un produit</span></div><div class="g-4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px"><article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-detoure.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Artisanat</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-photo.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Gastronomie</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-photo.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Jeux</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-photo.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Artisanat</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-detoure.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Artisanat</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-photo.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Gastronomie</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-photo.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Jeux</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+<article class="stand">
+<div class="kiosk" style="position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #FFFFFF 0%, #F3ECE6 70%, #EADFD7 100%)">
+<span aria-hidden="true" style="position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 4%; border-radius: 50%; background: rgba(60,0,10,.18); filter: blur(6px)"></span>
+<div style="position: absolute; left: 13%; right: 13%; top: 7%; height: 19%; border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px; background: #C8102E; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 10px 20px -10px rgba(94,6,20,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #FFFFFF">
+<span style="font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.82)">Marché de Noël</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.1; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">[Nom du stand]</span>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; left: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<span aria-hidden="true" style="position: absolute; top: 26%; bottom: 47%; right: 21%; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #B9B0AC, #F2EEEC, #A9A09C)"></span>
+<div style="position: absolute; left: 9%; right: 9%; top: 52%; height: 5%; border-radius: 10px; background: linear-gradient(180deg, #3A2E31, #1C1416); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); z-index: 2"></div>
+<div style="position: absolute; left: 11%; right: 11%; top: 55.5%; bottom: 8%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #FFFFFF, #F6EFEA); box-shadow: inset 0 -10px 0 #C8102E; padding: 6% 7% 9%; display: flex; flex-direction: column; align-items: center; gap: 6%">
+<div class="frame" style="width: 100%; flex: 1; border-radius: 10px; overflow: hidden; background: #FFFFFF; position: relative">
+<img class="zoom" src="/images/exemple-produit-photo.webp" alt="Produit : [Nom du produit]" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain">
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1C1416; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">[Nom du produit]</span>
+</div>
+<span style="position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 11px; font-weight: 700; z-index: 3">Artisanat</span>
+</div>
+<p style="margin: 14px 0 2px; font-size: 13px; color: #5C5254">par [Prénom N.]</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 500">[Nom du stand]</h3>
+</article>
+</div><p style="margin: 28px 0 0; font-size: 13px; color: #5C5254">Stands d'exemple : les vrais stands viennent des réservations payées.</p></div></section>
+<!-- FOOTER -->
+<footer id="infos" style="background: #1C1416; color: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 36px">
+<div class="g-3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.15)">
+<div>
+<img src="/brand/logo-ucao-blanc.png" alt="Logo UCAO-UUC" style="height: 72px; width: auto; margin-bottom: 18px">
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 500; line-height: 1.2">Venez partager la magie de Noël et la joie des fêtes avec nous.</p>
+</div>
+<div>
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #C8102E">Infos pratiques</p>
+<p style="margin: 0 0 8px; font-size: 16px">Siège de l'UCAO-UUC, Site Saint-Jean, Cotonou</p>
+<p style="margin: 0 0 8px; font-size: 16px">16, 17 et 18 décembre 2026</p>
+<p style="margin: 0; font-size: 16px">Infoline : <a href="tel:+22966405377" style="color: #FFFFFF; font-weight: 800">+229 66 40 53 77</a> · <a href="tel:+2290153346747" style="color: #FFFFFF; font-weight: 800">01 53 34 67 47</a></p>
+</div>
+<div>
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #C8102E">Liens</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px">
+<a href="Programme.dc.html" style="color: #FFFFFF">Programme</a><a href="Stands.dc.html" style="color: #FFFFFF">Vitrine des exposants</a><a href="Reserver.dc.html" style="color: #FFFFFF">Réserver un stand</a><a href="Billetterie.dc.html" style="color: #FFFFFF">Billetterie de la soirée</a><a href="https://www.ucaobenin.org/" style="color: #FFFFFF">Site de l'UCAO-UUC</a>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; font-size: 13px; color: rgba(255,255,255,.75)">
+<span>© 2026 UCAO-UUC · ESMEA</span>
+<span>Conçu et développé par la promotion <strong style="color: #FFFFFF">IG3 — Informatique de Gestion</strong></span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
