@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import StandsGrid from "@/components/StandsGrid";
 import { PageHero } from "@/components/ui";
-import { getPaidStands } from "@/lib/data";
+import { getPublishedStands } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Les stands",
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default async function StandsPage({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
-  // getPaidStands ne lit que les stands déjà confirmés.
-  const [stands, sp] = await Promise.all([getPaidStands(), searchParams]);
+  // Seuls les stands publiés depuis le dashboard sont affichés.
+  const [stands, sp] = await Promise.all([getPublishedStands(), searchParams]);
   return (
     <>
       <PageHero kicker="Marché de Noël · 16, 17 & 18 décembre" title="Les stands">

@@ -83,7 +83,7 @@ export default function StandKiosk({ standName, productName, category, exhibitor
       </div>
       {!bare && (
         <>
-          <p className="mb-[2px] mt-[14px] text-[13px] text-ink-2">par {exhibitor}</p>
+          {exhibitor.trim() ? <p className="mb-[2px] mt-[14px] text-[13px] text-ink-2">par {exhibitor}</p> : <span className="mt-[14px] block" />}
           <h3 className="m-0 font-serif text-[21px] font-medium">{standName}</h3>
         </>
       )}

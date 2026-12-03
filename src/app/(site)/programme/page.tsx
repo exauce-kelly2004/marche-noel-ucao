@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageHero, Star } from "@/components/ui";
 import { DAYS, PROGRAM_TYPES } from "@/lib/constants";
-import { getProgram, getSettings } from "@/lib/data";
+import { getProgram } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Programme",
@@ -10,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProgrammePage() {
-  const [items, settings] = await Promise.all([getProgram(), getSettings()]);
+  const items = await getProgram();
   return (
     <>
       <PageHero kicker="Programme" title="Trois jours au Marché de Noël">
@@ -46,7 +45,7 @@ export default async function ProgrammePage() {
                 {d.num === "18" && (
                   <p className="mb-0 mt-[18px] rounded-[12px] bg-ink px-4 py-[14px] text-[14px] text-white">
                     <strong>Soirée festive de clôture</strong><br />
-                    {settings.ticketsOpen ? <Link href="/billetterie" className="font-bold text-white/[.82] hover:text-white">Acheter un ticket →</Link> : <span className="text-white/70">Billetterie fermée pour le moment</span>}
+                    <span className="text-white/70">Vendredi 18 décembre · Site Saint-Jean</span>
                   </p>
                 )}
               </div>

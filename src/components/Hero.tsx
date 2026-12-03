@@ -23,9 +23,9 @@ const FLAKES = [
 ];
 const SPARKLES = [[62, 30, 0], [74, 52, 0.7], [84, 38, 1.4], [68, 70, 2.1], [90, 64, 1]];
 
-type Props = { kicker: string; subtitle: string; texts: [string, string, string]; ticketLabel: string };
+type Props = { kicker: string; subtitle: string; texts: [string, string, string] };
 
-export default function Hero({ kicker, subtitle, texts, ticketLabel }: Props) {
+export default function Hero({ kicker, subtitle, texts }: Props) {
   const [slide, setSlide] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -104,8 +104,8 @@ export default function Hero({ kicker, subtitle, texts, ticketLabel }: Props) {
             <Link href="/stands" className="btn halo inline-flex h-[62px] items-center gap-3 rounded-full bg-white px-[30px] text-[17px] font-extrabold text-red">
               Découvrir les stands <span className="arr" aria-hidden>→</span>
             </Link>
-            <Link href="/billetterie" className="btn btn-ink inline-flex h-[62px] items-center gap-3 rounded-full px-7 text-[17px] font-extrabold" style={{ boxShadow: "0 18px 40px -14px rgba(60,0,10,.6)" }}>
-              {ticketLabel}
+            <Link href="/programme" className="btn btn-ink inline-flex h-[62px] items-center gap-3 rounded-full px-7 text-[17px] font-extrabold" style={{ boxShadow: "0 18px 40px -14px rgba(60,0,10,.6)" }}>
+              Voir le programme
             </Link>
           </div>
         </div>

@@ -17,31 +17,3 @@ export async function compressImage(file: Blob, max = 1600, quality = 0.86): Pro
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Compression impossible."))), "image/webp", quality),
   );
 }
-
-/**
- * Détourage automatique dans le navigateur (fond retiré). Facultatif : en cas d'échec ou de
- * délai dépassé (connexion lente, appareil modeste), on garde simplement la photo d'origine.
- */
-export async function removeBackground(image: Blob, timeoutMs = 45_000): Promise<Blob | null> {
-  try {
-    const mod = await import("@imgly/background-removal");
-    const result = await Promise.race([
-      mod.removeBackground(image, { output: { format: "image/webp", quality: 0.9 } }),
-      new Promise<null>((r) => setTimeout(() => r(null), timeoutMs)),
-    ]);
-    return result;
-  } catch (e) {
-    console.warn("Détourage indisponible, photo d'origine conservée.", e);
-    return null;
-  }
-}
-
-export async function uploadImages(original: Blob, cutout: Blob | null): Promise<{ url: string; cutoutUrl: string | null }> {
-  const fd = new FormData();
-  fd.append("file", new File([original], "photo.webp", { type: "image/webp" }));
-  if (cutout) fd.append("cutout", new File([cutout], "detoure.webp", { type: "image/webp" }));
-  const res = await fetch("/api/upload", { method: "POST", body: fd });
-  const data = (await res.json()) as { url?: string; cutoutUrl?: string | null; error?: string };
-  if (!res.ok || !data.url) throw new Error(data.error || "Envoi de la photo impossible.");
-  return { url: data.url, cutoutUrl: data.cutoutUrl ?? null };
-}

@@ -28,13 +28,14 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!(await isAdmin())) return new Response("Non autorisé", { status: 401 });
   const { id } = await params;
   const db = await getDb();
-  const [s] = await db.select().from(schema.standBookings).where(eq(schema.standBookings.id, id)).limit(1);
+  if (!/^[0-9a-f-]{36}$/.test(id)) return new Response("Stand introuvable", { status: 404 });
+  const [s] = await db.select().from(schema.stands).where(eq(schema.stands.id, id)).limit(1);
   if (!s) return new Response("Stand introuvable", { status: 404 });
 
   const origin = new URL(req.url).origin;
   const [logo, photo] = await Promise.all([
     toPngDataUri("/brand/logo-ucao-blanc.png", origin),
-    s.photoStatus === "rejected" ? null : toPngDataUri(s.photoCutoutUrl ?? s.photoOriginalUrl, origin),
+    s.photoUrl ? toPngDataUri(s.photoUrl, origin) : null,
   ]);
 
   const img = new ImageResponse(
@@ -65,7 +66,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 40, textAlign: "center" }}>
           <div style={{ fontSize: 24, fontWeight: 700, color: "rgba(255,255,255,.85)" }}>{s.standName}</div>
           <div style={{ fontSize: s.productName.length > 20 ? 56 : 72, fontWeight: 700, lineHeight: 1.05, margin: "6px 0 10px" }}>{s.productName}</div>
-          <div style={{ fontSize: 24, color: "rgba(255,255,255,.85)" }}>{`par ${s.firstName} ${s.lastName}`}</div>
+          {s.exhibitorName ? <div style={{ fontSize: 24, color: "rgba(255,255,255,.85)" }}>{`par ${s.exhibitorName}`}</div> : null}
         </div>
         <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 30px", borderRadius: 24, background: "rgba(255,255,255,.12)", border: "1px solid rgba(255,255,255,.25)" }}>
           <div style={{ fontSize: 22, fontWeight: 700 }}>16 · 17 · 18 décembre 2026</div>
@@ -75,7 +76,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     ),
     { width: 1080, height: 1350 },
   );
-  img.headers.set("Content-Disposition", `inline; filename="affiche-${s.ref}.png"`);
+  img.headers.set("Content-Disposition", `inline; filename="affiche-stand-${s.id.slice(0, 8)}.png"`);
   img.headers.set("Cache-Control", "private, no-store");
   return img;
 }

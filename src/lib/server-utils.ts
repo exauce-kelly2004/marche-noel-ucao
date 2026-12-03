@@ -14,6 +14,15 @@ export async function clientIp(): Promise<string> {
   return (h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "local").slice(0, 64);
 }
 
+/**
+ * Empreinte irréversible de l'adresse du client (HMAC avec le secret de session).
+ * Sert uniquement au blocage anti-force brute : l'adresse IP elle-même n'est jamais enregistrée.
+ */
+export async function clientKey(): Promise<string> {
+  const { createHmac } = await import("node:crypto");
+  return createHmac("sha256", process.env.SESSION_SECRET ?? "mdn").update(await clientIp()).digest("base64url").slice(0, 22);
+}
+
 export async function rateLimit(bucket: string, max: number, windowMs: number): Promise<boolean> {
   const ip = await clientIp();
   const key = `${bucket}:${ip}`;

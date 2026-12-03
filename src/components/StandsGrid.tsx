@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import StandKiosk from "@/components/StandKiosk";
 import { Star } from "@/components/ui";
-import { CATEGORIES, publicName } from "@/lib/constants";
+import { CATEGORIES } from "@/lib/constants";
 import type { PublicStand } from "@/lib/data";
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -39,7 +39,7 @@ export default function StandsGrid({ stands, initialCat }: { stands: PublicStand
       ) : (
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {list.map((s) => (
-            <StandKiosk key={s.id} standName={s.standName} productName={s.productName} category={s.category} exhibitor={publicName(s.firstName, s.lastName)} photoUrl={s.photoUrl}
+            <StandKiosk key={s.id} standName={s.standName} productName={s.productName} category={s.category} exhibitor={s.exhibitorName} photoUrl={s.photoUrl}
               footer={s.shortDescription ? <p className="mb-0 mt-[6px] text-[13px] leading-[1.5] text-ink-2">{s.shortDescription}</p> : undefined} />
           ))}
         </div>
