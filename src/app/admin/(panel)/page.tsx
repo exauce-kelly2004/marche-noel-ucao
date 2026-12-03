@@ -5,7 +5,7 @@ import { Badge, Card, Empty, Head, btnGhost, td, th } from "@/components/admin/b
 import { Switch } from "@/components/admin/ui";
 import { getDb, schema } from "@/db";
 import { getAdminCredentials } from "@/lib/admin-auth";
-import { siteUrl } from "@/lib/constants";
+import { fcfa, siteUrl } from "@/lib/constants";
 import { getSettings } from "@/lib/data";
 import { toggleSetting } from "../actions";
 
@@ -14,17 +14,18 @@ const count = (n: { n: number }[] | undefined) => n?.[0]?.n ?? 0;
 export default async function Dashboard() {
   const db = await getDb();
   const s = schema.stands;
-  const [settings, published, hidden, program, sponsors, latest, { passwordChanged }] = await Promise.all([
+  const [settings, published, hidden, sponsors, latest, { passwordChanged }] = await Promise.all([
     getSettings(),
     db.select({ n: sql<number>`count(*)::int` }).from(s).where(eq(s.published, true)),
     db.select({ n: sql<number>`count(*)::int` }).from(s).where(eq(s.published, false)),
-    db.select({ n: sql<number>`count(*)::int` }).from(schema.programItems).where(eq(schema.programItems.published, true)),
     db.select({ n: sql<number>`count(*)::int` }).from(schema.sponsors).where(eq(schema.sponsors.published, true)),
     db.select().from(s).orderBy(desc(s.updatedAt)).limit(6),
     getAdminCredentials(),
   ]);
   const today = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lagos" }).format(new Date());
-  const kpi = "rounded-[14px] bg-white px-[22px] py-5";
+  const kpi = "rounded-[16px] bg-white px-[22px] py-5";
+  const days = Math.max(0, Math.ceil((Date.parse(settings.eventStart) - Date.now()) / 864e5));
+  const sponsorsOnline = settings.sponsorsVisible && count(sponsors) > 0;
 
   return (
     <>
@@ -41,16 +42,16 @@ export default async function Dashboard() {
       )}
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-[14px] bg-ink px-[22px] py-5 text-white"><p className="mb-2 mt-0 text-[13px] text-white/65">Stands en ligne</p><p className="m-0 font-serif text-[34px]">{count(published)}</p><p className="mb-0 mt-[6px] text-[12px] text-white/65">visibles sur le site</p></div>
-        <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Stands masqués</p><p className="m-0 font-serif text-[34px]">{count(hidden)}</p><p className="mb-0 mt-[6px] text-[12px] text-ink-2">non visibles</p></div>
-        <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Activités publiées</p><p className="m-0 font-serif text-[34px]">{count(program)}</p><p className="mb-0 mt-[6px] text-[12px] text-ink-2">au programme</p></div>
-        <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Sponsors publiés</p><p className="m-0 font-serif text-[34px]">{count(sponsors)}</p><p className="mb-0 mt-[6px] text-[12px] text-ink-2">sur le site</p></div>
+        <div className="rounded-[16px] bg-red px-[22px] py-5 text-white"><p className="mb-2 mt-0 text-[13px] text-white/75">Stands en ligne</p><p className="m-0 font-serif text-[34px] font-semibold">{count(published)}</p><p className="mb-0 mt-[6px] text-[12px] text-white/75">visibles sur le site</p></div>
+        <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Stands masqués</p><p className="m-0 font-serif text-[34px] font-semibold">{count(hidden)}</p><p className="mb-0 mt-[6px] text-[12px] text-ink-2">non visibles</p></div>
+        <div className={kpi}><p className="mb-2 mt-0 text-[13px] text-ink-2">Sponsors publiés</p><p className="m-0 font-serif text-[34px] font-semibold">{count(sponsors)}</p><p className="mb-0 mt-[6px] text-[12px] text-ink-2">{sponsorsOnline ? "section visible sur le site" : "section masquée sur le site"}</p></div>
+        <div className="rounded-[16px] bg-ink px-[22px] py-5 text-white"><p className="mb-2 mt-0 text-[13px] text-white/70">Ouverture du marché</p><p className="m-0 font-serif text-[34px] font-semibold">{days > 0 ? `J-${days}` : "C'est parti"}</p><p className="mb-0 mt-[6px] text-[12px] text-white/70">16, 17 et 18 décembre 2026</p></div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[2fr_1fr]">
         <Card>
           <div className="mb-[14px] flex flex-wrap items-center justify-between gap-3">
-            <h2 className="m-0 font-serif text-[22px] font-medium">Derniers stands modifiés</h2>
+            <h2 className="m-0 font-serif text-[20px] font-semibold">Derniers stands modifiés</h2>
             <Link href="/admin/stands" className="text-[13px] font-bold">Tous les stands →</Link>
           </div>
           {latest.length === 0 ? <Empty>Aucun stand pour le moment. Ajoutez le premier stand confirmé.</Empty> : (
@@ -74,9 +75,14 @@ export default async function Dashboard() {
         </Card>
 
         <Card title="Réglages rapides" sub="Chaque interrupteur s'applique au site immédiatement.">
-          <Switch name="programVisible" on={settings.programVisible} action={toggleSetting} label="Programme visible sur le site" />
-          <Switch name="posterDownload" on={settings.posterDownload} action={toggleSetting} label="Téléchargement de l’affiche" />
-          <Switch name="posterShare" on={settings.posterShare} action={toggleSetting} label="Partage de l’affiche" />
+          <Switch name="sponsorsVisible" on={settings.sponsorsVisible} action={toggleSetting} label="Section Sponsors sur le site" />
+          <dl className="m-0 border-t border-[#F1E9E4] pt-3 text-[14px]">
+            <div className="flex justify-between gap-3 py-1"><dt className="text-ink-2">Stand interne</dt><dd className="m-0 font-bold">{fcfa(settings.prices.standInternal)} FCFA</dd></div>
+            <div className="flex justify-between gap-3 py-1"><dt className="text-ink-2">Stand externe</dt><dd className="m-0 font-bold">{fcfa(settings.prices.standExternal)} FCFA</dd></div>
+            <div className="flex justify-between gap-3 py-1"><dt className="text-ink-2">Ticket Christmas Chill</dt><dd className="m-0 font-bold">{fcfa(settings.prices.chillTicket)} FCFA</dd></div>
+            <div className="flex justify-between gap-3 py-1"><dt className="text-ink-2">Contacts</dt><dd className="m-0 text-right font-bold">{settings.contacts.map((c) => <span key={c} className="block">{c}</span>)}</dd></div>
+          </dl>
+          <Link href="/admin/parametres" className="mt-3 inline-block text-[13px] font-bold">Modifier les contacts et les tarifs →</Link>
         </Card>
       </div>
     </>

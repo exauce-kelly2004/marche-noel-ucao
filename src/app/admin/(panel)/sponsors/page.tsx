@@ -35,7 +35,7 @@ export default async function AdminSponsors() {
         {list.map((s) => (
           <Card key={s.id}>
             <div className="mb-2 flex flex-wrap items-center gap-3">
-              <h2 className="m-0 font-serif text-[22px] font-medium">{s.name}</h2>
+              <h2 className="m-0 font-serif text-[19px] font-semibold tracking-[-.01em]">{s.name}</h2>
               <Badge status="x" label={s.tier === "main" ? "Principal" : "Officiel"} />
               <Badge status={s.published ? "paid" : "hidden"} label={s.published ? "Publié" : "Brouillon"} />
             </div>

@@ -3,7 +3,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { useActionState, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
-import StandKiosk from "@/components/StandKiosk";
+import { Kiosk } from "@/components/site/StandsAlley";
+import "./kiosk-preview.css";
 import { CATEGORIES } from "@/lib/constants";
 import { compressImage } from "@/lib/image-client";
 import type { StandFormState } from "@/app/admin/actions";
@@ -118,7 +119,7 @@ export default function StandForm({ action, initial }: { action: (prev: StandFor
 
       <aside>
         <p className="mb-3 mt-0 text-[12px] font-bold uppercase tracking-[.18em] text-ink-2">Aperçu sur le site</p>
-        <StandKiosk standName={v.standName.trim() || "Nom du stand"} productName={v.productName.trim() || "Produit phare"} category={v.category} exhibitor={v.exhibitorName} photoUrl={v.photoUrl} />
+        <div className="kp"><Kiosk i={0} s={{ id: "apercu", standName: v.standName.trim() || "Nom du stand", productName: v.productName.trim() || "Produit phare", category: v.category, shortDescription: "", exhibitorName: v.exhibitorName, photoUrl: v.photoUrl || null }} /></div>
         {!v.published && <p className="mb-0 mt-3 text-[13px] font-bold text-pending">Ce stand est masqué : il n&apos;apparaît pas sur le site.</p>}
       </aside>
     </div>

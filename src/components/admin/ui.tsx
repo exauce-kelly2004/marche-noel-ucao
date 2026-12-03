@@ -10,9 +10,8 @@ import { compressImage } from "@/lib/image-client";
 const NAV: [string, string][] = [
   ["/admin", "Tableau de bord"],
   ["/admin/stands", "Stands"],
-  ["/admin/programme", "Programme"],
   ["/admin/sponsors", "Sponsors"],
-  ["/admin/contenus", "Affiche & contenus"],
+  ["/admin/contenus", "Textes & FAQ"],
   ["/admin/parametres", "Paramètres"],
 ];
 
@@ -24,10 +23,10 @@ export function AdminNav({ badges }: { badges: Record<string, number> }) {
         const active = href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
         return (
           <Link key={href} href={href} aria-current={active ? "page" : undefined}
-            className={`flex flex-none items-center gap-[10px] rounded-[10px] px-3 py-[11px] text-[14px] font-semibold hover:text-white ${active ? "bg-white/10 text-white" : "text-white/[.72]"}`}>
-            <span className={`h-2 w-2 rounded-full ${active ? "bg-red" : "bg-transparent"}`} />
+            className={`flex flex-none items-center gap-[10px] rounded-full px-4 py-[11px] text-[14px] font-semibold transition-colors ${active ? "bg-white text-red hover:text-red" : "text-white/85 hover:bg-white/10 hover:text-white"}`}>
+            <span className={`h-2 w-2 rounded-full ${active ? "bg-red" : "bg-white/30"}`} />
             {label}
-            {badges[href] !== undefined && <span className="ml-auto pl-2 text-[12px] text-white/55">{badges[href]}</span>}
+            {badges[href] !== undefined && <span className={`ml-auto pl-2 text-[12px] ${active ? "text-red/70" : "text-white/70"}`}>{badges[href]}</span>}
           </Link>
         );
       })}

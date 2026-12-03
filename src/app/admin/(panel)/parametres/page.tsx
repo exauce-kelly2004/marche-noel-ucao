@@ -56,10 +56,8 @@ export default async function AdminSettings() {
           </form>
         </Card>
 
-        <Card title="Interrupteurs" sub="Chaque interrupteur s'applique au site immédiatement.">
+        <Card title="Section Sponsors" sub="S'applique au site immédiatement. La section reste invisible tant qu'aucun sponsor n'est publié.">
           <Switch name="sponsorsVisible" on={s.sponsorsVisible} action={toggleSetting} label="Afficher la section Sponsors sur le site (si au moins un sponsor est publié)" />
-          <Switch name="posterDownload" on={s.posterDownload} action={toggleSetting} label="Téléchargement de l’affiche" />
-          <Switch name="posterShare" on={s.posterShare} action={toggleSetting} label="Partage de l’affiche" />
         </Card>
 
         <Card title="Identifiants de connexion" sub={creds.passwordChanged ? "Vous seul connaissez ce mot de passe : il est enregistré sous forme chiffrée (hash), personne ne peut le relire." : "Vous utilisez encore le mot de passe initial. Changez-le pour être le seul à pouvoir vous connecter."} className="xl:col-span-2">

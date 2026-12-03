@@ -21,16 +21,6 @@ export const standCategory = pgEnum("stand_category", [
   "Services",
   "Autre",
 ]);
-export const programDay = pgEnum("program_day", ["2026-12-16", "2026-12-17", "2026-12-18"]);
-export const programType = pgEnum("program_type", [
-  "jeu",
-  "concours",
-  "tombola",
-  "animation",
-  "karaoke",
-  "soiree",
-  "autre",
-]);
 export const sponsorTier = pgEnum("sponsor_tier", ["main", "official"]);
 
 // ── Tables ───────────────────────────────────────────────────────────────
@@ -59,19 +49,6 @@ export const stands = pgTable("stands", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
-export const programItems = pgTable("program_items", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  day: programDay("day").notNull(),
-  startTime: text("start_time").notNull(),
-  endTime: text("end_time"),
-  title: text("title").notNull(),
-  description: text("description").notNull().default(""),
-  type: programType("type").notNull().default("autre"),
-  place: text("place").notNull().default(""),
-  sort: integer("sort").notNull().default(0),
-  published: boolean("published").notNull().default(false),
-});
-
 export const sponsors = pgTable("sponsors", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
@@ -81,14 +58,6 @@ export const sponsors = pgTable("sponsors", {
   website: text("website").notNull().default(""),
   sort: integer("sort").notNull().default(0),
   published: boolean("published").notNull().default(false),
-});
-
-export const eventPoster = pgTable("event_poster", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  imageUrl: text("image_url").notNull(),
-  pdfUrl: text("pdf_url"),
-  published: boolean("published").notNull().default(false),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export const faqItems = pgTable("faq_items", {
@@ -113,8 +82,6 @@ export const auditLogs = pgTable("audit_logs", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
-export type ProgramItem = typeof programItems.$inferSelect;
 export type Sponsor = typeof sponsors.$inferSelect;
-export type EventPoster = typeof eventPoster.$inferSelect;
 export type FaqItem = typeof faqItems.$inferSelect;
 export type Stand = typeof stands.$inferSelect;
