@@ -115,12 +115,13 @@ const HomeLink = () => (
 
 function Pending({ refValue, k, failed, what }: { refValue: string; k: string; failed: boolean; what: string }) {
   const retry = mockEnabled() ? `/paiement-test/${refValue}?k=${k}` : null;
+  const isStandOrder = refValue.startsWith("MDN26-ST-");
   if (failed) {
     return (
       <Shell icon="×" tone="red" title="Le paiement n'a pas abouti">
         <p className="mb-8 mt-0 text-[17px] text-ink-2">Référence {refValue}. Aucun montant n&apos;a été validé : {what} ne {what === "votre stand" ? "sera publié" : "seront émis"} qu&apos;après un paiement confirmé.</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link href={refValue.startsWith("MDN26-ST-") ? "/stands/reserver" : "/billetterie"} className="btn btn-red inline-flex h-14 items-center rounded-full px-[26px] font-bold">Recommencer</Link>
+          <Link href={isStandOrder ? "/stands" : "/billetterie"} className="btn btn-red inline-flex h-14 items-center rounded-full px-[26px] font-bold">{isStandOrder ? "Voir les stands" : "Recommencer"}</Link>
           <HomeLink />
         </div>
       </Shell>

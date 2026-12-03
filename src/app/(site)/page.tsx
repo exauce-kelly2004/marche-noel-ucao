@@ -124,19 +124,7 @@ export default async function HomePage() {
             {stands.map((s) => (
               <StandKiosk key={s.id} standName={s.standName} productName={s.productName} category={s.category} exhibitor={publicName(s.firstName, s.lastName)} photoUrl={s.photoUrl} />
             ))}
-            {settings.standsOpen && (
-              <Link href="/stands/reserver" className="stand btn text-white hover:text-white">
-                <div className="flex aspect-[4/5] flex-col justify-between rounded-[18px] bg-red p-7">
-                  <span className="text-[12px] font-bold uppercase tracking-[.18em] text-white/[.82]">Places disponibles</span>
-                  <span>
-                    <span className="mb-[14px] block font-serif text-[34px] leading-[1.1]">Votre stand ici.</span>
-                    <span className="inline-flex items-center gap-2 text-[15px] font-bold">Réserver <span className="arr" aria-hidden>→</span></span>
-                  </span>
-                </div>
-                <p className="mb-[2px] mt-[14px] text-[13px] text-ink-2">Publié dès le paiement</p>
-                <h3 className="m-0 font-serif text-[21px] font-medium text-ink">Rejoindre le marché</h3>
-              </Link>
-            )}
+            {stands.length === 0 && <p className="col-span-full m-0 rounded-[18px] bg-white px-6 py-12 text-center text-[15px] text-ink-2">Les stands confirmés seront présentés ici.</p>}
           </div>
           <p className="mb-0 mt-7"><Link href="/stands" className="font-bold">Voir tous les stands →</Link></p>
         </div>
@@ -144,7 +132,7 @@ export default async function HomePage() {
 
       {/* TARIFS */}
       <section id="tarifs" className="wrap max-w-[1240px] py-[72px] lg:py-[120px]">
-        <PricingBlock internal={prices.standInternal} external={prices.standExternal} open={settings.standsOpen} />
+        <PricingBlock internal={prices.standInternal} external={prices.standExternal} />
       </section>
 
       {/* SOIRÉE */}
@@ -184,10 +172,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* SPONSORS — section absente tant qu'aucun sponsor n'est publié */}
-      {hasSponsors && (
-        <section id="sponsors" className="bg-white">
-          <div className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-28 lg:pt-[120px]">
+      {/* SPONSORS */}
+      <section id="sponsors" className="bg-white">
+        <div className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-28 lg:pt-[120px]">
+          {hasSponsors ? (
+            <>
             <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
               <div className="max-w-[640px]"><p className="kick">Nos sponsors</p><h2 className="h2 lg:!text-[56px] lg:!leading-[1.05]">Ils rendent le Marché de Noël possible.</h2></div>
               <p className="m-0 max-w-[360px] text-[16px] leading-[1.7] text-ink-2">{content["sponsors.text"]}</p>
@@ -227,9 +216,16 @@ export default async function HomePage() {
                 })}
               </div>
             )}
-          </div>
-        </section>
-      )}
+            </>
+          ) : (
+            <div className="rounded-[20px] bg-frost px-6 py-12 text-center">
+              <p className="kick">Nos sponsors</p>
+              <h2 className="h2 !mb-4">Un espace dédié aux sponsors.</h2>
+              <p className="m-0 text-[15px] text-ink-2">Les logos et présentations apparaîtront ici lorsqu&apos;ils seront publiés depuis le dashboard.</p>
+            </div>
+          )}
+        </div>
+      </section>
 
       <Faq items={faq} />
     </>

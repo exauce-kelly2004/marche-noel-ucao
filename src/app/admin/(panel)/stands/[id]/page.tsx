@@ -35,10 +35,10 @@ export default async function AdminStand({ params }: { params: Promise<{ id: str
                 <input type="hidden" name="id" value={r.id} />
                 {r.status === "paid" && <><input type="hidden" name="to" value="hidden" /><Submit className={ghost}>Masquer du site</Submit></>}
                 {r.status === "hidden" && <><input type="hidden" name="to" value="paid" /><Submit>Réafficher sur le site</Submit></>}
-                {r.status === "pending" && <><input type="hidden" name="to" value="cancelled" /><Submit className={ghost} confirm="Annuler cette demande non payée ?">Annuler la demande</Submit></>}
+                {r.status === "pending" && <><input type="hidden" name="to" value="cancelled" /><Submit className={ghost} confirm="Annuler ce dossier historique non confirmé ?">Annuler le dossier</Submit></>}
               </form>
             </div>
-            {r.status === "pending" && <p className="mb-0 mt-3 text-[13px] text-ink-2">Non payée : cette demande n&apos;apparaît pas sur le site. Seule la confirmation du prestataire de paiement peut la publier.</p>}
+            {r.status === "pending" && <p className="mb-0 mt-3 text-[13px] text-ink-2">Dossier historique non confirmé : il reste invisible sur le site. Aucun paiement de stand n&apos;est proposé en ligne.</p>}
             {pays.length > 0 && <p className="mb-0 mt-3 text-[13px] text-ink-2">Transactions : {pays.map((p) => `${p.provider} ${p.providerTxId} (${p.status})`).join(" · ")}</p>}
           </Card>
 

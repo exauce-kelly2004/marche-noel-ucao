@@ -7,7 +7,6 @@ type AnyDb = PgDatabase<PgQueryResultHKT, typeof schema>;
 export const DEFAULT_SETTINGS = {
   prices: { standInternal: 10000, standExternal: 15000, ticket: 1000 },
   eventStart: "2026-12-16T00:00:00+01:00",
-  standsOpen: true,
   ticketsOpen: true,
   programVisible: true,
   posterDownload: false,
@@ -20,19 +19,14 @@ export const DEFAULT_SETTINGS = {
 /** FAQ validée de la maquette (Main.dc.html). */
 const FAQ = [
   {
-    question: "Peut-on vraiment vendre n’importe quel produit ?",
+    question: "Quels produits peut-on retrouver au marché ?",
     answer:
-      "Oui. Il n’y a aucune restriction. Précisez-le dans le formulaire avec une photo de votre produit.",
+      "La vitrine présente les produits des stands confirmés par l’organisation.",
   },
   {
-    question: "Quand mon stand apparaît-il sur le site ?",
+    question: "Quels stands sont présentés sur le site ?",
     answer:
-      "Automatiquement, dès que votre paiement est confirmé. Sans paiement, la demande reste en attente.",
-  },
-  {
-    question: "Comment payer mon stand ou mon ticket ?",
-    answer:
-      "En ligne, de façon sécurisée, sur la page de paiement de notre partenaire. Vous recevez immédiatement une confirmation.",
+      "Les stands confirmés par l’organisation apparaissent dans la vitrine du site.",
   },
   {
     question: "Comment entrer à la soirée du 18 ?",

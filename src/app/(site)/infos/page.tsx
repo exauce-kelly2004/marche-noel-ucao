@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { telHref } from "@/components/Footer";
 import { Faq } from "@/components/HomeWidgets";
-import LocalisationButton from "@/components/LocalisationButton";
 import { PageHero } from "@/components/ui";
 import { VENUE } from "@/lib/constants";
 import { getFaq, getSettings } from "@/lib/data";
@@ -34,7 +33,6 @@ export default async function InfosPage() {
           </dl>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-sand">
             <Image src="/images/ucao-siege.webp" alt="Le siège de l'UCAO-UUC" fill sizes="(max-width: 980px) 100vw, 700px" className="object-cover" />
-            <LocalisationButton />
           </div>
         </div>
       </section>

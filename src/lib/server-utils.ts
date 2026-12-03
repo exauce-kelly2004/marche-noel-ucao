@@ -89,18 +89,3 @@ export async function saveUpload(file: File, folder: string, allowPdf = false): 
   await writeFile(dest, Buffer.from(await file.arrayBuffer()));
   return `/uploads/${name}`;
 }
-
-/** Seules les URLs issues de notre propre stockage sont acceptées dans les formulaires. */
-export function isOurUpload(url: string): boolean {
-  if (/^\/uploads\/[\w/-]+\.(jpg|png|webp)$/.test(url)) return !process.env.VERCEL;
-  try {
-    const u = new URL(url);
-    return (
-      u.protocol === "https:" &&
-      u.hostname.endsWith(".public.blob.vercel-storage.com") &&
-      /\.(jpg|png|webp)$/.test(u.pathname)
-    );
-  } catch {
-    return false;
-  }
-}

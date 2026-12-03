@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import StandsGrid from "@/components/StandsGrid";
 import { PageHero } from "@/components/ui";
-import { getPaidStands, getSettings } from "@/lib/data";
+import { getPaidStands } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Les stands",
@@ -9,15 +9,15 @@ export const metadata: Metadata = {
 };
 
 export default async function StandsPage({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
-  // getPaidStands ne lit que les réservations payées : une demande non payée n'apparaît jamais.
-  const [stands, settings, sp] = await Promise.all([getPaidStands(), getSettings(), searchParams]);
+  // getPaidStands ne lit que les stands déjà confirmés.
+  const [stands, sp] = await Promise.all([getPaidStands(), searchParams]);
   return (
     <>
       <PageHero kicker="Marché de Noël · 16, 17 & 18 décembre" title="Les stands">
-        Chaque stand apparaît ici, personnalisé avec les informations de l&apos;exposant, dès que sa réservation est payée.
+        Les stands confirmés sont présentés ici avec les informations de l&apos;exposant.
       </PageHero>
       <section className="bg-frost">
-        <StandsGrid stands={stands} initialCat={sp.cat ?? "Tous"} open={settings.standsOpen} />
+        <StandsGrid stands={stands} initialCat={sp.cat ?? "Tous"} />
       </section>
     </>
   );
