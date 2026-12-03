@@ -2,9 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import StandKiosk from "@/components/StandKiosk";
+import StandsAlley from "@/components/StandsAlley";
 import { Countdown, Faq, ProgramDays, ShareButton, SoireeInfo, type ProgRow } from "@/components/HomeWidgets";
-import { CATEGORIES, VENUE, siteUrl } from "@/lib/constants";
+import { DAYS, VENUE, siteUrl } from "@/lib/constants";
 import { countPublishedStands, getContent, getFaq, getPoster, getProgram, getPublishedStands, getSettings, getSponsors } from "@/lib/data";
 
 const MARQUEE = ["Gourmandises", "Mode", "Artisanat", "Beauté", "High-tech", "Jeux", "Tombola", "Soirée"];
@@ -62,15 +62,15 @@ export default async function HomePage() {
             <p className="kick">Bienvenue au marché</p>
             <h2 className="h2 !mb-5">{content["intro.title"]}</h2>
             <p className="mb-9 mt-0 max-w-[460px] text-[17px] leading-[1.7] text-ink-2">{content["intro.text"]}</p>
-            <div className="grid grid-cols-3 border-t border-ink">
-              {[["01", "Le marché", "Des stands où tout se vend"], ["02", "Jeux & tombola", "Concours et lots chaque jour"], ["03", "La soirée du 18", "La fête de clôture"]].map(([n, t, d], i) => (
-                <div key={n} className={`pt-5 ${i === 0 ? "pr-4" : i === 1 ? "border-l border-line px-4" : "border-l border-line pl-4"}`}>
-                  <p className="m-0 font-serif text-[44px] leading-none text-red">{n}</p>
-                  <p className="mb-0 mt-[10px] text-[15px] font-bold">{t}</p>
-                  <p className="mb-0 mt-1 text-[13px] text-ink-2">{d}</p>
-                </div>
+            <ol className="m-0 grid list-none grid-cols-3 border-t border-ink p-0">
+              {DAYS.map((d, i) => (
+                <li key={d.key} className={`pt-5 ${i === 0 ? "pr-4" : i === 1 ? "border-l border-line px-4" : "border-l border-line pl-4"}`}>
+                  <p className="m-0 font-serif text-[44px] leading-none text-red">{d.num}<span className="ml-1 text-[15px] text-ink">déc.</span></p>
+                  <p className="mb-0 mt-[10px] text-[15px] font-bold">{d.weekday}</p>
+                  <p className="mb-0 mt-1 text-[13px] text-ink-2">{d.sub}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
           <div className="relative">
             <div className="relative aspect-[1419/1108] overflow-hidden rounded-[20px]">
@@ -93,40 +93,16 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* PROGRAMME */}
-      <section id="programme" className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-[104px] lg:pt-[120px]">
-        <ProgramDays items={program as ProgRow[]} />
-        <p className="mb-0 mt-7"><Link href="/programme" className="font-bold">Voir tout le programme →</Link></p>
-      </section>
+      {/* L'ALLÉE DES STANDS — élément marquant de l'accueil */}
+      <StandsAlley stands={stands} total={standCount} />
 
-      {/* LES STANDS */}
-      <section id="exposants" className="bg-frost">
-        <div className="wrap max-w-[1240px] py-[72px] lg:py-28">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-8">
-            <div className="max-w-[620px]">
-              <p className="kick">Les stands</p>
-              <h2 className="h2">Ils seront au marché.</h2>
-            </div>
-            <div className="flex items-baseline gap-3">
-              <span className="font-serif text-[56px] leading-none text-red">{standCount}</span>
-              <span className="text-[14px] text-ink-2">{standCount > 1 ? "stands confirmés" : "stand confirmé"}</span>
-            </div>
-          </div>
-          <div className="mb-8 flex flex-wrap gap-2">
-            <Link href="/stands" className="rounded-full bg-ink px-4 py-[9px] text-[14px] font-bold text-white hover:text-white">Tous</Link>
-            {CATEGORIES.filter((c) => !["Boissons", "Autre"].includes(c)).map((c) => (
-              <Link key={c} href={`/stands?cat=${encodeURIComponent(c)}`} className="rounded-full bg-white px-4 py-[9px] text-[14px] font-medium text-ink">{c}</Link>
-            ))}
-          </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {stands.map((s) => (
-              <StandKiosk key={s.id} standName={s.standName} productName={s.productName} category={s.category} exhibitor={s.exhibitorName} photoUrl={s.photoUrl} />
-            ))}
-            {stands.length === 0 && <p className="col-span-full m-0 rounded-[18px] bg-white px-6 py-12 text-center text-[15px] text-ink-2">Les stands confirmés seront présentés ici.</p>}
-          </div>
-          <p className="mb-0 mt-7"><Link href="/stands" className="font-bold">Voir tous les stands →</Link></p>
-        </div>
-      </section>
+      {/* PROGRAMME — sur l'accueil seulement quand des activités sont publiées (la page Programme garde son état vide) */}
+      {program.length > 0 && (
+        <section id="programme" className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-[104px] lg:pt-[120px]">
+          <ProgramDays items={program as ProgRow[]} />
+          <p className="mb-0 mt-7"><Link href="/programme" className="font-bold">Voir tout le programme</Link></p>
+        </section>
+      )}
 
       {/* SOIRÉE (information uniquement) */}
       <section id="soiree" className="wrap max-w-[1440px] py-[72px] lg:py-[104px]">
@@ -165,11 +141,10 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* SPONSORS */}
-      <section id="sponsors" className="bg-white">
-        <div className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-28 lg:pt-[120px]">
-          {hasSponsors ? (
-            <>
+      {/* SPONSORS — absente tant qu'aucun sponsor n'est publié */}
+      {hasSponsors && (
+        <section id="sponsors" className="bg-white">
+          <div className="wrap max-w-[1240px] pb-[72px] pt-[72px] lg:pb-28 lg:pt-[120px]">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
               <div className="max-w-[640px]"><p className="kick">Nos sponsors</p><h2 className="h2 lg:!text-[56px] lg:!leading-[1.05]">Ils rendent le Marché de Noël possible.</h2></div>
               <p className="m-0 max-w-[360px] text-[16px] leading-[1.7] text-ink-2">{content["sponsors.text"]}</p>
@@ -186,7 +161,7 @@ export default async function HomePage() {
                   {sponsors.main.blurb && <p className="m-0 whitespace-pre-line text-[16px] leading-[1.7] text-white/75">{sponsors.main.blurb}</p>}
                   {sponsors.main.website && (
                     <a href={sponsors.main.website} target="_blank" rel="noopener noreferrer" className="btn mt-auto inline-flex h-[54px] items-center gap-[10px] self-start rounded-full bg-white px-6 text-[15px] font-bold text-ink hover:text-ink">
-                      Découvrir {sponsors.main.name} <span className="arr" aria-hidden>→</span>
+                      Découvrir {sponsors.main.name}
                     </a>
                   )}
                 </div>
@@ -209,16 +184,9 @@ export default async function HomePage() {
                 })}
               </div>
             )}
-            </>
-          ) : (
-            <div className="rounded-[20px] bg-frost px-6 py-12 text-center">
-              <p className="kick">Nos sponsors</p>
-              <h2 className="h2 !mb-4">Un espace dédié aux sponsors.</h2>
-              <p className="m-0 text-[15px] text-ink-2">Les logos et présentations apparaîtront ici lorsqu&apos;ils seront publiés depuis le dashboard.</p>
-            </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       <Faq items={faq} />
     </>

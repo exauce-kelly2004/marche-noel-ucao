@@ -38,7 +38,7 @@ export default async function Footer() {
             <p className="mb-[14px] mt-0 text-[13px] font-extrabold uppercase tracking-[.16em] text-white/70">Liens</p>
             <div className="flex flex-col gap-2 text-[16px] [&_a]:text-white [&_a:hover]:underline">
               <Link href="/programme">Programme</Link>
-              <Link href="/stands">Vitrine des exposants</Link>
+              <Link href="/stands">Les stands</Link>
               <Link href="/infos">Infos pratiques</Link>
               <a href="https://www.ucaobenin.org/" target="_blank" rel="noopener noreferrer">Site de l&apos;UCAO-UUC</a>
               {socials.map(([name, url]) => (

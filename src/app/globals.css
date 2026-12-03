@@ -61,7 +61,17 @@
 @keyframes rowIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes priceIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 
+@keyframes bulbOn { 0% { opacity: .18; } 60% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes glowOn { 0% { opacity: 0; } 100% { opacity: .55; } }
+@keyframes twinkle { 0%, 100% { opacity: .55; } 50% { opacity: .2; } }
+@keyframes swing { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+
 @layer components {
+  /* Guirlande : les ampoules s'allument une à une au chargement, puis le halo scintille. */
+  .garland .bulb { opacity: .18; animation: bulbOn .5s ease-out forwards; }
+  .garland .bulb-glow { opacity: 0; animation: glowOn .6s ease-out forwards, twinkle 3.4s ease-in-out infinite; }
+  /* Étiquettes cadeaux du compte à rebours : léger balancement. */
+  .tag-swing { transform-origin: 50% 0; animation: swing 5s ease-in-out infinite; }
   .a-rise { animation: rise .9s var(--ease-brand) both; }
   .a-d1 { animation-delay: .1s; } .a-d2 { animation-delay: .22s; } .a-d3 { animation-delay: .34s; } .a-d4 { animation-delay: .46s; }
   .a-script { animation: scriptIn 1.1s var(--ease-brand) .15s both; }
@@ -111,6 +121,9 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .flake, .sparkle { display: none; }
+  .garland .bulb { animation: none; opacity: 1; }
+  .garland .bulb-glow { animation: none; opacity: .5; }
+  .tag-swing { animation: none; }
   .kb, .mq, .halo, .a-rise, .a-script, .row-in, .reveal, .price-in { animation: none !important; }
   .btn, .stand, .stand .zoom, .spons, .pill { transition: none !important; }
 }

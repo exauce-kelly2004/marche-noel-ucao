@@ -10,6 +10,8 @@ export type KioskProps = {
   photoUrl: string | null;
   /** Désactive le titre sous le stand (fiche admin). */
   bare?: boolean;
+  /** Légendes en blanc quand le stand est posé sur un fond sombre (allée de nuit). */
+  onDark?: boolean;
   footer?: ReactNode;
 };
 
@@ -17,7 +19,7 @@ export type KioskProps = {
  * Stand personnalisé (design system §4, maquette `.kiosk`).
  * La photo du produit est toujours en `object-fit: contain` : elle n'est JAMAIS coupée.
  */
-export default function StandKiosk({ standName, productName, category, exhibitor, photoUrl, bare, footer }: KioskProps) {
+export default function StandKiosk({ standName, productName, category, exhibitor, photoUrl, bare, onDark, footer }: KioskProps) {
   return (
     <article className="stand">
       <div
@@ -83,8 +85,8 @@ export default function StandKiosk({ standName, productName, category, exhibitor
       </div>
       {!bare && (
         <>
-          {exhibitor.trim() ? <p className="mb-[2px] mt-[14px] text-[13px] text-ink-2">par {exhibitor}</p> : <span className="mt-[14px] block" />}
-          <h3 className="m-0 font-serif text-[21px] font-medium">{standName}</h3>
+          {exhibitor.trim() ? <p className={`mb-[2px] mt-[14px] text-[13px] ${onDark ? "text-white/65" : "text-ink-2"}`}>par {exhibitor}</p> : <span className="mt-[14px] block" />}
+          <h3 className={`m-0 font-serif text-[21px] font-medium ${onDark ? "text-white" : ""}`}>{standName}</h3>
         </>
       )}
       {footer}

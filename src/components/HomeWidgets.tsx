@@ -23,11 +23,19 @@ export function Countdown({ target }: { target: string }) {
     [d, h, m, Math.floor(diff / 1e3)].forEach((v, i) => (parts[i][1] = p(v)));
   }
   return (
-    <div role="timer" aria-label="Temps restant avant l'ouverture" className="grid grid-cols-4 gap-2 lg:gap-3">
+    <div role="timer" aria-label="Temps restant avant l'ouverture" className="grid grid-cols-4 gap-2 lg:gap-4">
       {parts.map(([label, v], i) => (
-        <div key={label} className={`rounded-[18px] pb-3 pt-4 text-center ${i === 3 ? "bg-red" : "bg-frost"}`}>
-          <div className={`font-serif text-[36px] font-semibold leading-none tabular-nums lg:text-[56px] ${i === 3 ? "text-white" : "text-red"}`}>{v}</div>
-          <div className={`mt-[6px] text-[10px] font-bold uppercase tracking-[.08em] lg:text-[12px] ${i === 3 ? "text-white/85" : "text-ink-2"}`}>{label}</div>
+        // Étiquette cadeau suspendue à sa ficelle ; les secondes en rouge.
+        <div key={label} className="tag-swing flex flex-col items-center" style={{ animationDelay: `${-i * 1.3}s` }}>
+          <span aria-hidden className="h-4 w-px bg-ink/25 lg:h-5" />
+          <div
+            className={`relative w-full pb-3 pt-6 text-center lg:pb-4 lg:pt-7 ${i === 3 ? "bg-red text-white" : "bg-frost text-red"}`}
+            style={{ clipPath: "polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%)", borderRadius: "0 0 14px 14px" }}
+          >
+            <span aria-hidden className={`absolute left-1/2 top-[7px] h-[7px] w-[7px] -translate-x-1/2 rounded-full ${i === 3 ? "bg-white/90" : "bg-white shadow-[inset_0_0_0_1.5px_rgba(28,20,22,.2)]"}`} />
+            <div className="font-serif text-[34px] font-semibold leading-none tabular-nums lg:text-[52px]">{v}</div>
+            <div className={`mt-[6px] text-[10px] font-bold lg:text-[12px] ${i === 3 ? "text-white/85" : "text-ink-2"}`}>{label.toLowerCase()}</div>
+          </div>
         </div>
       ))}
     </div>
