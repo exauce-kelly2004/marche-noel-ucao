@@ -63,7 +63,7 @@ export default function Snow() {
     let flakes: F[] = [];
 
     const makeScene = () => {
-      const dark = (document.documentElement.dataset.theme || "rouge") === "rouge";
+      const dark = document.documentElement.dataset.theme === "rouge";
       const count = Math.round(Math.min(170, 60 + (W * H) / 11000));
       flakes = [];
       for (let i = 0; i < count; i++) {

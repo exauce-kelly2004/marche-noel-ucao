@@ -21,10 +21,10 @@ function applyTheme(t: Theme) {
 export default function SiteHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>("rouge");
+  const [theme, setTheme] = useState<Theme>("blanc");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "blanc" ? "blanc" : "rouge");
+    setTheme(document.documentElement.dataset.theme === "rouge" ? "rouge" : "blanc");
   }, []);
 
   const setMenu = useCallback((v: boolean) => {

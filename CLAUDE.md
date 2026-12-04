@@ -11,7 +11,7 @@ Documents de référence (à lire avant toute tâche) :
 
 Règles non négociables :
 - Un seul rouge `#C8102E` (survol `#A50D26`), encre `#1C1416`, fonds blancs/sables. **Aucun or.**
-- Site public : polices Unbounded (titres) + Figtree (texte) ; deux thèmes complets rouge / blanc (bouton, mémorisé dans `localStorage` `mdn-theme`), fond uni + flocons. Le dashboard utilise les mêmes polices et couleurs (barre latérale rouge, fonds sable).
+- Site public : polices Unbounded (titres) + Figtree (texte) ; deux thèmes complets, **blanc par défaut** et rouge au choix (bouton, mémorisé dans `localStorage` `mdn-theme`), fond uni + flocons. Le dashboard utilise les mêmes polices et couleurs (barre latérale rouge, fonds sable).
 - Le 18 décembre, c'est le « Christmas Chill » (ticket 1 000 FCFA), jamais « soirée de clôture ». Stands : « Stand interne » 10 000 FCFA / « Stand externe » 15 000 FCFA, réservation auprès du BEE (Bureau Exécutif des Étudiants). « UCAO-UUC » partout. Plus de programme sur le site.
 - Contacts (dans l'ordre) et tarifs : réglages `contacts` et `prices` (Paramètres du dashboard). Section Sponsors absente du site tant que `sponsorsVisible` n'est pas activé et qu'aucun sponsor n'est publié — aucun emplacement vide.
 - « Marché de Noël », jamais « Village de Noël ».
