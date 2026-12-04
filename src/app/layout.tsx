@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   icons: { icon: "/brand/logo-ucao-couleur.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#C8102E", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" data-theme="rouge" suppressHydrationWarning className={`${unbounded.variable} ${figtree.variable}`}>
+    <html lang="fr" data-scroll-behavior="smooth" data-theme="blanc" suppressHydrationWarning className={`${unbounded.variable} ${figtree.variable}`}>
       {/* suppressHydrationWarning : certaines extensions de navigateur ajoutent des attributs à <body>. */}
       <body suppressHydrationWarning>{children}</body>
     </html>

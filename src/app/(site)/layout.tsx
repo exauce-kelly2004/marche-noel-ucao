@@ -7,8 +7,8 @@ import "./site.css";
 // Les contenus viennent de la base (dashboard) : rendu à la demande, toujours à jour.
 export const dynamic = "force-dynamic";
 
-/** Thème mémorisé appliqué avant l'affichage (évite un éclair rouge pour qui a choisi le blanc). */
-const THEME_INIT = `(function(){var d=document.documentElement;d.classList.add("js");try{var q=new URLSearchParams(location.search).get("theme");var t=q==="blanc"||q==="rouge"?q:localStorage.getItem("mdn-theme")==="blanc"?"blanc":"rouge";d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="rouge"?"#C8102E":"#FFFFFF";}catch(e){}})();`;
+/** Thème principal : blanc. Le rouge mémorisé (bouton) est appliqué avant l'affichage, sans éclair. */
+const THEME_INIT = `(function(){var d=document.documentElement;d.classList.add("js");try{var q=new URLSearchParams(location.search).get("theme");var t=q==="blanc"||q==="rouge"?q:localStorage.getItem("mdn-theme")==="rouge"?"rouge":"blanc";d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="rouge"?"#C8102E":"#FFFFFF";}catch(e){}})();`;
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
