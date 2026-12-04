@@ -150,6 +150,9 @@ function readStand(fd: FormData) {
     shortDescription: str(fd, "shortDescription", 160),
     exhibitorName: str(fd, "exhibitorName", 40),
     photoUrl: cleanUrl(str(fd, "photoUrl", 500)) || null,
+    details: str(fd, "details", 1200),
+    phones: str(fd, "phones", 80).replace(/[^\d+ ,/.-]/g, ""),
+    posterUrl: cleanUrl(str(fd, "posterUrl", 500)) || null,
     sort: Math.min(9999, int(fd, "sort")),
     published: on(fd, "published"),
   };

@@ -6,7 +6,8 @@ import { useEffect } from "react";
 /** Éléments qui apparaissent au défilement (et rejouent leur entrée quand on remonte). */
 const RV = [
   ".ecole .kicker", ".ecole .lead", ".ecole .days li", ".siege",
-  ".stands > .wrap .alley > .kicker", ".stands .lead", ".chips", ".garland", ".sec-link",
+  ".stands > .wrap .alley > .kicker", ".stands .lead", ".chips", ".sec-link",
+  ".sd-media", ".sd-info > *", ".sd-poster",
   ".rs", ".rs-head .kicker", ".rs-steps li", ".pt-wrap", ".rs-note",
   ".cc-band", ".cc-kick", ".cc-lead", ".tk-wrap",
   ".venir .addr", ".venir .facts", ".venir .btn", ".faq details",

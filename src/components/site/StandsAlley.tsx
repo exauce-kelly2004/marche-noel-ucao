@@ -5,28 +5,10 @@ import type { PublicStand } from "@/lib/data";
 
 const FALLBACK = "/images/exemple-produit-detoure.webp";
 
-/** Guirlande : 33 ampoules posées le long de la courbe. */
-const BULBS = Array.from({ length: 33 }, (_, k) => {
-  const x = k / 32, t = (x * 4) % 1, y = 6 + 50 * (2 * t * (1 - t));
-  return { left: `${(x * 100).toFixed(2)}%`, top: `${((y / 60) * 100).toFixed(1)}%`, k };
-});
-
-export function Garland() {
-  return (
-    <div className="garland" aria-hidden="true">
-      <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-        <path pathLength={1} d="M0 6 Q150 56 300 6 Q450 56 600 6 Q750 56 900 6 Q1050 56 1200 6" />
-      </svg>
-      {BULBS.map((b) => (
-        <i key={b.k} style={{ left: b.left, top: b.top, ["--k" as string]: b.k }} />
-      ))}
-    </div>
-  );
-}
-
-export function Kiosk({ s, i, hidden }: { s: PublicStand; i: number; hidden?: boolean }) {
-  return (
-    <article className="stand glass kst" data-cat={s.category} hidden={hidden} style={{ ["--d" as string]: i }}>
+/** Un stand de l'allée. Avec `href`, toute la carte mène à la fiche du stand. */
+export function Kiosk({ s, i, hidden, href }: { s: PublicStand; i: number; hidden?: boolean; href?: string }) {
+  const body = (
+    <>
       <div className="kiosk">
         <div className="front">
           <b>{s.standName}</b>
@@ -41,6 +23,12 @@ export function Kiosk({ s, i, hidden }: { s: PublicStand; i: number; hidden?: bo
       <p className="cat">{s.category}</p>
       <h3>{s.standName}</h3>
       <p className="prod">{s.productName}</p>
+      {href && <span className="kst-more" aria-hidden="true">Voir la fiche <span>→</span></span>}
+    </>
+  );
+  return (
+    <article className="stand glass kst" data-cat={s.category} hidden={hidden} style={{ ["--d" as string]: i }}>
+      {href ? <a className="kst-link" href={href} aria-label={`${s.standName} : voir la fiche du stand`}>{body}</a> : body}
     </article>
   );
 }
@@ -75,10 +63,9 @@ export default function StandsGrid({ stands }: { stands: PublicStand[] }) {
           ))}
         </div>
       )}
-      <Garland />
       <div className="stalls" ref={box}>
         {stands.map((s, i) => (
-          <Kiosk key={s.id} s={s} i={i} hidden={cat !== "Tous" && s.category !== cat} />
+          <Kiosk key={s.id} s={s} i={i} href={`/stands/${s.id}`} hidden={cat !== "Tous" && s.category !== cat} />
         ))}
       </div>
     </>
