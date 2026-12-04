@@ -43,6 +43,13 @@
       "when": 1796341937123,
       "tag": "0005_remove_program_poster",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796345867921,
+      "tag": "0006_stand_details",
+      "breakpoints": true
     }
   ]
 }

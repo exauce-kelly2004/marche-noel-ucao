@@ -5,6 +5,7 @@ import { Card, Head, btnGhost, dateFr } from "@/components/admin/bits";
 import StandForm from "@/components/admin/StandForm";
 import { Submit } from "@/components/admin/ui";
 import { getDb, schema } from "@/db";
+import { siteUrl } from "@/lib/constants";
 import { deleteStand, saveStand } from "../../../actions";
 
 export default async function AdminStand({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ajoute?: string }> }) {
@@ -19,6 +20,7 @@ export default async function AdminStand({ params, searchParams }: { params: Pro
       <Head title={r.standName} sub={`Ajouté le ${dateFr(r.createdAt)} · modifié le ${dateFr(r.updatedAt)}`}>
         <Link href="/admin/stands" className={btnGhost}>← Tous les stands</Link>
         <a href={`/api/admin/stands/${r.id}/affiche`} target="_blank" className={btnGhost}>Affiche exposant (image)</a>
+        {r.published && <a href={`${siteUrl()}/stands/${r.id}`} target="_blank" rel="noopener noreferrer" className={btnGhost}>Voir sa fiche sur le site</a>}
       </Head>
       {sp.ajoute === "1" && <p className="mb-6 mt-0 rounded-[14px] bg-success-bg px-5 py-4 text-[14px] font-bold text-success" role="status">Stand ajouté{r.published ? " et publié sur le site" : " (masqué)"}.</p>}
       <div className="flex flex-col gap-6">
@@ -33,6 +35,9 @@ export default async function AdminStand({ params, searchParams }: { params: Pro
               shortDescription: r.shortDescription,
               exhibitorName: r.exhibitorName,
               photoUrl: r.photoUrl,
+              details: r.details,
+              phones: r.phones,
+              posterUrl: r.posterUrl,
               sort: r.sort,
               published: r.published,
             }}

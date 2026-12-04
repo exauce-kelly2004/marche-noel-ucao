@@ -42,6 +42,9 @@ export type PublicStand = {
   photoUrl: string | null;
 };
 
+/** Fiche complète d'un stand (page de détail). */
+export type StandDetails = PublicStand & { details: string; phones: string; posterUrl: string | null };
+
 /**
  * Stands confirmés, ajoutés par l'administrateur. Le site public ne lit que les stands publiés.
  * Sans photo → visuel de la catégorie.
@@ -60,6 +63,20 @@ export const getPublishedStands = cache(async (limit?: number): Promise<PublicSt
     exhibitorName: r.exhibitorName,
     photoUrl: r.photoUrl,
   }));
+});
+
+/** Un stand publié, pour sa page de détail (null s'il n'existe pas ou est masqué). */
+export const getPublishedStand = cache(async (id: string): Promise<StandDetails | null> => {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const db = await getDb();
+  const s = schema.stands;
+  const [r] = await db.select().from(s).where(and(eq(s.id, id), eq(s.published, true))).limit(1);
+  if (!r) return null;
+  return {
+    id: r.id, standName: r.standName, productName: r.productName, category: r.category,
+    shortDescription: r.shortDescription, exhibitorName: r.exhibitorName, photoUrl: r.photoUrl,
+    details: r.details, phones: r.phones, posterUrl: r.posterUrl,
+  };
 });
 
 export const countPublishedStands = cache(async (): Promise<number> => {

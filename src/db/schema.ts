@@ -43,6 +43,10 @@ export const stands = pgTable("stands", {
   /** Nom affiché sous le stand (ex. « Awa T. » ou le nom de l'entreprise). Facultatif. */
   exhibitorName: varchar("exhibitor_name", { length: 40 }).notNull().default(""),
   photoUrl: text("photo_url"),
+  /** Fiche détaillée (page du stand) : présentation, contacts publics de l'exposant, affiche complète. */
+  details: varchar("details", { length: 1200 }).notNull().default(""),
+  phones: varchar("phones", { length: 80 }).notNull().default(""),
+  posterUrl: text("poster_url"),
   published: boolean("published").notNull().default(true),
   sort: integer("sort").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
