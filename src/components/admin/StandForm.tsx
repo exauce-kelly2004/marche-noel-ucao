@@ -52,11 +52,13 @@ export default function StandForm({ action, initial }: { action: (prev: StandFor
   const set = <K extends keyof StandValues>(k: K, value: StandValues[K]) => setV((p) => ({ ...p, [k]: value }));
 
   /** Compresse (sauf PNG, pour garder la transparence) puis envoie l'image ; renvoie son adresse. */
-  async function sendImage(file: File): Promise<string> {
-    const blob = file.type === "image/png" ? file : await compressImage(file);
+  async function sendImage(file: File, poster = false): Promise<string> {
+    // Affiche : 2200 px max pour garder le texte lisible, toujours compressée. Photo : PNG gardé (transparence).
+    const blob = poster ? await compressImage(file, 2200, 0.88) : file.type === "image/png" ? file : await compressImage(file);
     if (blob.size > 5 * 1024 * 1024) throw new Error("Image trop lourde (5 Mo maximum).");
     const fd = new FormData();
-    fd.append("file", new File([blob], file.type === "image/png" ? "image.png" : "image.webp", { type: blob.type || file.type }));
+    const png = !poster && file.type === "image/png";
+    fd.append("file", new File([blob], png ? "image.png" : "image.webp", { type: blob.type || file.type }));
     const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
     const data = (await res.json()) as { url?: string; error?: string };
     if (!res.ok || !data.url) throw new Error(data.error || "Envoi impossible.");
@@ -69,7 +71,7 @@ export default function StandForm({ action, initial }: { action: (prev: StandFor
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) return setPosterMsg("Format accepté : JPG, PNG ou WebP.");
     setPosterMsg("Envoi de l'affiche…");
     try {
-      set("posterUrl", await sendImage(file));
+      set("posterUrl", await sendImage(file, true));
       setPosterMsg("Affiche prête ✓ — pensez à enregistrer.");
     } catch (err) {
       setPosterMsg(err instanceof Error ? err.message : "Envoi impossible.");

@@ -614,9 +614,14 @@ body { background: transparent; }
 .sd-tel { font-family: var(--fu); font-weight: 600; font-size: 19px; min-height: 44px; display: inline-flex; align-items: center; }
 .sd-wa { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--accent); color: var(--on-accent); transition: background .6s ease, color .6s ease; }
 .sd-note { margin: 22px 0 0; font-size: 14.5px; color: var(--muted); }
-.sd-poster { margin: 48px auto 0; max-width: 760px; }
-.sd-poster img { width: 100%; height: auto; object-fit: contain; border-radius: 20px; background: #fff; box-shadow: 0 30px 70px -36px rgba(28,20,22,.55); }
-.sd-poster figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(--muted); }
+/* Affiche complète : cadre blanc, jamais recadrée, toujours entière à l'écran (portrait comme paysage) */
+.sd-poster { margin: 56px auto 0; text-align: center; }
+.sd-poster .kicker { margin: 0 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.sd-frame { display: inline-block; max-width: 100%; padding: 10px; border-radius: 24px; background: #fff; box-shadow: 0 1px 0 rgba(28,20,22,.06), 0 34px 80px -38px rgba(28,20,22,.6); transition: translate .4s var(--ease), box-shadow .4s var(--ease); cursor: zoom-in; }
+.sd-frame img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(86vh, 1200px); object-fit: contain; border-radius: 16px; margin: 0 auto; }
+@media (hover: hover) { .sd-frame:hover { translate: 0 -4px; box-shadow: 0 1px 0 rgba(28,20,22,.06), 0 44px 90px -38px rgba(28,20,22,.7); } }
+.sd-poster figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); }
+[data-theme="rouge"] .sd-frame { box-shadow: 0 34px 80px -34px rgba(40,0,8,.75); }
 .sd-foot { margin: 44px 0 0; text-align: center; }
 @media (min-width: 900px) {
   .sd { padding-top: 124px; }
@@ -626,3 +631,10 @@ body { background: transparent; }
 /* Espace sous l'introduction de l'allée (la guirlande a été retirée) */
 .alley .stalls, .page-body .stalls { margin-top: 32px; }
 .alley .chips + .stalls, .page-body .chips + .stalls { margin-top: 10px; }
+
+/* ── Boîte à idées (à la place de l'itinéraire) ─────────────────────── */
+.idea { margin-top: 26px; padding: 22px 22px 24px; position: relative; overflow: hidden; }
+.idea::after { content: ""; position: absolute; right: -28px; top: -28px; width: 120px; height: 120px; border-radius: 50%; background: var(--accent); opacity: .08; transition: background .6s ease; }
+.idea-k { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.idea h3 { font-size: 21px; letter-spacing: -.02em; }
+.idea p:not(.idea-k) { margin: 10px 0 18px; color: var(--muted); font-size: 15.5px; }
