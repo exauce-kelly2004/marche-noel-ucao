@@ -67,8 +67,11 @@ export default async function StandPage({ params }: Props) {
         </div>
         {s.posterUrl && (
           <figure className="sd-poster">
-            <img src={s.posterUrl} alt={`Affiche de ${s.standName}`} loading="lazy" decoding="async" />
-            <figcaption>L&apos;affiche de {s.standName}</figcaption>
+            <p className="kicker">L&apos;affiche de l&apos;exposant</p>
+            <a className="sd-frame" href={s.posterUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ouvrir l'affiche de ${s.standName} en grand`}>
+              <img src={s.posterUrl} alt={`Affiche de ${s.standName}`} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Touchez l&apos;affiche pour l&apos;ouvrir en grand.</figcaption>
           </figure>
         )}
         <p className="sd-foot">

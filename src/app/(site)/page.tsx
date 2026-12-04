@@ -3,7 +3,7 @@ import { Clock, Pin } from "@/components/site/icons";
 import Ribbon from "@/components/site/Ribbon";
 import Split from "@/components/site/Split";
 import StandsGrid from "@/components/site/StandsAlley";
-import { fcfa, MAPS_URL } from "@/lib/constants";
+import { fcfa, IDEAS_URL } from "@/lib/constants";
 import { getContent, getPublishedStands, getSettings, getSiteFaq, getSponsors } from "@/lib/data";
 
 
@@ -200,7 +200,12 @@ export default async function HomePage() {
             <Split text="Venir à l'UCAO-UUC" />
             <p className="addr">Siège de l&apos;UCAO-UUC<br />Site Saint-Jean, Cotonou</p>
             <p className="facts muted">16, 17 et 18 décembre 2026<br />Entrée libre au marché</p>
-            <a className="btn btn-main" href={MAPS_URL} target="_blank" rel="noopener noreferrer">Ouvrir l&apos;itinéraire</a>
+            <div className="idea glass">
+              <p className="idea-k">Boîte à idées</p>
+              <h3>Une idée pour le marché&nbsp;?</h3>
+              <p>Un stand que vous aimeriez y trouver, une animation, un jeu, un concours, une touche de magie en plus… Le Marché de Noël de l&apos;UCAO-UUC se construit aussi avec vous.</p>
+              <a className="btn btn-main" href={IDEAS_URL} target="_blank" rel="noopener noreferrer">Proposer une idée</a>
+            </div>
           </div>
           <div className="faq">
             {faq.map((f, i) => (

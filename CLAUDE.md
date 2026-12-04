@@ -22,4 +22,4 @@ Règles non négociables :
 - Dashboard : pas de programme ni d'affiche d'événement (retirés le 04/12/2026). Un seul administrateur, accessible uniquement sur l'adresse `ADMIN_HOST` ; identifiants initiaux en variables d'environnement, mot de passe modifiable dans Paramètres (hash bcrypt en base).
 - Aucune donnée personnelle de visiteur n'est collectée : pas de formulaire public, pas d'envoi de fichier public, aucune adresse IP stockée (empreinte HMAC pour l'anti-force brute).
 
-Dépôt : https://github.com/exauce-kelly2004/marche-noel-ucao (privé). Toute mise à jour de `main` est déployée automatiquement sur Vercel.
+Dépôt : https://github.com/exauce-kelly2004/marche-noel-ucao (public depuis le 04/12/2026 : ne jamais y mettre de secret). Boîte à idées (site séparé) : https://boite-a-idees-marche-noel.vercel.app/ Toute mise à jour de `main` est déployée automatiquement sur Vercel.

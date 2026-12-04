@@ -1,3 +1,4 @@
+import { IDEAS_URL } from "@/lib/constants";
 import { getContent, getSettings } from "@/lib/data";
 
 const tel = (n: string) => `tel:+229${n.replace(/\D/g, "")}`;
@@ -23,6 +24,7 @@ export default async function SiteFooter() {
               <li><a href="/#stands">Les stands</a></li>
               <li><a href="/#christmas-chill">Christmas Chill</a></li>
               <li><a href="/#venir">Infos pratiques</a></li>
+              <li><a href={IDEAS_URL} target="_blank" rel="noopener noreferrer">Boîte à idées</a></li>
             </ul>
           </nav>
           {s.contacts.length > 0 && (

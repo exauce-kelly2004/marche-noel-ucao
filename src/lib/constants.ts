@@ -30,5 +30,5 @@ export function siteUrl(): string {
   return u.replace(/\/$/, "");
 }
 
-/** Itinéraire vers le siège de l'UCAO-UUC (Site Saint-Jean, Cotonou). */
-export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=UCAO-UUC+Site+Saint-Jean+Cotonou";
+/** Boîte à idées du Marché de Noël (site séparé) : les visiteurs y proposent leurs idées. */
+export const IDEAS_URL = "https://boite-a-idees-marche-noel.vercel.app/";

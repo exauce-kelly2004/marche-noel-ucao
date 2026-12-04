@@ -10,7 +10,7 @@ const RV = [
   ".sd-media", ".sd-info > *", ".sd-poster",
   ".rs", ".rs-head .kicker", ".rs-steps li", ".pt-wrap", ".rs-note",
   ".cc-band", ".cc-kick", ".cc-lead", ".tk-wrap",
-  ".venir .addr", ".venir .facts", ".venir .btn", ".faq details",
+  ".venir .addr", ".venir .facts", ".venir .idea", ".faq details",
   "footer .f-top > *", "footer .f-bottom",
   ".sponsors .kicker", ".sp-main", ".sp-grid li",
   ".page-head .kicker", ".page-head .lead",
