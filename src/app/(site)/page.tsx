@@ -25,9 +25,7 @@ export default async function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="wrap cd-wrap">
-          <Countdown target={settings.eventStart} />
-        </div>
+        <Countdown target={settings.eventStart} />
         <div className="wrap hero-grid">
           <div className="hero-text">
             <p className="kicker">UCAO-UUC · 16, 17 et 18 décembre 2026</p>
