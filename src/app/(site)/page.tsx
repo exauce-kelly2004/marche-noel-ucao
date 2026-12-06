@@ -1,5 +1,5 @@
 import Countdown from "@/components/site/Countdown";
-import { Clock, Pin } from "@/components/site/icons";
+import { Pin } from "@/components/site/icons";
 import Ribbon from "@/components/site/Ribbon";
 import Split from "@/components/site/Split";
 import StandsGrid from "@/components/site/StandsAlley";
@@ -25,6 +25,9 @@ export default async function HomePage() {
   return (
     <>
       <section className="hero">
+        <div className="wrap cd-wrap">
+          <Countdown target={settings.eventStart} />
+        </div>
         <div className="wrap hero-grid">
           <div className="hero-text">
             <p className="kicker">UCAO-UUC · 16, 17 et 18 décembre 2026</p>
@@ -45,7 +48,6 @@ export default async function HomePage() {
             </div>
             <ul className="facts-row">
               <li><Pin />UCAO-UUC, Site Saint-Jean, Cotonou</li>
-              <li role="timer" aria-label="Temps restant avant l'ouverture"><Clock />Ouverture dans <Countdown target={settings.eventStart} /></li>
             </ul>
           </div>
           <div className="collage" aria-label="Les trois jours du marché">

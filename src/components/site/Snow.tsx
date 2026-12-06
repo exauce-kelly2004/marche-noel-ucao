@@ -72,8 +72,8 @@ export default function Snow() {
         const red = dark ? rand() < 0.1 : rand() < 0.78;
         flakes.push({
           x: rand() * W, y: rand() * H, size, depth,
-          vy: (0.05 + rand() * 0.12) * (depth + 1), vx: (rand() - 0.5) * 0.1,
-          rot: rand() * 6.28, vr: (rand() - 0.5) * 0.004,
+          vy: (0.05 + rand() * 0.12) * (depth + 1) * 0.75, vx: (rand() - 0.5) * 0.08,
+          rot: rand() * 6.28, vr: (rand() - 0.5) * 0.003,
           sprite: sprite(size, red ? RED : WHITE, depth === 0 ? 0.35 : depth === 1 ? 0.6 : 0.85, depth === 0 ? 1.2 : 0, !dark && !red),
         });
       }
@@ -84,7 +84,7 @@ export default function Snow() {
       ctx.clearRect(0, 0, W, H);
       for (const s of flakes) {
         if (!reduce) {
-          s.y += s.vy; s.x += s.vx + Math.sin(t * 0.0004 + s.size) * 0.08; s.rot += s.vr;
+          s.y += s.vy; s.x += s.vx + Math.sin(t * 0.0004 + s.size) * 0.06; s.rot += s.vr;
           if (s.y - s.size > H) { s.y = -s.size; s.x = Math.random() * W; }
           if (s.x < -60) s.x = W + 40; else if (s.x > W + 60) s.x = -40;
         }

@@ -14,12 +14,3 @@ export function Pin() {
     </svg>
   );
 }
-
-export function Clock() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-      <circle cx="12" cy="13" r="8" />
-      <path d="M12 9v4l2.5 2M9 2h6" />
-    </svg>
-  );
-}
