@@ -27,7 +27,7 @@ function countUp(el: HTMLElement) {
   requestAnimationFrame(step);
 }
 
-/** Animations du site : apparitions, compteurs, parallaxe, cartes du hero, rubans, barre de progression. */
+/** Animations du site : apparitions, compteurs, parallaxe, rubans, barre de progression. */
 export default function Motion() {
   const path = usePathname();
 
@@ -63,37 +63,19 @@ export default function Motion() {
     if (reduce) return () => { io.disconnect(); removeEventListener("stands-filter", watch); };
 
     const pars = [...document.querySelectorAll<HTMLElement>("[data-par]")];
-    const snaps = [...document.querySelectorAll<HTMLElement>(".snap")];
     const ribbons = [...document.querySelectorAll<HTMLElement>(".ribbon")].map((el) => ({
       track: el.firstElementChild as HTMLElement, dir: Number(el.dataset.dir), x: 0,
     }));
-    const hero = document.querySelector<HTMLElement>(".hero");
     const cc = document.querySelector<HTMLElement>(".cc-media");
-    let lastY = scrollY, vel = 0, mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0;
+    let lastY = scrollY, vel = 0, raf = 0;
 
-    const onMove = (e: MouseEvent) => {
-      if (!hero) return;
-      const r = hero.getBoundingClientRect();
-      tmx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      tmy = ((e.clientY - r.top) / r.height) * 2 - 1;
-    };
-    const onLeave = () => { tmx = 0; tmy = 0; };
-    const hover = matchMedia("(hover: hover)").matches;
-    if (hero && hover) { hero.addEventListener("mousemove", onMove); hero.addEventListener("mouseleave", onLeave); }
-
-    const frame = (t: number) => {
+    // Les 3 photos du hero restent fixes (ni flottement, ni souris, ni parallaxe).
+    const frame = () => {
       const y = scrollY;
       vel = vel * 0.88 + (y - lastY) * 0.12;
       lastY = y;
       docEl.style.setProperty("--sy", y.toFixed(1));
       docEl.style.setProperty("--prog", Math.min(1, y / Math.max(1, docEl.scrollHeight - innerHeight)).toFixed(4));
-      mx += (tmx - mx) * 0.07;
-      my += (tmy - my) * 0.07;
-      snaps.forEach((sn, i) => {
-        const k = [0.06, 0.16, 0.11][i] ?? 0.1, d = [14, 26, 20][i] ?? 18, f = Math.sin((t / 1000) * 0.9 + i * 2.1) * 6;
-        sn.style.setProperty("--tx", (mx * d).toFixed(2) + "px");
-        sn.style.setProperty("--ty", (-y * k + my * d + f).toFixed(2) + "px");
-      });
       for (const el of pars) {
         const r = (el.parentElement ?? el).getBoundingClientRect();
         if (r.bottom < -300 || r.top > innerHeight + 300) continue;
@@ -118,7 +100,6 @@ export default function Motion() {
       cancelAnimationFrame(raf);
       io.disconnect();
       removeEventListener("stands-filter", watch);
-      if (hero && hover) { hero.removeEventListener("mousemove", onMove); hero.removeEventListener("mouseleave", onLeave); }
     };
   }, [path]);
 
