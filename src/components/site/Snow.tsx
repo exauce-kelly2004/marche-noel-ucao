@@ -1,13 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 /**
  * Flocons dessinés en canvas sur trois profondeurs (fond fixe de tout le site).
  * Thème rouge : flocons surtout blancs ; thème blanc : surtout rouges. Aucun or.
+ * Fiche d'un stand : les flocons ne tombent pas, ils encadrent la page de part et d'autre.
  */
 export default function Snow() {
   const ref = useRef<HTMLDivElement>(null);
+  const still = /^\/stands\/[^/]+/.test(usePathname() ?? "");
 
   useEffect(() => {
     const el = ref.current;
@@ -62,7 +65,33 @@ export default function Snow() {
     type F = { x: number; y: number; size: number; depth: number; vy: number; vx: number; rot: number; vr: number; sprite: HTMLCanvasElement };
     let flakes: F[] = [];
 
+    /** Composition fixe : flocons le long des deux bords, plus gros et nets près du bord, discrets vers le centre. */
+    const makeStill = () => {
+      const dark = document.documentElement.dataset.theme === "rouge";
+      let s2 = 4241;
+      const r2 = () => ((s2 = (s2 * 16807) % 2147483647) - 1) / 2147483646;
+      const band = Math.max(W < 720 ? 46 : 90, (W - 1180) / 2 + 70);
+      const perSide = Math.round(Math.min(26, Math.max(9, H / 58)));
+      flakes = [];
+      for (const side of [0, 1]) {
+        for (let i = 0; i < perSide; i++) {
+          const near = Math.pow(r2(), 1.7);                       // 0 = contre le bord
+          const depth = near < 0.3 ? 2 : near < 0.65 ? 1 : 0;
+          const big = W < 720 ? 0.6 : 1;
+          const size = Math.round((depth === 2 ? 16 + r2() * 18 : depth === 1 ? 10 + r2() * 9 : 6 + r2() * 6) * big);
+          const red = dark ? r2() < 0.1 : r2() < 0.78;
+          const x = near * band;
+          flakes.push({
+            x: side ? W - x : x, y: ((i + 0.15 + r2() * 0.7) / perSide) * H, size, depth, vy: 0, vx: 0,
+            rot: r2() * 6.28, vr: 0,
+            sprite: sprite(size, red ? RED : WHITE, depth === 0 ? 0.35 : depth === 1 ? 0.6 : 0.85, depth === 0 ? 1.2 : 0, !dark && !red),
+          });
+        }
+      }
+    };
+
     const makeScene = () => {
+      if (still) return makeStill();
       const dark = document.documentElement.dataset.theme === "rouge";
       const count = Math.round(Math.min(170, 60 + (W * H) / 11000));
       flakes = [];
@@ -83,7 +112,7 @@ export default function Snow() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       for (const s of flakes) {
-        if (!reduce) {
+        if (!reduce && !still) {
           s.y += s.vy; s.x += s.vx + Math.sin(t * 0.0004 + s.size) * 0.06; s.rot += s.vr;
           if (s.y - s.size > H) { s.y = -s.size; s.x = Math.random() * W; }
           if (s.x < -60) s.x = W + 40; else if (s.x > W + 60) s.x = -40;
@@ -111,14 +140,14 @@ export default function Snow() {
     const onTheme = () => { makeScene(); draw(performance.now()); };
     window.addEventListener("festive-theme", onTheme);
     resize();
-    if (!reduce) raf = requestAnimationFrame(loop);
+    if (!reduce && !still) raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener("festive-theme", onTheme);
       canvas.remove();
     };
-  }, []);
+  }, [still]);
 
   return <div ref={ref} className="snow" aria-hidden="true" />;
 }
