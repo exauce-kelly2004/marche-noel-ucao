@@ -101,7 +101,6 @@ nav.desk { display: none; }
 .snap-2 { right: 0; top: 0; width: 42%; transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotate(4deg); z-index: 1; }
 .snap-3 { right: 4%; bottom: 0; width: 42%; transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotate(-2deg); z-index: 3; }
 .snap-2 .pic, .snap-3 .pic { aspect-ratio: 160 / 140; }
-@media (hover: hover) { .collage:hover .snap-1 { transform: translate3d(var(--tx, 0px), calc(var(--ty, 0px) - 6px), 0) rotate(-1deg); } .collage:hover .snap-2 { transform: translate3d(var(--tx, 0px), calc(var(--ty, 0px) - 6px), 0) rotate(2deg); } .collage:hover .snap-3 { transform: translate3d(var(--tx, 0px), calc(var(--ty, 0px) - 6px), 0) rotate(0deg); } }
 /* Pastille ronde */
 .sticker { position: absolute; left: 44%; top: -2%; z-index: 4; width: 92px; height: 92px; border-radius: 50%; display: grid; place-content: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.15; transform: rotate(-12deg); box-shadow: 0 14px 30px -14px rgba(28,20,22,.6); transition: background .6s ease, color .6s ease; }
 .sticker b { font-family: var(--fu); font-size: 30px; line-height: 1; display: block; }
@@ -334,13 +333,13 @@ footer .org img { height: 48px; width: 48px; object-fit: contain; background: #f
 .js .hero .ctas .btn { animation: fadeUp .9s var(--ease) both .8s; }
 .js .hero .ctas .btn + .btn { animation-delay: .9s; }
 .js .hero .facts-row li { animation: fadeUp .9s var(--ease) both 1s; }
-.js .snap-1 { animation: snapIn 1.2s var(--ease) both .35s; }
-.js .snap-2 { animation: snapIn 1.2s var(--ease) both .5s; }
-.js .snap-3 { animation: snapIn 1.2s var(--ease) both .65s; }
+.js .snap-1 { animation: snapIn .8s ease both .2s; }
+.js .snap-2 { animation: snapIn .8s ease both .3s; }
+.js .snap-3 { animation: snapIn .8s ease both .4s; }
 .js .sticker { animation: stickerIn .9s cubic-bezier(.34,1.56,.64,1) both 1.25s, wobble 4.5s ease-in-out infinite 2.2s; }
 @keyframes wordUp { from { translate: 0 110%; } to { translate: 0 0; } }
 @keyframes fadeUp { from { opacity: 0; translate: 0 22px; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: none; } }
-@keyframes snapIn { from { opacity: 0; translate: 0 90px; scale: .82; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes snapIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes stickerIn { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
 /* Apparition au défilement */
 .js .rv { opacity: 0; translate: 0 34px; filter: blur(8px); transition: opacity 1s var(--ease), translate 1s var(--ease), filter 1s var(--ease); transition-delay: calc(var(--d, 0) * 110ms); }
