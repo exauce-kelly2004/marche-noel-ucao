@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Éléments qui apparaissent au défilement (et rejouent leur entrée quand on remonte). */
+/** Éléments qui apparaissent au défilement (une seule fois, en douceur). */
 const RV = [
   ".ecole .kicker", ".ecole .lead", ".ecole .days li", ".siege",
   ".stands > .wrap .alley > .kicker", ".stands .lead", ".chips", ".sec-link",
@@ -50,7 +50,8 @@ export default function Motion() {
               el.classList.add("in");
               el.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp);
             }
-          } else if (e.boundingClientRect.top > 0) el.classList.remove("in");
+            io.unobserve(el);
+          }
         }),
       { threshold: 0.14, rootMargin: "0px 0px -6% 0px" },
     );
@@ -87,7 +88,7 @@ export default function Motion() {
       }
       for (const rb of ribbons) {
         const half = rb.track.scrollWidth / 2;
-        rb.x -= rb.dir * (0.7 + Math.min(9, Math.abs(vel) * 0.35));
+        rb.x -= rb.dir * (0.6 + Math.min(3, Math.abs(vel) * 0.12));
         if (rb.x < -half) rb.x += half;
         if (rb.x > 0) rb.x -= half;
         rb.track.style.transform = `translate3d(${rb.x.toFixed(1)}px,0,0)`;
