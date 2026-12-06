@@ -491,7 +491,7 @@ footer .org img { height: 48px; width: 48px; object-fit: contain; background: #f
 @property --dx { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .hero::before { background-position: var(--dx) calc(var(--sy, 0) * .35px); animation: drift 48s linear infinite; }
 @keyframes drift { to { --dx: 240px; } }
-.hero-text { transform: translate3d(0, calc(var(--sy, 0) * .16px), 0); opacity: max(0, calc(1 - var(--sy, 0) / 760)); }
+/* Le hero reste en place au défilement : ni le texte ni les 3 photos ne bougent. */
 .snap { transition: transform .35s ease-out; }
 @keyframes wobble { 0%, 100% { rotate: -5deg; } 50% { rotate: 7deg; } }
 [data-par] { transform: translate3d(0, var(--p, 0px), 0); }
