@@ -4,6 +4,7 @@
 import { useActionState, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { Kiosk } from "@/components/site/StandsAlley";
+import PhonesField from "./PhonesField";
 import "./kiosk-preview.css";
 import { CATEGORIES } from "@/lib/constants";
 import { compressImage } from "@/lib/image-client";
@@ -143,10 +144,7 @@ export default function StandForm({ action, initial }: { action: (prev: StandFor
           <textarea className={`${inp} h-32 py-2`} name="details" maxLength={1200} value={v.details} onChange={(e) => set("details", e.target.value)} placeholder="Les produits, les prix indicatifs, ce qui rend le stand unique… Une ligne vide sépare les paragraphes." />
           <span className="text-right">{v.details.length} / 1200</span>
         </label>
-        <label className={`${lab} sm:col-span-2`}>Numéros de l&apos;exposant affichés sur sa fiche (facultatif)
-          <input className={inp} name="phones" maxLength={80} value={v.phones} onChange={(e) => set("phones", e.target.value)} placeholder="Ex. 01 28 21 21 60 / 01 97 00 00 00" inputMode="tel" />
-          <span>Uniquement avec l&apos;accord de l&apos;exposant. Séparez plusieurs numéros par « / ».</span>
-        </label>
+        <PhonesField value={v.phones} onChange={(next) => set("phones", next)} />
         <div className={`${lab} sm:col-span-2`}>
           <span>Affiche complète de l&apos;exposant (facultatif, affichée en entier sur sa fiche)</span>
           <div className="flex flex-wrap items-center gap-3">
