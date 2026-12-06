@@ -7,7 +7,6 @@ import { useEffect } from "react";
 const RV = [
   ".ecole .kicker", ".ecole .lead", ".ecole .days li", ".siege",
   ".stands > .wrap .alley > .kicker", ".stands .lead", ".chips", ".sec-link",
-  ".sd-media", ".sd-info > *", ".sd-poster",
   ".rs", ".rs-head .kicker", ".rs-steps li", ".pt-wrap", ".rs-note",
   ".cc-band", ".cc-kick", ".cc-lead", ".tk-wrap",
   ".venir .addr", ".venir .facts", ".venir .idea", ".faq details",

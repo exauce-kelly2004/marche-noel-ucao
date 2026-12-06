@@ -590,7 +590,7 @@ body { background: transparent; }
 .kst-more span { transition: translate .3s var(--ease); }
 @media (hover: hover) { .kst-link:hover .kst-more span { translate: 4px 0; } }
 
-/* ── Fiche d'un stand ───────────────────────────────────────────────── */
+/* ── Fiche d'un stand (page fixe : seul le kiosque est animé) ──────── */
 .sd { padding: 108px 0 72px; }
 .sd-back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px; color: var(--muted); }
 .sd-back:hover { color: var(--fg); }
@@ -616,9 +616,8 @@ body { background: transparent; }
 /* Affiche complète : cadre blanc, jamais recadrée, toujours entière à l'écran (portrait comme paysage) */
 .sd-poster { margin: 56px auto 0; text-align: center; }
 .sd-poster .kicker { margin: 0 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.sd-frame { display: inline-block; max-width: 100%; padding: 10px; border-radius: 24px; background: #fff; box-shadow: 0 1px 0 rgba(28,20,22,.06), 0 34px 80px -38px rgba(28,20,22,.6); transition: translate .4s var(--ease), box-shadow .4s var(--ease); cursor: zoom-in; }
+.sd-frame { display: inline-block; max-width: 100%; padding: 10px; border-radius: 24px; background: #fff; box-shadow: 0 1px 0 rgba(28,20,22,.06), 0 34px 80px -38px rgba(28,20,22,.6); cursor: zoom-in; }
 .sd-frame img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(86vh, 1200px); object-fit: contain; border-radius: 16px; margin: 0 auto; }
-@media (hover: hover) { .sd-frame:hover { translate: 0 -4px; box-shadow: 0 1px 0 rgba(28,20,22,.06), 0 44px 90px -38px rgba(28,20,22,.7); } }
 .sd-poster figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); }
 [data-theme="rouge"] .sd-frame { box-shadow: 0 34px 80px -34px rgba(40,0,8,.75); }
 .sd-foot { margin: 44px 0 0; text-align: center; }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Split from "@/components/site/Split";
 import { Kiosk } from "@/components/site/StandsAlley";
 import { getPublishedStand } from "@/lib/data";
 
@@ -40,7 +39,7 @@ export default async function StandPage({ params }: Props) {
           </div>
           <div className="sd-info">
             <p className="kicker">{s.category} · Marché de Noël de l&apos;UCAO-UUC</p>
-            <Split as="h1" text={s.standName} />
+            <h1>{s.standName}</h1>
             <p className="sd-prod"><span>Produit phare</span><b>{s.productName}</b></p>
             {s.exhibitorName && <p className="sd-by">Par {s.exhibitorName}</p>}
             {s.shortDescription && <p className="sd-lead">{s.shortDescription}</p>}
