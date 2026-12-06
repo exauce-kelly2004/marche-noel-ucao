@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb, schema } from "@/db";
 import { CATEGORIES } from "@/lib/constants";
+import { parsePhones, serializePhones } from "@/lib/phones";
 import { CONTENT_DEFAULTS, getSettings, setSetting } from "@/lib/data";
 import { getAdminCredentials, saveAdminCredentials } from "@/lib/admin-auth";
 import { getSession, requireAdmin, revokeSessions } from "@/lib/session";
@@ -151,7 +152,7 @@ function readStand(fd: FormData) {
     exhibitorName: str(fd, "exhibitorName", 40),
     photoUrl: cleanUrl(str(fd, "photoUrl", 500)) || null,
     details: str(fd, "details", 1200),
-    phones: str(fd, "phones", 80).replace(/[^\d+ ,/.-]/g, ""),
+    phones: serializePhones(parsePhones(str(fd, "phones", 200))),
     posterUrl: cleanUrl(str(fd, "posterUrl", 500)) || null,
     sort: Math.min(9999, int(fd, "sort")),
     published: on(fd, "published"),

@@ -612,6 +612,7 @@ body { background: transparent; }
 .sd-contact li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sd-tel { font-family: var(--fu); font-weight: 600; font-size: 19px; min-height: 44px; display: inline-flex; align-items: center; }
 .sd-wa { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--accent); color: var(--on-accent); transition: background .6s ease, color .6s ease; }
+.sd-wa.sd-call { background: transparent; color: var(--fg); border: 1.5px solid currentColor; }
 .sd-note { margin: 22px 0 0; font-size: 14.5px; color: var(--muted); }
 /* Affiche complète : cadre blanc, jamais recadrée, toujours entière à l'écran (portrait comme paysage) */
 .sd-poster { margin: 56px auto 0; text-align: center; }
