@@ -2,17 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Kiosk } from "@/components/site/StandsAlley";
 import { getPublishedStand } from "@/lib/data";
+import { parsePhones } from "@/lib/phones";
 
 type Props = { params: Promise<{ id: string }> };
-
-/** « 0128212160 » → { label: « 01 28 21 21 60 », intl: « 2290128212160 » } */
-function phone(raw: string) {
-  let d = raw.replace(/\D/g, "");
-  if (d.startsWith("00229")) d = d.slice(5);
-  else if (d.startsWith("229") && d.length > 10) d = d.slice(3);
-  const label = d.length === 10 || d.length === 8 ? d.replace(/(\d{2})(?=\d)/g, "$1 ") : raw.trim();
-  return { label, intl: `229${d}` };
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await getPublishedStand((await params).id);
@@ -26,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StandPage({ params }: Props) {
   const s = await getPublishedStand((await params).id);
   if (!s) notFound();
-  const phones = s.phones.split(/[/,;]+/).map((p) => p.trim()).filter((p) => p.replace(/\D/g, "").length >= 8).map(phone);
+  const phones = parsePhones(s.phones);
   const paragraphs = s.details.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
   return (
@@ -52,8 +44,12 @@ export default async function StandPage({ params }: Props) {
                 <ul>
                   {phones.map((p) => (
                     <li key={p.intl}>
-                      <a className="sd-tel" href={`tel:+${p.intl}`}>{p.label}</a>
-                      <a className="sd-wa" href={`https://wa.me/${p.intl}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                      <a className="sd-tel" href={p.kind === "wa" ? `https://wa.me/${p.intl}` : `tel:+${p.intl}`} {...(p.kind === "wa" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{p.label}</a>
+                      {p.kind === "wa" ? (
+                        <a className="sd-wa" href={`https://wa.me/${p.intl}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                      ) : (
+                        <a className="sd-wa sd-call" href={`tel:+${p.intl}`}>Appeler</a>
+                      )}
                     </li>
                   ))}
                 </ul>
